@@ -1,0 +1,5 @@
+﻿Source: https://kenney.nl/assets/car-kit
+Archive: https://kenney.nl/media/pages/assets/car-kit/1a312ec241-1775131960/kenney_car-kit.zip
+Texture: Models/GLB format/Textures/colormap.png
+The local sedan.glb and sedan-sports.glb match the official archive byte for byte.
+License: CC0; see Kenney-License.txt.

@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "models": {
+    "sedan-sports": {
+      "file": "sedan-sports.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "2889c428ca1dd9c975c3ff760eb8757883490410555ab60b818f712f583826d6"
+    },
+    "sedan": {
+      "file": "sedan.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "b532ea7d2c59f7f6b22b138cf1955218a2c1898f1cea932af4d3fd563c3959b7"
+    },
+    "motorcycle": {
+      "file": "motorcycle.glb",
+      "palette": "colormap.png",
+      "sha256": "bc4866b5991cd297dee06363546f4f332affa10aa7af60becfc87c1177085435"
+    },
+    "delivery": {
+      "file": "delivery.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "426a3e3a2c242c05c889b1445ba02ef95b2c8b7cd6f597e1275ef736a826014b"
+    },
+    "truck": {
+      "file": "truck.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "5e1bc66c343501dd7d5734b57e672dd949bf95d7abdce680c6508cef99d374f8"
+    },
+    "police": {
+      "file": "police.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "a617b880594f56239b7ac4cf6fd4d74ebdae3ba6c5d842e77c76a5906eff352a"
+    },
+    "ambulance": {
+      "file": "ambulance.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "9e429e2b6202c0d78d0c38b2adbaae6b77716bb2a0f6fbb2811556e1fb31edba"
+    },
+    "firetruck": {
+      "file": "firetruck.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "c0c0a22809316536468da7e9c7f57b8ec1a8e387ec3a1cde032976c6d8a6c7a4"
+    },
+    "taxi": {
+      "file": "taxi.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "3803539718ffd3b84b515dbce8ed6b489f1ff5be58edb1903d2c5db5c584bdc7"
+    },
+    "suv": {
+      "file": "suv.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "9df31f6e89e927a8176fc792aa125f0b19dc1ba29d2025bfef7c4f4d6ab1778a"
+    },
+    "van": {
+      "file": "van.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "ed4ed56e8e5ed98db050af09ed2062b3b6bb7b93eab1e563cb6774b387b233a1"
+    },
+    "garbage-truck": {
+      "file": "garbage-truck.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "6f2943e0ba4c6d86eb69a9243224259d6e0f169f474228439cda0579d49d3509"
+    },
+    "hatchback-sports": {
+      "file": "hatchback-sports.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "bd5c9d4c3b4bdd254a66b8426563a68b1487ae7a5076df3a2488e6ffed7be64f"
+    },
+    "delivery-flat": {
+      "file": "delivery-flat.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "2973152df7699767692ce890b3a0845a11333a52a23aa74b86a12ed443254c1b"
+    },
+    "road-straight": {
+      "file": "road-straight.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "f8f744fb6fc96dedd5ad1f763b550166f2624a3757bf36b4b39969d2e7cacac5"
+    },
+    "road-crossroad-line": {
+      "file": "road-crossroad-line.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "87bde0f75b741d4d66e5992e003bb70ceb42847f32092e38c54893babbc4f7e9"
+    },
+    "road-intersection-line": {
+      "file": "road-intersection-line.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "a9a202594178362e89ae62b1d9cbfbc7c892f9fcb8564d014cdd96a81823a8d9"
+    },
+    "road-bend": {
+      "file": "road-bend.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "9752f63448c8e7a3d30ca2e0e1bb6784c5adb72b56a2b05667be8d546c1674bc"
+    },
+    "road-crossing": {
+      "file": "road-crossing.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "eb8575335f77da513add4a5277a7b60cad4886c07966f024b15cf55e5966cde3"
+    },
+    "road-sign-warning": {
+      "file": "road-sign-warning.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "db8049a51eb60c77e40253e8b5a9d41359a49d2a9083223dce361cfb0605c3a9"
+    },
+    "road-sign-stop": {
+      "file": "road-sign-stop.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "0991181f37171daf8d2501e436a688e46ea2bcebb5e27aa451640fcbaab107ef"
+    },
+    "traffic-light": {
+      "file": "traffic-light.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "6c9ee253b7370e1043168493b2e662b349484a0cdd02100cff04d9d8d1bd9abb"
+    },
+    "light-square": {
+      "file": "light-square.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "6230d136c8883d7f9bc1b86f0309077e452e26e5e1e587ef1b77abef3c5f047c"
+    },
+    "building-a": {
+      "file": "building-a.glb",
+      "palette": "city-kit-commercial-colormap.png",
+      "sha256": "5cf220f90ee3f21e7abe38055ca409a48aa8ef1d5ffab6e2deb99e5a5e1ed5e0"
+    },
+    "building-b": {
+      "file": "building-b.glb",
+      "palette": "city-kit-commercial-colormap.png",
+      "sha256": "3b5d3ac0799c024781d92bb15971d42f4f8e380554dc5cf6a40c2f07d948947a"
+    },
+    "building-c": {
+      "file": "building-c.glb",
+      "palette": "city-kit-commercial-colormap.png",
+      "sha256": "f6887608a95a165503561730252c30506938803731c6546efca12bd47b1666bd"
+    },
+    "building-d": {
+      "file": "building-d.glb",
+      "palette": "city-kit-commercial-colormap.png",
+      "sha256": "40605608e9aca0c98e294acff4af0f74afa417a51d589be490ca98f33ce4c2f5"
+    },
+    "building-h": {
+      "file": "building-h.glb",
+      "palette": "city-kit-commercial-colormap.png",
+      "sha256": "6881613ce218bb33a0f56137d4d33b00d307c47e518fbb21ccba1083efbea896"
+    },
+    "building-i": {
+      "file": "building-i.glb",
+      "palette": "city-kit-commercial-colormap.png",
+      "sha256": "3e572277d3eead30e24668a653ec6a11a488228a219d4902f08638cbca7c3dfe"
+    },
+    "building-skyscraper-c": {
+      "file": "building-skyscraper-c.glb",
+      "palette": "city-kit-commercial-colormap.png",
+      "sha256": "e73c357554f7561fedb8c1cbecf9d7163ba09ada264d661c59a0f0a180e0185f"
+    },
+    "building-skyscraper-e": {
+      "file": "building-skyscraper-e.glb",
+      "palette": "city-kit-commercial-colormap.png",
+      "sha256": "21b58a2f2b18d6a7cf8915e8b947bdb6a6a0706da6cffb5a01677c29f03b5935"
+    },
+    "low-detail-building-wide-a": {
+      "file": "low-detail-building-wide-a.glb",
+      "palette": "city-kit-commercial-colormap.png",
+      "sha256": "4687e3200e1aba16d333a169ca5f7e5489c05ffcaeb06b7159a82c77ea42b42b"
+    },
+    "industrial-warehouse": {
+      "file": "industrial-warehouse.glb",
+      "palette": "city-kit-industrial-colormap.png",
+      "sha256": "5a6a6c6824467972ba00b5a3c3cbb19da6e96673bc4e42daf1f09cfd4d2ed0e1"
+    },
+    "industrial-factory": {
+      "file": "industrial-factory.glb",
+      "palette": "city-kit-industrial-colormap.png",
+      "sha256": "0e6ef8eb1e1bdbb9d06b5496b5daf3066e00eaf74b3fcd61b74072116a1c86cf"
+    },
+    "industrial-workshop": {
+      "file": "industrial-workshop.glb",
+      "palette": "city-kit-industrial-colormap.png",
+      "sha256": "ae0692f7a9fa20bb4ae6cc4deb56d5e1919b1ba2188a1f282295ab2be5e9645d"
+    },
+    "construction-barrier": {
+      "file": "construction-barrier.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "906f73a6d62d8de58a4c5a19e76ff95b460c42b37e5fa37478b8612f06793f26"
+    },
+    "construction-cone": {
+      "file": "construction-cone.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "50ceae45cd1d71f738a8f7c40f8b6b46f360063c2754bf717aae54013d6f2ee4"
+    },
+    "construction-fence": {
+      "file": "construction-fence.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "8414c211efbc68358eb747cf6d0ad6b9ba4fbc5094603ddabaadf18e8573abbe"
+    },
+    "construction-light": {
+      "file": "construction-light.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "80dd781d6ad1bcb6e07670cc1ce03027031381768aca62b9c7b6e7df99c33650"
+    },
+    "tractor-shovel": {
+      "file": "tractor-shovel.glb",
+      "palette": "car-kit-colormap.png",
+      "sha256": "1bc67bcc36dc563baf7b5060e2a790f67a5a0b42fbdf17c18ab933fcc8a4aa53"
+    },
+    "dumpster": {
+      "file": "dumpster.glb",
+      "palette": "city-kit-roads-colormap.png",
+      "sha256": "d87d4a812567d0e8b91c545387d758aa18f7652eb8fc0aed2513a83abb988dd6"
+    },
+    "shipping-container-a": {
+      "file": "shipping-container-a.glb",
+      "palette": "city-kit-industrial-colormap.png",
+      "sha256": "7b2d5ca874c8e659ee6cfd1614f0470b70410b2ddc7620ac83b8954dedeb861d"
+    },
+    "solar-panel-flat": {
+      "file": "solar-panel-flat.glb",
+      "palette": "city-kit-industrial-colormap.png",
+      "sha256": "0b10fa196480181d22734e4971f068e2909fb5835fab1857d26748e39b3b6bb1"
+    },
+    "water-tower": {
+      "file": "water-tower.glb",
+      "palette": "city-kit-industrial-colormap.png",
+      "sha256": "11ac7ae19f32ce889bfe7a9c8e78c8ce8c77b7a76b52fd4ffa439a022ea2ef40"
+    },
+    "track-detailed": {
+      "file": "track-detailed.glb",
+      "palette": "train-kit-colormap.png",
+      "sha256": "b56cab0c6cf54ea1e3e3dbdffc06995b7a432db41ee39bf063d54b171f937351"
+    },
+    "track-single": {
+      "file": "track-single.glb",
+      "palette": "train-kit-colormap.png",
+      "sha256": "cd73c5b63845659d77f1dfe82a0dc54e8dbacebf3b62d1e9971b3a931994f104"
+    },
+    "train-locomotive-a": {
+      "file": "train-locomotive-a.glb",
+      "palette": "train-kit-colormap.png",
+      "sha256": "8dfe9d20667c1534652286149fb0e1639ff48975a4187d3ad2fd956add0bba2a"
+    },
+    "train-carriage-box": {
+      "file": "train-carriage-box.glb",
+      "palette": "train-kit-colormap.png",
+      "sha256": "6b594f3f7ef779879043219e2ee79eb37523427e2100855296a0c9662b36689c"
+    },
+    "train-tram-modern": {
+      "file": "train-tram-modern.glb",
+      "palette": "train-kit-colormap.png",
+      "sha256": "a4c82a34554adfc27a2847832d82d1cb75f3e1ff98ad2cbaf7aad35bb292aecc"
+    }
+  },
+  "vehicles": {
+    "sedan-sports": {
+      "width": 1.9,
+      "length": 4.2,
+      "radius": 2.1
+    },
+    "sedan": {
+      "width": 1.9,
+      "length": 4.2,
+      "radius": 2.1
+    },
+    "motorcycle": {
+      "width": 0.8,
+      "length": 1.9,
+      "radius": 0.7
+    },
+    "delivery": {
+      "width": 1.9,
+      "length": 4.2,
+      "radius": 2.1
+    },
+    "truck": {
+      "width": 2.35,
+      "length": 6,
+      "radius": 2.8
+    },
+    "police": {
+      "width": 1.9,
+      "length": 4.2,
+      "radius": 2.1
+    },
+    "ambulance": {
+      "width": 1.9,
+      "length": 4.2,
+      "radius": 2.1
+    },
+    "firetruck": {
+      "width": 1.9,
+      "length": 4.2,
+      "radius": 2.1
+    },
+    "taxi": {
+      "width": 1.9,
+      "length": 4.2,
+      "radius": 2.1
+    },
+    "suv": {
+      "width": 2,
+      "length": 4.6,
+      "radius": 2.3
+    },
+    "van": {
+      "width": 2,
+      "length": 4.8,
+      "radius": 2.4
+    },
+    "garbage-truck": {
+      "width": 2.35,
+      "length": 6,
+      "radius": 2.8
+    },
+    "hatchback-sports": {
+      "width": 1.8,
+      "length": 4.1,
+      "radius": 2.1
+    },
+    "delivery-flat": {
+      "width": 2.15,
+      "length": 5.4,
+      "radius": 2.6
+    }
+  },
+  "fleet": [
+    "sedan",
+    "motorcycle",
+    "taxi",
+    "suv",
+    "van",
+    "motorcycle",
+    "delivery",
+    "garbage-truck",
+    "hatchback-sports",
+    "truck",
+    "police",
+    "motorcycle",
+    "ambulance",
+    "delivery-flat",
+    "firetruck"
+  ],
+  "districts": {
+    "residential": {
+      "label": "Khu dân cư",
+      "buildings": [
+        "building-a",
+        "building-b",
+        "building-c",
+        "building-d"
+      ]
+    },
+    "business": {
+      "label": "Khu trung tâm",
+      "buildings": [
+        "building-c",
+        "building-h",
+        "building-i",
+        "building-skyscraper-c",
+        "building-skyscraper-e"
+      ]
+    },
+    "industrial": {
+      "label": "Khu công nghiệp",
+      "buildings": [
+        "industrial-warehouse",
+        "industrial-factory",
+        "industrial-workshop"
+      ]
+    }
+  }
+}

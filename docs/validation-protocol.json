@@ -1,0 +1,19 @@
+﻿{
+  "id": "vn-adas-holdout-2026-10-27",
+  "scope": "Internal seed holdout and robustness validation; not third-party or real-world validation",
+  "seed_first": 10001,
+  "seed_last": 10200,
+  "scenarios": ["lead_brake", "cutin", "weave", "passby", "blind", "squeeze", "oncoming_edge"],
+  "modes": ["off", "base", "vn"],
+  "conditions": {
+    "nominal": {"egoKmh": 50, "reactionTime": null, "sensorDelay": 0, "sensorNoise": 0},
+    "delayed_noisy": {"egoKmh": 50, "reactionTime": null, "sensorDelay": 0.2, "sensorNoise": 0.15},
+    "speed_35": {"egoKmh": 35, "reactionTime": null, "sensorDelay": 0, "sensorNoise": 0},
+    "speed_65": {"egoKmh": 65, "reactionTime": null, "sensorDelay": 0, "sensorNoise": 0}
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 2701026,
+  "estimand": "Mean paired collision indicator(base)-collision indicator(vn), by scenario and condition",
+  "interval": "Pointwise paired percentile bootstrap 95%; not simultaneous; not proof of equivalence when degenerate",
+  "frozen_rule": "No controller tuning in this run; record simulator/config/protocol hashes. Seed range disjoint from v1 and previous ablation, historical non-use cannot be established."
+}

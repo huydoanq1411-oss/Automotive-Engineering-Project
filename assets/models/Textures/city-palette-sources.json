@@ -1,0 +1,44 @@
+[
+  {
+    "pack": "city-kit-roads",
+    "page": "https://kenney.nl/assets/city-kit-roads",
+    "archive": "https://kenney.nl/media/pages/assets/city-kit-roads/74288c9459-1791628607/kenney_city-kit-roads.zip",
+    "palette": "city-kit-roads-colormap.png",
+    "matched": 193
+  },
+  {
+    "pack": "city-kit-commercial",
+    "page": "https://kenney.nl/assets/city-kit-commercial",
+    "archive": "https://kenney.nl/media/pages/assets/city-kit-commercial/a742d900eb-1753115042/kenney_city-kit-commercial_2.1.zip",
+    "palette": "city-kit-commercial-colormap.png",
+    "matched": 56
+  },
+  {
+    "pack": "city-kit-suburban",
+    "page": "https://kenney.nl/assets/city-kit-suburban",
+    "archive": "https://kenney.nl/media/pages/assets/city-kit-suburban/2c871b7af2-1745479373/kenney_city-kit-suburban_20.zip",
+    "palette": "city-kit-suburban-colormap.png",
+    "matched": 0
+  },
+  {
+    "pack": "city-kit-industrial",
+    "page": "https://kenney.nl/assets/city-kit-industrial",
+    "archive": "https://kenney.nl/media/pages/assets/city-kit-industrial/0ec35b139d-1788171848/kenney_city-kit-industrial_2.0.zip",
+    "palette": "city-kit-industrial-colormap.png",
+    "matched": 37
+  },
+  {
+    "pack": "train-kit",
+    "page": "https://kenney.nl/assets/train-kit",
+    "archive": "https://kenney.nl/media/pages/assets/train-kit/cf8521d625-1727040883/kenney_train-kit.zip",
+    "palette": "train-kit-colormap.png",
+    "matched": 120
+  },
+  {
+    "pack": "car-kit",
+    "page": "https://kenney.nl/assets/car-kit",
+    "archive": "https://kenney.nl/media/pages/assets/car-kit/1a312ec241-1775131960/kenney_car-kit.zip",
+    "palette": "car-kit-colormap.png",
+    "matched": 59
+  }
+]

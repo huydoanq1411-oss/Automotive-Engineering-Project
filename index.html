@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>Mô phỏng ADAS cho giao thông Việt Nam</title>
+<style>
+  :root { color-scheme: dark; font-family: "Trebuchet MS", "Segoe UI", sans-serif; color: #e9f1f2; background: #111a1d; }
+  * { box-sizing: border-box; }
+  body { min-height: 100vh; margin: 0; padding: clamp(12px, 2vh, 20px) clamp(16px, 4vw, 56px); background: radial-gradient(circle at 15% 0%, #254b4a 0, transparent 34%), linear-gradient(135deg, #10191c 0%, #172326 58%, #0f1719 100%); }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(24px, 3vw, 48px); align-items: start; width: min(100%, 1440px); margin: 0 auto; }
+  .simulation { position: relative; width: 100%; height: min(800px, calc(100vh - 2 * clamp(16px, 3vh, 28px))); padding: 10px; border: 1px solid #466064; border-radius: 18px; background: #273236; box-shadow: 0 24px 60px rgba(0, 0, 0, .3); overflow: hidden; }
+  #three-scene { width: 100%; height: 100%; min-height: 280px; border-radius: 11px; overflow: hidden; background: #20282d; }
+  #three-scene canvas { display: block; width: 100%; height: 100%; }
+  #three-scene canvas { touch-action: none; cursor: grab; }
+  #three-scene canvas:active { cursor: grabbing; }
+  #three-scene canvas:focus-visible { outline: 3px solid #f5c76b; outline-offset: -4px; }
+  .camera-controls { margin-top: 12px; padding-top: 10px; border-top: 1px solid #385157; }
+  .camera-controls h2 { margin: 0 0 8px; font-size: 15px; }
+  .view-presets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .view-presets button, .camera-tools button { border-color: #597178; background: #203034; color: #f2f8f8; }
+  .view-presets button:hover, .camera-tools button:hover { background: #30494e; }
+  .view-presets button[aria-pressed="true"] { border-color: #72c7b5; background: #72c7b5; color: #122321; }
+  .camera-tools { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 6px; margin-top: 6px; }
+  .follow-control { display: flex; align-items: center; gap: 8px; margin-top: 8px; text-transform: none; letter-spacing: 0; font-size: 13px; }
+  .follow-control input { width: 18px; height: 18px; accent-color: #72c7b5; }
+  #c { display: none; }
+  #panel { min-width: 0; }
+  .eyebrow { margin: 0 0 10px; color: #8bd4c3; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  h1 { margin: 0 0 12px; color: #fff; font-size: 28px; line-height: 1.1; letter-spacing: -.03em; }
+  .top-link { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 8px; color: #8bd4c3; font-size: 12px; font-weight: 700; text-decoration: none; }
+  .top-link::before { content: "↗"; font-size: 17px; }
+  .top-link:hover { color: #d1fff3; }
+  .control-group { display: grid; gap: 10px; padding: 12px; border: 1px solid #385157; border-radius: 12px; background: rgba(22, 35, 38, .82); }
+  label { display: grid; gap: 5px; color: #a9c0c2; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  select, button { width: 100%; min-width: 0; min-height: 36px; padding: 6px 9px; border: 1px solid #597178; border-radius: 7px; background: #203034; color: #f2f8f8; font: inherit; font-size: 13px; }
+  select { cursor: pointer; }
+  .actions { display: grid; grid-template-columns: 1fr 1.45fr; gap: 6px; margin-top: 8px; }
+  button { border-color: #72c7b5; background: #72c7b5; color: #122321; cursor: pointer; font-weight: 700; }
+  button:hover { background: #a0e2d3; }
+  button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #f5c76b; outline-offset: 3px; }
+  .hint { margin: 8px 2px; color: #a9c0c2; font-size: 12px; line-height: 1.4; }
+  .touch-help { display: none; }
+  pre { min-height: 0; margin: 0 0 8px; padding: 10px; overflow: auto; border: 1px solid #385157; border-radius: 10px; background: #172326; color: #d9edeb; font: 12px/1.5 Consolas, "Courier New", monospace; white-space: pre-wrap; }
+  #out { max-height: 180px; }
+  #out:empty { display: none; }
+  .disclaimer { margin: 8px 2px 0; color: #a9c0c2; font-size: 11px; line-height: 1.4; }
+  code { color: #f5c76b; }
+  @media (max-width: 960px) {
+    body { padding: 16px; }
+    .app { grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: 720px; }
+    .simulation { width: 100%; height: min(620px, 65vh); min-height: 320px; margin: 0 auto; }
+    canvas { height: auto; }
+    #panel { padding-top: 0; }
+    select, button { min-height: 44px; }
+    .touch-help { display: block; }
+  }
+</style>
+</head>
+<body>
+<main class="app">
+<div class="simulation"><div id="three-scene" aria-label="Mô phỏng giao thông 3D có thể xoay góc nhìn"></div><canvas id="c" width="360" height="720"></canvas></div>
+<div id="panel">
+  <a class="top-link" href="city.html">Xe tự lái · Bản đồ và tình huống giao thông</a><br>
+  <a class="top-link" href="compare.html">So sánh base và vn cùng seed</a>
+  <br><a class="top-link" href="ml.html">ML · Báo cáo dự báo va chạm</a>
+  <h1>Giao thông Việt Nam</h1>
+  <div class="control-group">
+  <label>Chế độ ADAS
+    <select id="mode">
+      <option value="off">Tắt ADAS</option>
+      <option value="base">Baseline (thiết kế cho ô tô trong làn)</option>
+      <option value="vn" selected>Tối ưu cho xe máy luồn lách</option>
+    </select>
+  </label>
+  <label>Kịch bản
+    <select id="scn">
+      <option value="lead_brake">Xe phía trước phanh gấp</option>
+      <option value="cutin" selected>Xe máy cắt ngang đầu xe</option>
+      <option value="weave">Đám xe máy luồn lách phía trước</option>
+      <option value="blind">Đổi làn khi xe máy ở điểm mù</option>
+      <option value="squeeze">Xe máy chui khe giữa hai ô tô</option>
+      <option value="oncoming_edge">Xe máy ngược chiều lấn mép làn</option>
+    </select>
+  </label>
+  </div>
+  <div class="actions"><button id="reset">Chạy lại</button><button id="batch">Đánh giá 200 lần / kịch bản</button></div>
+  <section class="camera-controls" aria-labelledby="camera-title">
+    <h2 id="camera-title">Góc nhìn 3D</h2>
+    <div class="view-presets" role="group" aria-label="Chọn góc nhìn">
+      <button type="button" data-view="angle" aria-pressed="true">Góc chéo</button>
+      <button type="button" data-view="top" aria-pressed="false">Từ trên xuống</button>
+      <button type="button" data-view="rear" aria-pressed="false">Sau xe</button>
+      <button type="button" data-view="side" aria-pressed="false">Bên hông</button>
+    </div>
+    <div class="camera-tools" role="group" aria-label="Điều chỉnh camera">
+      <button type="button" id="zoom-in">Phóng to</button>
+      <button type="button" id="zoom-out">Thu nhỏ</button>
+      <button type="button" id="reset-view">Đặt lại góc</button>
+    </div>
+    <label class="follow-control"><input type="checkbox" id="follow-car" checked> Theo xe của bạn</label>
+    <p class="hint" id="camera-help">Kéo chuột trái để xoay · Lăn chuột để zoom · Kéo chuột phải để dịch góc nhìn.<span class="touch-help">Điện thoại: kéo một ngón để xoay, chụm hoặc kéo hai ngón để zoom và dịch.</span></p>
+  </section>
+  <p class="hint">↑ ga · ↓ phanh · ← → đổi làn<br>Kịch bản “điểm mù” tự đổi làn.</p>
+  <pre id="hud"></pre>
+  <pre id="out"></pre>
+  <p class="disclaimer"><code>base</code> là giả định minh họa, không phải kết quả đo trên sản phẩm của hãng xe nào.</p>
+</div>
+</main>
+<script src="src/adas/sim.js"></script>
+<script src="src/adas/draw.js"></script>
+<script>
+const C = document.getElementById('c');
+let S, mode = 'vn', scn = 'cutin', seed = 1, keys = {};
+
+function reset() {
+  mode = document.getElementById('mode').value;
+  scn = document.getElementById('scn').value;
+  S = build(scn, seed++, { demoContext: true });
+  S.T = 20;
+}
+document.getElementById('reset').onclick = reset;
+document.getElementById('mode').onchange = reset;
+document.getElementById('scn').onchange = reset;
+
+addEventListener('keydown', (ev) => {
+  if (ev.target.matches('select, input, button, textarea')) return;
+  if (ev.key.startsWith('Arrow')) ev.preventDefault();
+  keys[ev.key] = true;
+  if (ev.key === 'ArrowLeft') S.ego.xT = ROAD.lanes[0];
+  if (ev.key === 'ArrowRight') S.ego.xT = ROAD.lanes[1];
+});
+addEventListener('keyup', (ev) => { keys[ev.key] = false; });
+
+function draw() {
+  if (window.drawThreeSimulation) window.drawThreeSimulation(S);
+  else drawSimulation(C, S);
+  document.getElementById('hud').textContent = simulationHUD(S);
+}
+
+function loop() {
+  if (!S.done) {
+    S.manual = keys.ArrowDown ? -5 : keys.ArrowUp ? 2 : 0;
+    step(S, mode);
+  }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+document.getElementById('batch').onclick = () => {
+  const N = 200, rows = [];
+  for (const sc of ['lead_brake', 'cutin', 'weave', 'passby', 'blind', 'squeeze', 'oncoming_edge']) {
+    for (const m of ['off', 'base', 'vn']) {
+      let col = 0, fcw = 0, aeb = 0, imp = 0;
+      for (let i = 1; i <= N; i++) {
+        const r = runHeadless(sc, m, i);
+        if (r.collisions) { col++; imp += r.impactV * 3.6; }
+        fcw += r.fcwTime; aeb += r.aebTime;
+      }
+      rows.push(`${sc.padEnd(11)} ${m.padEnd(5)} va chạm ${(col / N * 100).toFixed(1).padStart(5)}%  v_va_chạm ${(col ? imp / col : 0).toFixed(1)} km/h  FCW ${(fcw / N).toFixed(2)} s  AEB ${(aeb / N).toFixed(2)} s`);
+    }
+  }
+  document.getElementById('out').textContent = rows.join('\n');
+};
+
+reset(); loop();
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./assets/vendor/three/three.module.js"
+  }
+}
+</script>
+<script type="module" src="src/adas/three-sim.js"></script>
+</body>
+</html>

@@ -1,0 +1,932 @@
+{
+  "status": "passed",
+  "dataset": "vn-adas-synthetic",
+  "version": "1.0.0",
+  "source_hashes": {
+    "manifest": "21250ab535e60eb24c4e0727aa624b951fc8863a8f6bef4676c47c7a5aef04fc",
+    "files": {
+      "episodes.csv": "3396798b0f97c1191471a0c02c91e2c07e39533b3322bc67eecb1876f4ed1817",
+      "trajectories.jsonl": "9e5496944a14692fdcf1e8531c44ad9b52e6170279301eaaf42446faf884b75c"
+    },
+    "quality_runner": "a1c27043f32504ffdbb2791c7bf2e77527c9671c27c168bd4b982c3c3421e6aa",
+    "reader": "c451c7d59d37734fc2bb0896ada071bb8adf9f85bf7dea378dddf018a329b713"
+  },
+  "counts": {
+    "episodes": 4200,
+    "frames": 383405,
+    "actor_frames": 1296293,
+    "collision_episodes": 1514,
+    "no_collision_episodes": 2686,
+    "expected_scenario_seed_mode_combinations": 4200
+  },
+  "integrity": {
+    "file_hashes": "passed",
+    "schema_or_consistency_issues": {},
+    "issue_examples": [],
+    "ttc_null_expected_sentinel": 345715,
+    "min_ttc_blank_expected_sentinel": 2162,
+    "short_final_sampling_intervals_expected": 1295
+  },
+  "distributions": {
+    "split": {
+      "train": 2940,
+      "validation": 840,
+      "test": 420
+    },
+    "scenario": {
+      "lead_brake": 600,
+      "cutin": 600,
+      "weave": 600,
+      "passby": 600,
+      "blind": 600,
+      "squeeze": 600,
+      "oncoming_edge": 600
+    },
+    "mode": {
+      "off": 1400,
+      "base": 1400,
+      "vn": 1400
+    },
+    "actor_type_frames": {
+      "car": 514376,
+      "moto": 781917
+    },
+    "initial_actor_count": {
+      "2": 2400,
+      "3": 600,
+      "5": 600,
+      "6": 600
+    },
+    "speed_2d_kmh_bins": {
+      "0": 88706,
+      "[50,70)": 360391,
+      "[30,50)": 614901,
+      "[10,30)": 209320,
+      "(0,10)": 22975
+    }
+  },
+  "measurements": {
+    "episode_duration_s": {
+      "count": 4200,
+      "min": 1.8499999999999983,
+      "max": 12.000000000000176,
+      "mean": 9.012142857142852
+    },
+    "initial_ego_speed_kmh": {
+      "count": 4200,
+      "min": 50.04,
+      "max": 50.04,
+      "mean": 50.0400000000013
+    },
+    "initial_moto_speed_kmh": {
+      "count": 7800,
+      "min": 21.60082733407617,
+      "max": 58.308179345112286,
+      "mean": 38.00263575323447
+    },
+    "actor_x_m": {
+      "count": 1296293,
+      "min": -0.7918067490642638,
+      "max": 8.41288731014173,
+      "mean": 4.2189279718431605
+    },
+    "actor_y_m": {
+      "count": 1296293,
+      "min": -28.925462543033312,
+      "max": 202.34321470791863,
+      "mean": 76.66478450816882
+    },
+    "actor_vx_mps": {
+      "count": 1296293,
+      "min": -2.671401823051248,
+      "max": 2.6731055953237517,
+      "mean": 0.0025522543310645377
+    },
+    "actor_vy_mps": {
+      "count": 1296293,
+      "min": -7,
+      "max": 16.196716484753413,
+      "mean": 9.62393751321161
+    },
+    "actor_speed_2d_kmh": {
+      "count": 1296293,
+      "min": 0,
+      "max": 58.3092906708852,
+      "mean": 36.465324094711704
+    }
+  },
+  "groups": [
+    {
+      "split": "train",
+      "scenario": "lead_brake",
+      "mode": "off",
+      "episodes": 140,
+      "collisions": 140,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "train",
+      "scenario": "lead_brake",
+      "mode": "base",
+      "episodes": 140,
+      "collisions": 0,
+      "fcw_s": 348.31666666666626,
+      "aeb_s": 421.43333333333266,
+      "collision_rate": 0,
+      "fcw_mean_s": 2.4879761904761875,
+      "aeb_mean_s": 3.0102380952380905
+    },
+    {
+      "split": "train",
+      "scenario": "lead_brake",
+      "mode": "vn",
+      "episodes": 140,
+      "collisions": 0,
+      "fcw_s": 348.31666666666626,
+      "aeb_s": 421.43333333333266,
+      "collision_rate": 0,
+      "fcw_mean_s": 2.4879761904761875,
+      "aeb_mean_s": 3.0102380952380905
+    },
+    {
+      "split": "validation",
+      "scenario": "lead_brake",
+      "mode": "off",
+      "episodes": 40,
+      "collisions": 40,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "validation",
+      "scenario": "lead_brake",
+      "mode": "base",
+      "episodes": 40,
+      "collisions": 0,
+      "fcw_s": 99.43333333333317,
+      "aeb_s": 120.26666666666641,
+      "collision_rate": 0,
+      "fcw_mean_s": 2.4858333333333293,
+      "aeb_mean_s": 3.00666666666666
+    },
+    {
+      "split": "validation",
+      "scenario": "lead_brake",
+      "mode": "vn",
+      "episodes": 40,
+      "collisions": 0,
+      "fcw_s": 99.43333333333317,
+      "aeb_s": 120.26666666666641,
+      "collision_rate": 0,
+      "fcw_mean_s": 2.4858333333333293,
+      "aeb_mean_s": 3.00666666666666
+    },
+    {
+      "split": "test",
+      "scenario": "lead_brake",
+      "mode": "off",
+      "episodes": 20,
+      "collisions": 20,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "test",
+      "scenario": "lead_brake",
+      "mode": "base",
+      "episodes": 20,
+      "collisions": 0,
+      "fcw_s": 49.183333333333266,
+      "aeb_s": 59.71666666666656,
+      "collision_rate": 0,
+      "fcw_mean_s": 2.4591666666666634,
+      "aeb_mean_s": 2.985833333333328
+    },
+    {
+      "split": "test",
+      "scenario": "lead_brake",
+      "mode": "vn",
+      "episodes": 20,
+      "collisions": 0,
+      "fcw_s": 49.183333333333266,
+      "aeb_s": 59.71666666666656,
+      "collision_rate": 0,
+      "fcw_mean_s": 2.4591666666666634,
+      "aeb_mean_s": 2.985833333333328
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "off",
+      "episodes": 140,
+      "collisions": 140,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "base",
+      "episodes": 140,
+      "collisions": 109,
+      "fcw_s": 59.26666666666669,
+      "aeb_s": 86.41666666666661,
+      "collision_rate": 0.7785714285714286,
+      "fcw_mean_s": 0.4233333333333335,
+      "aeb_mean_s": 0.6172619047619043
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "vn",
+      "episodes": 140,
+      "collisions": 0,
+      "fcw_s": 220.5333333333333,
+      "aeb_s": 306.2499999999994,
+      "collision_rate": 0,
+      "fcw_mean_s": 1.575238095238095,
+      "aeb_mean_s": 2.1874999999999956
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "off",
+      "episodes": 40,
+      "collisions": 40,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "base",
+      "episodes": 40,
+      "collisions": 32,
+      "fcw_s": 15.066666666666674,
+      "aeb_s": 21.58333333333332,
+      "collision_rate": 0.8,
+      "fcw_mean_s": 0.3766666666666668,
+      "aeb_mean_s": 0.5395833333333331
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "vn",
+      "episodes": 40,
+      "collisions": 1,
+      "fcw_s": 61.24999999999998,
+      "aeb_s": 87.2999999999999,
+      "collision_rate": 0.025,
+      "fcw_mean_s": 1.5312499999999996,
+      "aeb_mean_s": 2.1824999999999974
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "off",
+      "episodes": 20,
+      "collisions": 20,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "base",
+      "episodes": 20,
+      "collisions": 16,
+      "fcw_s": 6.116666666666671,
+      "aeb_s": 9.599999999999993,
+      "collision_rate": 0.8,
+      "fcw_mean_s": 0.3058333333333335,
+      "aeb_mean_s": 0.47999999999999965
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "vn",
+      "episodes": 20,
+      "collisions": 0,
+      "fcw_s": 27.949999999999992,
+      "aeb_s": 42.74999999999995,
+      "collision_rate": 0,
+      "fcw_mean_s": 1.3974999999999995,
+      "aeb_mean_s": 2.1374999999999975
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "off",
+      "episodes": 140,
+      "collisions": 123,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 0.8785714285714286,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "base",
+      "episodes": 140,
+      "collisions": 32,
+      "fcw_s": 161.18333333333328,
+      "aeb_s": 163.98333333333326,
+      "collision_rate": 0.22857142857142856,
+      "fcw_mean_s": 1.1513095238095234,
+      "aeb_mean_s": 1.1713095238095232
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "vn",
+      "episodes": 140,
+      "collisions": 9,
+      "fcw_s": 176.61666666666673,
+      "aeb_s": 198.2999999999999,
+      "collision_rate": 0.06428571428571428,
+      "fcw_mean_s": 1.2615476190476196,
+      "aeb_mean_s": 1.4164285714285707
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "off",
+      "episodes": 40,
+      "collisions": 37,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 0.925,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "base",
+      "episodes": 40,
+      "collisions": 9,
+      "fcw_s": 52.53333333333332,
+      "aeb_s": 50.63333333333333,
+      "collision_rate": 0.225,
+      "fcw_mean_s": 1.313333333333333,
+      "aeb_mean_s": 1.2658333333333334
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "vn",
+      "episodes": 40,
+      "collisions": 2,
+      "fcw_s": 46.28333333333333,
+      "aeb_s": 58.09999999999998,
+      "collision_rate": 0.05,
+      "fcw_mean_s": 1.1570833333333332,
+      "aeb_mean_s": 1.4524999999999995
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "off",
+      "episodes": 20,
+      "collisions": 18,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 0.9,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "base",
+      "episodes": 20,
+      "collisions": 4,
+      "fcw_s": 23.699999999999996,
+      "aeb_s": 21.71666666666667,
+      "collision_rate": 0.2,
+      "fcw_mean_s": 1.1849999999999998,
+      "aeb_mean_s": 1.0858333333333334
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "vn",
+      "episodes": 20,
+      "collisions": 3,
+      "fcw_s": 29.33333333333332,
+      "aeb_s": 31.799999999999983,
+      "collision_rate": 0.15,
+      "fcw_mean_s": 1.4666666666666661,
+      "aeb_mean_s": 1.5899999999999992
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "off",
+      "episodes": 140,
+      "collisions": 0,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "base",
+      "episodes": 140,
+      "collisions": 0,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "vn",
+      "episodes": 140,
+      "collisions": 0,
+      "fcw_s": 139.23333333333326,
+      "aeb_s": 67.04999999999997,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.994523809523809,
+      "aeb_mean_s": 0.4789285714285712
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "off",
+      "episodes": 40,
+      "collisions": 0,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "base",
+      "episodes": 40,
+      "collisions": 0,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "vn",
+      "episodes": 40,
+      "collisions": 0,
+      "fcw_s": 36.36666666666667,
+      "aeb_s": 19.566666666666663,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.9091666666666667,
+      "aeb_mean_s": 0.4891666666666666
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "off",
+      "episodes": 20,
+      "collisions": 0,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "base",
+      "episodes": 20,
+      "collisions": 0,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "vn",
+      "episodes": 20,
+      "collisions": 0,
+      "fcw_s": 15.283333333333335,
+      "aeb_s": 6.949999999999994,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.7641666666666668,
+      "aeb_mean_s": 0.3474999999999997
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "off",
+      "episodes": 140,
+      "collisions": 140,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "base",
+      "episodes": 140,
+      "collisions": 140,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "vn",
+      "episodes": 140,
+      "collisions": 0,
+      "fcw_s": 19.266666666666666,
+      "aeb_s": 100.0166666666667,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.1376190476190476,
+      "aeb_mean_s": 0.7144047619047621
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "off",
+      "episodes": 40,
+      "collisions": 40,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "base",
+      "episodes": 40,
+      "collisions": 40,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "vn",
+      "episodes": 40,
+      "collisions": 0,
+      "fcw_s": 6.633333333333333,
+      "aeb_s": 35.25000000000002,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.16583333333333333,
+      "aeb_mean_s": 0.8812500000000005
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "off",
+      "episodes": 20,
+      "collisions": 20,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "base",
+      "episodes": 20,
+      "collisions": 20,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "vn",
+      "episodes": 20,
+      "collisions": 0,
+      "fcw_s": 2.7,
+      "aeb_s": 15.53333333333334,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.135,
+      "aeb_mean_s": 0.7766666666666671
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "off",
+      "episodes": 140,
+      "collisions": 8,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 0.05714285714285714,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "base",
+      "episodes": 140,
+      "collisions": 1,
+      "fcw_s": 10.683333333333335,
+      "aeb_s": 43.13333333333333,
+      "collision_rate": 0.007142857142857143,
+      "fcw_mean_s": 0.07630952380952383,
+      "aeb_mean_s": 0.3080952380952381
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "episodes": 140,
+      "collisions": 0,
+      "fcw_s": 109.93333333333328,
+      "aeb_s": 249.36666666666648,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.7852380952380948,
+      "aeb_mean_s": 1.7811904761904749
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "off",
+      "episodes": 40,
+      "collisions": 5,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 0.125,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "base",
+      "episodes": 40,
+      "collisions": 1,
+      "fcw_s": 4.483333333333333,
+      "aeb_s": 14.316666666666666,
+      "collision_rate": 0.025,
+      "fcw_mean_s": 0.11208333333333334,
+      "aeb_mean_s": 0.35791666666666666
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "episodes": 40,
+      "collisions": 0,
+      "fcw_s": 31.366666666666685,
+      "aeb_s": 71.18333333333327,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.7841666666666671,
+      "aeb_mean_s": 1.7795833333333317
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "off",
+      "episodes": 20,
+      "collisions": 1,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 0.05,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "base",
+      "episodes": 20,
+      "collisions": 0,
+      "fcw_s": 1.0166666666666668,
+      "aeb_s": 3.9666666666666672,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.05083333333333334,
+      "aeb_mean_s": 0.19833333333333336
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "episodes": 20,
+      "collisions": 0,
+      "fcw_s": 15.666666666666682,
+      "aeb_s": 35.633333333333304,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.7833333333333341,
+      "aeb_mean_s": 1.7816666666666652
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "episodes": 140,
+      "collisions": 140,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "episodes": 140,
+      "collisions": 68,
+      "fcw_s": 186.18333333333314,
+      "aeb_s": 258.1833333333328,
+      "collision_rate": 0.4857142857142857,
+      "fcw_mean_s": 1.329880952380951,
+      "aeb_mean_s": 1.844166666666663
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "episodes": 140,
+      "collisions": 0,
+      "fcw_s": 539.7666666666654,
+      "aeb_s": 808.0999999999981,
+      "collision_rate": 0,
+      "fcw_mean_s": 3.8554761904761814,
+      "aeb_mean_s": 5.7721428571428435
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "episodes": 40,
+      "collisions": 40,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "episodes": 40,
+      "collisions": 21,
+      "fcw_s": 53.550000000000004,
+      "aeb_s": 72.54999999999994,
+      "collision_rate": 0.525,
+      "fcw_mean_s": 1.33875,
+      "aeb_mean_s": 1.8137499999999984
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "episodes": 40,
+      "collisions": 0,
+      "fcw_s": 154.76666666666628,
+      "aeb_s": 231.43333333333274,
+      "collision_rate": 0,
+      "fcw_mean_s": 3.869166666666657,
+      "aeb_mean_s": 5.7858333333333185
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "episodes": 20,
+      "collisions": 20,
+      "fcw_s": 0,
+      "aeb_s": 0,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "episodes": 20,
+      "collisions": 14,
+      "fcw_s": 25.383333333333344,
+      "aeb_s": 31.383333333333326,
+      "collision_rate": 0.7,
+      "fcw_mean_s": 1.2691666666666672,
+      "aeb_mean_s": 1.5691666666666664
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "episodes": 20,
+      "collisions": 0,
+      "fcw_s": 76.29999999999983,
+      "aeb_s": 114.63333333333303,
+      "collision_rate": 0,
+      "fcw_mean_s": 3.8149999999999915,
+      "aeb_mean_s": 5.731666666666651
+    }
+  ],
+  "duplicates": {
+    "definition": "SHA-256 of numeric actor states in stable order, scoped to scenario; initial signature ignores mode/split/seed, trajectory signature includes times and actor states but excludes alerts. Exact duplicates only, not near-duplicates.",
+    "initial_states": {
+      "unique_signatures": 1400,
+      "repeated_groups": 1400,
+      "duplicate_episodes_beyond_first": 2800,
+      "repeated_groups_across_distinct_seeds": 0,
+      "cross_split_groups": 0,
+      "cross_split_examples": []
+    },
+    "physical_trajectories": {
+      "unique_signatures": 3226,
+      "repeated_groups": 837,
+      "duplicate_episodes_beyond_first": 974,
+      "repeated_groups_across_distinct_seeds": 0,
+      "cross_split_groups": 0,
+      "cross_split_examples": []
+    }
+  },
+  "coverage": {
+    "scenario_families": [
+      "lead_brake",
+      "cutin",
+      "weave",
+      "passby",
+      "blind",
+      "squeeze",
+      "oncoming_edge"
+    ],
+    "controller_modes": [
+      "off",
+      "base",
+      "vn"
+    ],
+    "options": {
+      "egoKmh": 50,
+      "reactionTime": null,
+      "sensorDelay": 0,
+      "sensorNoise": 0,
+      "demoContext": false
+    },
+    "missing_domains": [
+      "pedestrians",
+      "weather variation",
+      "real sensor observations",
+      "real-world geographic calibration",
+      "unseen scenario families"
+    ],
+    "cross_split_seed_rule": "seed mod 10; checked by reader"
+  },
+  "warnings": [
+    "Repeated initial states across controller modes are expected paired experiments, not independent samples.",
+    "Single fixed ego starting speed and 7 scenario families; seed growth alone does not add unseen behavior families.",
+    "Actor-frame summaries weight long episodes and many-actor scenarios more; termination at collisions truncates future labels."
+  ],
+  "limits": "Technical integrity/diversity description, not certification of real-world realism, novelty, release rights or external validation."
+}
