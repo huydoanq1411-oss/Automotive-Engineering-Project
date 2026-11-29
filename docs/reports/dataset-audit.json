@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "episodes": 4200,
+  "frames": 383405,
+  "collision_episodes": 1514,
+  "manifest_sha256": "21250ab535e60eb24c4e0727aa624b951fc8863a8f6bef4676c47c7a5aef04fc",
+  "auditor_sha256": "c63824c7ee8c6b819da57ca96deadf20bc9cb74832d73dfd0f7cb6304a2777a2",
+  "implementation": "Python stdlib, no sim.js imports",
+  "limits": "Checks sampled frames and artifact consistency only; cannot detect between-frame tunnelling or validate real-world physics. Not third-party review."
+}

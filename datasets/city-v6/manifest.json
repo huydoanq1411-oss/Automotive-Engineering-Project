@@ -1,0 +1,41 @@
+{
+  "dataset": "vn-city-adas-synthetic",
+  "version": "2.0.0",
+  "generated_at": "2026-11-27T13:58:55.776Z",
+  "generator_sha256": "d419da1d72d020e635f41c902fd15d4e1c20ec7e0d87fc5ebdbcdde382a9e4f7",
+  "city_core_sha256": "68f418b14260de06248283667b9bac2eafe9df4d3e332b42bdd547dba7908dcf",
+  "seeds": {
+    "first": 1,
+    "last": 50
+  },
+  "scenarios": [
+    "city_lead_brake",
+    "city_cutin",
+    "city_weave",
+    "city_passby",
+    "city_blind",
+    "city_squeeze",
+    "city_oncoming_edge"
+  ],
+  "modes": [
+    "off"
+  ],
+  "options": {
+    "duration_s": 20,
+    "nearby_actors": 12,
+    "incident_distance": "24-36 m where route geometry permits"
+  },
+  "simulation_dt_s": 0.016666666666666666,
+  "sample_every_steps": 6,
+  "split_rule": "seed % 10: 0..6 train, 7..8 validation, 9 test; every City scenario uses every seed",
+  "episodes": 350,
+  "frames": 69380,
+  "collision_episodes": 8,
+  "spawned_incident_episodes": 350,
+  "coordinate_frame": "ego-centric: x lateral, y longitudinal; actor positions and velocities transformed at each frame",
+  "files": {
+    "episodes.csv": "4550bd65dfe4be6818e1cada32cef1a8c3b81673655392494de449645bb1a1ef",
+    "trajectories.jsonl": "b1bbffe8b461d1b3067a9a35e90961d919cbf0b229b6013d2c2012497d6431f3"
+  },
+  "limitations": "Synthetic City state; nearest 12 road vehicles only; no camera data; labels are ego collisions in simulation."
+}

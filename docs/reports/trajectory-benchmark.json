@@ -1,0 +1,3262 @@
+{
+  "task": "motorcycle trajectory forecasting",
+  "dataset": "vn-adas-synthetic",
+  "version": "1.0.0",
+  "episodes": 4200,
+  "source_hashes": {
+    "manifest": "21250ab535e60eb24c4e0727aa624b951fc8863a8f6bef4676c47c7a5aef04fc",
+    "trajectories": "9e5496944a14692fdcf1e8531c44ad9b52e6170279301eaaf42446faf884b75c",
+    "episodes": "3396798b0f97c1191471a0c02c91e2c07e39533b3322bc67eecb1876f4ed1817",
+    "runner": "362f76d382a4ca4127e1e2bee41637b7b231ab9a49869fc9807383b922a11fe6",
+    "reader": "c451c7d59d37734fc2bb0896ada071bb8adf9f85bf7dea378dddf018a329b713",
+    "metrics": "5adc5caccd6b37f707a2a0bf87a3685e6e80deb598bb1d8f6101944496a588e7"
+  },
+  "protocol": {
+    "horizons_s": [
+      0.5,
+      1
+    ],
+    "origin_stride_s": 0.5,
+    "sample_dt_s": 0.1,
+    "actors": "moto only; all controller modes, reported separately",
+    "inputs": "origin x,y,vx,vy only; no future labels, alerts or terminal metadata",
+    "training": "none; fixed physics baselines, no tuning on test",
+    "metrics": "Euclidean errors in metres; ADE mean over future samples; FDE at horizon; micro mean over actor-windows",
+    "censoring": "Skip missing/irregular future, no extrapolation or windows crossing episode boundaries",
+    "limitations": "Overlapping windows are correlated; long episodes/multi-actor scenarios weigh more; collision termination induces survivorship bias; synthetic ground truth, no real-world claim"
+  },
+  "summaries": [
+    {
+      "split": "train",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 107742,
+      "ade_m": 3.2233132604712806,
+      "fde_m": 5.371991272228089
+    },
+    {
+      "split": "train",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 107742,
+      "ade_m": 0.05004610623652877,
+      "fde_m": 0.10664817261857773
+    },
+    {
+      "split": "train",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 102282,
+      "ade_m": 5.912203808864643,
+      "fde_m": 10.747548530718468
+    },
+    {
+      "split": "train",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 102282,
+      "ade_m": 0.15391150261082598,
+      "fde_m": 0.3784755555275778
+    },
+    {
+      "split": "validation",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 30432,
+      "ade_m": 3.1925987256503494,
+      "fde_m": 5.320809323908318
+    },
+    {
+      "split": "validation",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 30432,
+      "ade_m": 0.049332375528972405,
+      "fde_m": 0.10499550105229474
+    },
+    {
+      "split": "validation",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 28872,
+      "ade_m": 5.856074266532387,
+      "fde_m": 10.645568859498306
+    },
+    {
+      "split": "validation",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 28872,
+      "ade_m": 0.1509206591227979,
+      "fde_m": 0.3707006365688114
+    },
+    {
+      "split": "test",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 15462,
+      "ade_m": 3.229427469449459,
+      "fde_m": 5.382192540497219
+    },
+    {
+      "split": "test",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 15462,
+      "ade_m": 0.05030624098767984,
+      "fde_m": 0.10752924898651159
+    },
+    {
+      "split": "test",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 14682,
+      "ade_m": 5.923866233569801,
+      "fde_m": 10.768737774168542
+    },
+    {
+      "split": "test",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 14682,
+      "ade_m": 0.1553253593976227,
+      "fde_m": 0.38295876231063514
+    }
+  ],
+  "coverage": [
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 774,
+      "evaluated": 634,
+      "skipped": 140
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 774,
+      "evaluated": 494,
+      "skipped": 280
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 1358,
+      "evaluated": 1218,
+      "skipped": 140
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 1358,
+      "evaluated": 1078,
+      "skipped": 280
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 3500,
+      "evaluated": 3360,
+      "skipped": 140
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 3500,
+      "evaluated": 3220,
+      "skipped": 280
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 219,
+      "evaluated": 179,
+      "skipped": 40
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 219,
+      "evaluated": 139,
+      "skipped": 80
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 370,
+      "evaluated": 330,
+      "skipped": 40
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 370,
+      "evaluated": 290,
+      "skipped": 80
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 980,
+      "evaluated": 940,
+      "skipped": 40
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 980,
+      "evaluated": 900,
+      "skipped": 80
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 108,
+      "evaluated": 88,
+      "skipped": 20
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 108,
+      "evaluated": 68,
+      "skipped": 40
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 182,
+      "evaluated": 162,
+      "skipped": 20
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 182,
+      "evaluated": 142,
+      "skipped": 40
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 500,
+      "evaluated": 480,
+      "skipped": 20
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 500,
+      "evaluated": 460,
+      "skipped": 40
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 10570,
+      "evaluated": 9870,
+      "skipped": 700
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 10570,
+      "evaluated": 9170,
+      "skipped": 1400
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 15630,
+      "evaluated": 14930,
+      "skipped": 700
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 15630,
+      "evaluated": 14230,
+      "skipped": 1400
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 17040,
+      "evaluated": 16340,
+      "skipped": 700
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 17040,
+      "evaluated": 15640,
+      "skipped": 1400
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 2765,
+      "evaluated": 2565,
+      "skipped": 200
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 2765,
+      "evaluated": 2365,
+      "skipped": 400
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 4430,
+      "evaluated": 4230,
+      "skipped": 200
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 4430,
+      "evaluated": 4030,
+      "skipped": 400
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 4885,
+      "evaluated": 4685,
+      "skipped": 200
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 4885,
+      "evaluated": 4485,
+      "skipped": 400
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 1640,
+      "evaluated": 1540,
+      "skipped": 100
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 1640,
+      "evaluated": 1440,
+      "skipped": 200
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 2315,
+      "evaluated": 2215,
+      "skipped": 100
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 2315,
+      "evaluated": 2115,
+      "skipped": 200
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 2380,
+      "evaluated": 2280,
+      "skipped": 100
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 2380,
+      "evaluated": 2180,
+      "skipped": 200
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 14000,
+      "evaluated": 13440,
+      "skipped": 560
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 14000,
+      "evaluated": 12880,
+      "skipped": 1120
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 14000,
+      "evaluated": 13440,
+      "skipped": 560
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 14000,
+      "evaluated": 12880,
+      "skipped": 1120
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 14000,
+      "evaluated": 13440,
+      "skipped": 560
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 14000,
+      "evaluated": 12880,
+      "skipped": 1120
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 4000,
+      "evaluated": 3840,
+      "skipped": 160
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 4000,
+      "evaluated": 3680,
+      "skipped": 320
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 4000,
+      "evaluated": 3840,
+      "skipped": 160
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 4000,
+      "evaluated": 3680,
+      "skipped": 320
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 4000,
+      "evaluated": 3840,
+      "skipped": 160
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 4000,
+      "evaluated": 3680,
+      "skipped": 320
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 2000,
+      "evaluated": 1920,
+      "skipped": 80
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 2000,
+      "evaluated": 1840,
+      "skipped": 160
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 2000,
+      "evaluated": 1920,
+      "skipped": 80
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 2000,
+      "evaluated": 1840,
+      "skipped": 160
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 2000,
+      "evaluated": 1920,
+      "skipped": 80
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 2000,
+      "evaluated": 1840,
+      "skipped": 160
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 924,
+      "evaluated": 784,
+      "skipped": 140
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 924,
+      "evaluated": 644,
+      "skipped": 280
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 924,
+      "evaluated": 784,
+      "skipped": 140
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 924,
+      "evaluated": 644,
+      "skipped": 280
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 3500,
+      "evaluated": 3360,
+      "skipped": 140
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 3500,
+      "evaluated": 3220,
+      "skipped": 280
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 273,
+      "evaluated": 233,
+      "skipped": 40
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 273,
+      "evaluated": 193,
+      "skipped": 80
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 273,
+      "evaluated": 233,
+      "skipped": 40
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 273,
+      "evaluated": 193,
+      "skipped": 80
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 1000,
+      "evaluated": 960,
+      "skipped": 40
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 1000,
+      "evaluated": 920,
+      "skipped": 80
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 135,
+      "evaluated": 115,
+      "skipped": 20
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 135,
+      "evaluated": 95,
+      "skipped": 40
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 135,
+      "evaluated": 115,
+      "skipped": 20
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 135,
+      "evaluated": 95,
+      "skipped": 40
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 500,
+      "evaluated": 480,
+      "skipped": 20
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 500,
+      "evaluated": 460,
+      "skipped": 40
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 3440,
+      "evaluated": 3300,
+      "skipped": 140
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 3440,
+      "evaluated": 3160,
+      "skipped": 280
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 3492,
+      "evaluated": 3352,
+      "skipped": 140
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 3492,
+      "evaluated": 3212,
+      "skipped": 280
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 3500,
+      "evaluated": 3360,
+      "skipped": 140
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 3500,
+      "evaluated": 3220,
+      "skipped": 280
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 962,
+      "evaluated": 922,
+      "skipped": 40
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 962,
+      "evaluated": 882,
+      "skipped": 80
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 992,
+      "evaluated": 952,
+      "skipped": 40
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 992,
+      "evaluated": 912,
+      "skipped": 80
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 1000,
+      "evaluated": 960,
+      "skipped": 40
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 1000,
+      "evaluated": 920,
+      "skipped": 80
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 493,
+      "evaluated": 473,
+      "skipped": 20
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 493,
+      "evaluated": 453,
+      "skipped": 40
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 500,
+      "evaluated": 480,
+      "skipped": 20
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 500,
+      "evaluated": 460,
+      "skipped": 40
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 500,
+      "evaluated": 480,
+      "skipped": 20
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 500,
+      "evaluated": 460,
+      "skipped": 40
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 839,
+      "evaluated": 699,
+      "skipped": 140
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 839,
+      "evaluated": 559,
+      "skipped": 280
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 2211,
+      "evaluated": 2071,
+      "skipped": 140
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 2211,
+      "evaluated": 1931,
+      "skipped": 280
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 3500,
+      "evaluated": 3360,
+      "skipped": 140
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 3500,
+      "evaluated": 3220,
+      "skipped": 280
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 240,
+      "evaluated": 200,
+      "skipped": 40
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 240,
+      "evaluated": 160,
+      "skipped": 80
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 603,
+      "evaluated": 563,
+      "skipped": 40
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 603,
+      "evaluated": 523,
+      "skipped": 80
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 1000,
+      "evaluated": 960,
+      "skipped": 40
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 1000,
+      "evaluated": 920,
+      "skipped": 80
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "candidates": 120,
+      "evaluated": 100,
+      "skipped": 20
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 1,
+      "candidates": 120,
+      "evaluated": 80,
+      "skipped": 40
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "candidates": 234,
+      "evaluated": 214,
+      "skipped": 20
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 1,
+      "candidates": 234,
+      "evaluated": 194,
+      "skipped": 40
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "candidates": 500,
+      "evaluated": 480,
+      "skipped": 20
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 1,
+      "candidates": 500,
+      "evaluated": 460,
+      "skipped": 40
+    }
+  ],
+  "rows": [
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 634,
+      "ade_m": 2.153710922316703,
+      "fde_m": 3.590784944867667
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 634,
+      "ade_m": 0.03459095688750612,
+      "fde_m": 0.0828180862250563
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 494,
+      "ade_m": 3.9514547107381786,
+      "fde_m": 7.1937127725076
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 494,
+      "ade_m": 0.16019433198383226,
+      "fde_m": 0.424399460188975
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 1218,
+      "ade_m": 2.198395719219547,
+      "fde_m": 3.6643401771098825
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 1218,
+      "ade_m": 0.02134209085937638,
+      "fde_m": 0.0509250136837065
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 1078,
+      "ade_m": 4.043699133843712,
+      "fde_m": 7.354716977080001
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 1078,
+      "ade_m": 0.09031045145338652,
+      "fde_m": 0.23779839208424366
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 3360,
+      "ade_m": 2.115865009730827,
+      "fde_m": 3.526067279310676
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 3360,
+      "ade_m": 0.014274603174661999,
+      "fde_m": 0.03279365079374787
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 3220,
+      "ade_m": 3.878889366160048,
+      "fde_m": 7.050911259576179
+    },
+    {
+      "split": "train",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 3220,
+      "ade_m": 0.05271801242246194,
+      "fde_m": 0.13669565217409557
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 179,
+      "ade_m": 2.1121222795044763,
+      "fde_m": 3.5214013587718593
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 179,
+      "ade_m": 0.03369832402236275,
+      "fde_m": 0.08417132216017449
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 139,
+      "ade_m": 3.8764294675884656,
+      "fde_m": 7.056925746597843
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 139,
+      "ade_m": 0.15437889688251716,
+      "fde_m": 0.41707434052761183
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 330,
+      "ade_m": 2.1546685593897323,
+      "fde_m": 3.5915949136143843
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 330,
+      "ade_m": 0.02084848484852607,
+      "fde_m": 0.051232323232390777
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 290,
+      "ade_m": 3.9639846376211594,
+      "fde_m": 7.210266472156961
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 290,
+      "ade_m": 0.09149425287363663,
+      "fde_m": 0.24128735632196888
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 940,
+      "ade_m": 2.0773865187244893,
+      "fde_m": 3.462013702961505
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 940,
+      "ade_m": 0.01488226950360369,
+      "fde_m": 0.034014184397258944
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 900,
+      "ade_m": 3.808709642186398,
+      "fde_m": 6.923390359852735
+    },
+    {
+      "split": "validation",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 900,
+      "ade_m": 0.054035555555655056,
+      "fde_m": 0.1388148148149946
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 88,
+      "ade_m": 2.1466813519494083,
+      "fde_m": 3.579237856569341
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 88,
+      "ade_m": 0.03739393939395529,
+      "fde_m": 0.09121212121214549
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 68,
+      "ade_m": 3.9350097004584836,
+      "fde_m": 7.164518941784267
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 68,
+      "ade_m": 0.1732549019608066,
+      "fde_m": 0.4588235294117944
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 162,
+      "ade_m": 2.1948862371646576,
+      "fde_m": 3.6588980303253305
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 162,
+      "ade_m": 0.023144032921852287,
+      "fde_m": 0.05448559670788686
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 142,
+      "ade_m": 4.037390792312125,
+      "fde_m": 7.344133038307965
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 142,
+      "ade_m": 0.09765258215969876,
+      "fde_m": 0.256338028169145
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 480,
+      "ade_m": 2.1161190750515124,
+      "fde_m": 3.5266068867198497
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 480,
+      "ade_m": 0.013977777777837397,
+      "fde_m": 0.03233333333343177
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 460,
+      "ade_m": 3.8794159775120085,
+      "fde_m": 7.052003388107923
+    },
+    {
+      "split": "test",
+      "scenario": "cutin",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 460,
+      "ade_m": 0.052202898550828124,
+      "fde_m": 0.1360579710146789
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 9870,
+      "ade_m": 3.052951077990313,
+      "fde_m": 5.087755100008282
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 9870,
+      "ade_m": 0.09143417972720096,
+      "fde_m": 0.1920004268150976
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 9170,
+      "ade_m": 5.596726171028136,
+      "fde_m": 10.171617125985128
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 9170,
+      "ade_m": 0.2740049029112171,
+      "fde_m": 0.6626991345347019
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 14930,
+      "ade_m": 3.0494149550226246,
+      "fde_m": 5.08186894459394
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 14930,
+      "ade_m": 0.08518218995951204,
+      "fde_m": 0.1822967803040476
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 14230,
+      "ade_m": 5.589322541233608,
+      "fde_m": 10.158236101760727
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 14230,
+      "ade_m": 0.26344070734542924,
+      "fde_m": 0.6472967700129711
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 16340,
+      "ade_m": 3.0432001891142435,
+      "fde_m": 5.071505488451043
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 16340,
+      "ade_m": 0.0842713467256794,
+      "fde_m": 0.18100129600085205
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 15640,
+      "ade_m": 5.577353797971507,
+      "fde_m": 10.136448263970403
+    },
+    {
+      "split": "train",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 15640,
+      "ade_m": 0.26217994596910665,
+      "fde_m": 0.6460371108348233
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 2565,
+      "ade_m": 3.0084578571381275,
+      "fde_m": 5.013642007658412
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 2565,
+      "ade_m": 0.09178473292673552,
+      "fde_m": 0.19138887659623022
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 2365,
+      "ade_m": 5.514806898775985,
+      "fde_m": 10.022870388175683
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 2365,
+      "ade_m": 0.2707446912041627,
+      "fde_m": 0.6510776331451865
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 4230,
+      "ade_m": 3.001043180968379,
+      "fde_m": 5.001250758327156
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 4230,
+      "ade_m": 0.08405606044799756,
+      "fde_m": 0.1797017753413795
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 4030,
+      "ade_m": 5.500014547609924,
+      "fde_m": 9.996001018468046
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 4030,
+      "ade_m": 0.2586465703999464,
+      "fde_m": 0.6347327635384173
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 4685,
+      "ade_m": 2.9979881440085125,
+      "fde_m": 4.996135050758798
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 4685,
+      "ade_m": 0.08412086743535468,
+      "fde_m": 0.18066864195285567
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 4485,
+      "ade_m": 5.494137242045937,
+      "fde_m": 9.985157650026057
+    },
+    {
+      "split": "validation",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 4485,
+      "ade_m": 0.2608889276410051,
+      "fde_m": 0.6423686976984303
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 1540,
+      "ade_m": 3.0405816076365895,
+      "fde_m": 5.067142462665833
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 1540,
+      "ade_m": 0.08904247642053857,
+      "fde_m": 0.18818169793502998
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 1440,
+      "ade_m": 5.5732181017234845,
+      "fde_m": 10.128851740949937
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 1440,
+      "ade_m": 0.26843028529421675,
+      "fde_m": 0.6525065335262539
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 2215,
+      "ade_m": 3.0394056334732356,
+      "fde_m": 5.065201361620957
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 2215,
+      "ade_m": 0.08478229550480575,
+      "fde_m": 0.18194894188799132
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 2115,
+      "ade_m": 5.570566921109889,
+      "fde_m": 10.124149594989547
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 2115,
+      "ade_m": 0.26391052669702764,
+      "fde_m": 0.6503675521283351
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 2280,
+      "ade_m": 3.033883995638049,
+      "fde_m": 5.055997340553925
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 2280,
+      "ade_m": 0.08442580198400754,
+      "fde_m": 0.1814122435176531
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 2180,
+      "ade_m": 5.559929300651192,
+      "fde_m": 10.104821637897812
+    },
+    {
+      "split": "test",
+      "scenario": "weave",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 2180,
+      "ade_m": 0.26357688814769675,
+      "fde_m": 0.6497853990608946
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 13440,
+      "ade_m": 3.175079363407352,
+      "fde_m": 5.291714916923728
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 13440,
+      "ade_m": 0.036779984853679455,
+      "fde_m": 0.0788080628722587
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 12880,
+      "ade_m": 5.820612360420765,
+      "fde_m": 10.582208076418791
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 12880,
+      "ade_m": 0.11445997403018035,
+      "fde_m": 0.28244303630199014
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 13440,
+      "ade_m": 3.175079363407352,
+      "fde_m": 5.291714916923728
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 13440,
+      "ade_m": 0.036779984853679455,
+      "fde_m": 0.0788080628722587
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 12880,
+      "ade_m": 5.820612360420765,
+      "fde_m": 10.582208076418791
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 12880,
+      "ade_m": 0.11445997403018035,
+      "fde_m": 0.28244303630199014
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 13440,
+      "ade_m": 3.175079363407352,
+      "fde_m": 5.291714916923728
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 13440,
+      "ade_m": 0.036779984853679455,
+      "fde_m": 0.0788080628722587
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 12880,
+      "ade_m": 5.820612360420765,
+      "fde_m": 10.582208076418791
+    },
+    {
+      "split": "train",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 12880,
+      "ade_m": 0.11445997403018035,
+      "fde_m": 0.28244303630199014
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 3840,
+      "ade_m": 3.1380388297854185,
+      "fde_m": 5.229985633053299
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 3840,
+      "ade_m": 0.035953467521163164,
+      "fde_m": 0.07698389950608936
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 3680,
+      "ade_m": 5.752725656780434,
+      "fde_m": 10.458813657099666
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 3680,
+      "ade_m": 0.11180205824092312,
+      "fde_m": 0.2758436168829457
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 3840,
+      "ade_m": 3.1380388297854185,
+      "fde_m": 5.229985633053299
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 3840,
+      "ade_m": 0.035953467521163164,
+      "fde_m": 0.07698389950608936
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 3680,
+      "ade_m": 5.752725656780434,
+      "fde_m": 10.458813657099666
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 3680,
+      "ade_m": 0.11180205824092312,
+      "fde_m": 0.2758436168829457
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 3840,
+      "ade_m": 3.1380388297854185,
+      "fde_m": 5.229985633053299
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 3840,
+      "ade_m": 0.035953467521163164,
+      "fde_m": 0.07698389950608936
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 3680,
+      "ade_m": 5.752725656780434,
+      "fde_m": 10.458813657099666
+    },
+    {
+      "split": "validation",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 3680,
+      "ade_m": 0.11180205824092312,
+      "fde_m": 0.2758436168829457
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 1920,
+      "ade_m": 3.184385609218549,
+      "fde_m": 5.307228408460947
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 1920,
+      "ade_m": 0.036534098043452236,
+      "fde_m": 0.0786271316273635
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 1840,
+      "ade_m": 5.837701412488545,
+      "fde_m": 10.613271479977136
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 1840,
+      "ade_m": 0.11425750647203706,
+      "fde_m": 0.2827049995039994
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 1920,
+      "ade_m": 3.184385609218549,
+      "fde_m": 5.307228408460947
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 1920,
+      "ade_m": 0.036534098043452236,
+      "fde_m": 0.0786271316273635
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 1840,
+      "ade_m": 5.837701412488545,
+      "fde_m": 10.613271479977136
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 1840,
+      "ade_m": 0.11425750647203706,
+      "fde_m": 0.2827049995039994
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 1920,
+      "ade_m": 3.184385609218549,
+      "fde_m": 5.307228408460947
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 1920,
+      "ade_m": 0.036534098043452236,
+      "fde_m": 0.0786271316273635
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 1840,
+      "ade_m": 5.837701412488545,
+      "fde_m": 10.613271479977136
+    },
+    {
+      "split": "test",
+      "scenario": "passby",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 1840,
+      "ade_m": 0.11425750647203706,
+      "fde_m": 0.2827049995039994
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 784,
+      "ade_m": 4.492824452744579,
+      "fde_m": 7.488040754574296
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 784,
+      "ade_m": 1.6370868662952453e-14,
+      "fde_m": 2.7141979140411973e-14
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 644,
+      "ade_m": 8.233009277661003,
+      "fde_m": 14.969107777565469
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 644,
+      "ade_m": 2.57058048070548e-14,
+      "fde_m": 4.651627599323886e-14
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 784,
+      "ade_m": 4.492824452744579,
+      "fde_m": 7.488040754574296
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 784,
+      "ade_m": 1.6370868662952453e-14,
+      "fde_m": 2.7141979140411973e-14
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 644,
+      "ade_m": 8.233009277661003,
+      "fde_m": 14.969107777565469
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 644,
+      "ade_m": 2.57058048070548e-14,
+      "fde_m": 4.651627599323886e-14
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 3360,
+      "ade_m": 4.502448202329283,
+      "fde_m": 7.504080337215436
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 3360,
+      "ade_m": 1.058910251150457e-13,
+      "fde_m": 1.7710657675867616e-13
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 3220,
+      "ade_m": 8.254488370937015,
+      "fde_m": 15.008160674430878
+    },
+    {
+      "split": "train",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 3220,
+      "ade_m": 1.8500380058134047e-13,
+      "fde_m": 3.413098651187018e-13
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 233,
+      "ade_m": 4.474179165820978,
+      "fde_m": 7.456965276368285
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 233,
+      "ade_m": 1.606459362292806e-14,
+      "fde_m": 2.672921493106128e-14
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 193,
+      "ade_m": 8.19852599355971,
+      "fde_m": 14.906410897381273
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 193,
+      "ade_m": 2.455525707925607e-14,
+      "fde_m": 4.333666413635274e-14
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 233,
+      "ade_m": 4.474179165820978,
+      "fde_m": 7.456965276368285
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 233,
+      "ade_m": 1.606459362292806e-14,
+      "fde_m": 2.672921493106128e-14
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 193,
+      "ade_m": 8.19852599355971,
+      "fde_m": 14.906410897381273
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 193,
+      "ade_m": 2.455525707925607e-14,
+      "fde_m": 4.333666413635274e-14
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 960,
+      "ade_m": 4.485063866947784,
+      "fde_m": 7.475106444912962
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 960,
+      "ade_m": 1.0471318256932688e-13,
+      "fde_m": 1.7567058918643851e-13
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 920,
+      "ade_m": 8.222617089404228,
+      "fde_m": 14.950212889825941
+    },
+    {
+      "split": "validation",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 920,
+      "ade_m": 1.8295454523345605e-13,
+      "fde_m": 3.3698358113615936e-13
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 115,
+      "ade_m": 4.49324392013673,
+      "fde_m": 7.488739866894551
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 115,
+      "ade_m": 1.7485192038219318e-14,
+      "fde_m": 2.9238447411997816e-14
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 95,
+      "ade_m": 8.234008424259043,
+      "fde_m": 14.97092440774371
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 95,
+      "ade_m": 2.6876541927684243e-14,
+      "fde_m": 4.859738342738159e-14
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 115,
+      "ade_m": 4.49324392013673,
+      "fde_m": 7.488739866894551
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 115,
+      "ade_m": 1.7485192038219318e-14,
+      "fde_m": 2.9238447411997816e-14
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 95,
+      "ade_m": 8.234008424259043,
+      "fde_m": 14.97092440774371
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 95,
+      "ade_m": 2.6876541927684243e-14,
+      "fde_m": 4.859738342738159e-14
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 480,
+      "ade_m": 4.502585259751387,
+      "fde_m": 7.504308766252319
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 480,
+      "ade_m": 1.1024358509414976e-13,
+      "fde_m": 1.8292358368772927e-13
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 460,
+      "ade_m": 8.254739642877556,
+      "fde_m": 15.00861753250464
+    },
+    {
+      "split": "test",
+      "scenario": "blind",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 460,
+      "ade_m": 1.938629510545986e-13,
+      "fde_m": 3.580324442717266e-13
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 3300,
+      "ade_m": 4.761278463900132,
+      "fde_m": 7.935463717197261
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 3300,
+      "ade_m": 0.0010852525253459882,
+      "fde_m": 0.002296464646616895
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 3160,
+      "ade_m": 8.729127958784936,
+      "fde_m": 15.871139360765442
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 3160,
+      "ade_m": 0.0036235759495176077,
+      "fde_m": 0.009100210970723683
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 3352,
+      "ade_m": 4.760104950792838,
+      "fde_m": 7.933507817799266
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 3352,
+      "ade_m": 0.0010960620526005334,
+      "fde_m": 0.002319510740010812
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 3212,
+      "ade_m": 8.726881059252653,
+      "fde_m": 15.867053856554975
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 3212,
+      "ade_m": 0.0036570672479730583,
+      "fde_m": 0.009184308842105606
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 3360,
+      "ade_m": 4.759878197821786,
+      "fde_m": 7.933129882871362
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 3360,
+      "ade_m": 0.001095039682634775,
+      "fde_m": 0.002319444444599272
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 3220,
+      "ade_m": 8.72644724482581,
+      "fde_m": 15.86626506439378
+    },
+    {
+      "split": "train",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 3220,
+      "ade_m": 0.0036571428572960744,
+      "fde_m": 0.009188405797365302
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 922,
+      "ade_m": 4.763704547361458,
+      "fde_m": 7.939507355886771
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 922,
+      "ade_m": 0.0011959508316090096,
+      "fde_m": 0.0024114244397599994
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 882,
+      "ade_m": 8.733795150951385,
+      "fde_m": 15.879625562160593
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 882,
+      "ade_m": 0.003786092214798141,
+      "fde_m": 0.00929327286493593
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 952,
+      "ade_m": 4.760579012197279,
+      "fde_m": 7.934298022985126
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 952,
+      "ade_m": 0.0012072829132507574,
+      "fde_m": 0.0024439775911758482
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 912,
+      "ade_m": 8.727803033892476,
+      "fde_m": 15.868730310642155
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 912,
+      "ade_m": 0.0038351608188522653,
+      "fde_m": 0.009433479532405158
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 960,
+      "ade_m": 4.759694965812347,
+      "fde_m": 7.932824570526347
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 960,
+      "ade_m": 0.0012006944445298745,
+      "fde_m": 0.0024375000001393937
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 920,
+      "ade_m": 8.72611126339243,
+      "fde_m": 15.865654233729083
+    },
+    {
+      "split": "validation",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 920,
+      "ade_m": 0.003828985507385221,
+      "fde_m": 0.00943478260893719
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 473,
+      "ade_m": 4.770127205496608,
+      "fde_m": 7.950211408260696
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 473,
+      "ade_m": 0.0009774489077656674,
+      "fde_m": 0.002181113460320569
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 453,
+      "ade_m": 8.74535800005445,
+      "fde_m": 15.900648339875787
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 453,
+      "ade_m": 0.0034506990435499867,
+      "fde_m": 0.008859455482206123
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 480,
+      "ade_m": 4.768631154788645,
+      "fde_m": 7.947717998133674
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 480,
+      "ade_m": 0.001022222222308834,
+      "fde_m": 0.002250000000141383
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 460,
+      "ade_m": 8.742494315171918,
+      "fde_m": 15.89544145538621
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 460,
+      "ade_m": 0.0035449275363716917,
+      "fde_m": 0.009043478261110594
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 480,
+      "ade_m": 4.768631154788645,
+      "fde_m": 7.947717998133674
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 480,
+      "ade_m": 0.001022222222308834,
+      "fde_m": 0.002250000000141383
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 460,
+      "ade_m": 8.742494315171918,
+      "fde_m": 15.89544145538621
+    },
+    {
+      "split": "test",
+      "scenario": "squeeze",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 460,
+      "ade_m": 0.0035449275363716917,
+      "fde_m": 0.009043478261110594
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 699,
+      "ade_m": 2.1064214128417307,
+      "fde_m": 3.5120655898443283
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 699,
+      "ade_m": 0.09499761564139772,
+      "fde_m": 0.17913686218408387
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 559,
+      "ade_m": 3.862958920204433,
+      "fde_m": 7.021911366829542
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 559,
+      "ade_m": 0.16270423375075302,
+      "fde_m": 0.4489862850328024
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 2071,
+      "ade_m": 2.1034267906780655,
+      "fde_m": 3.506108899663447
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 2071,
+      "ade_m": 0.04082729760183817,
+      "fde_m": 0.07984870432969016
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 1931,
+      "ade_m": 3.8558375033289387,
+      "fde_m": 7.009590212894706
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 1931,
+      "ade_m": 0.10127481443127083,
+      "fde_m": 0.24749525289153562
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 3360,
+      "ade_m": 2.1028235422231583,
+      "fde_m": 3.504903035250774
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 3360,
+      "ade_m": 0.02979166666670751,
+      "fde_m": 0.05958333333340078
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 3220,
+      "ade_m": 3.8546692450524693,
+      "fde_m": 7.007558893972513
+    },
+    {
+      "split": "train",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 3220,
+      "ade_m": 0.09007246376818459,
+      "fde_m": 0.21202898550737048
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 200,
+      "ade_m": 2.1064122393948383,
+      "fde_m": 3.5120483532873976
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 200,
+      "ade_m": 0.09533333333333947,
+      "fde_m": 0.1796666666666769
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 160,
+      "ade_m": 3.8629836296633564,
+      "fde_m": 7.0219107642060425
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 160,
+      "ade_m": 0.16270833333333945,
+      "fde_m": 0.4491666666666726
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 563,
+      "ade_m": 2.1035273791875637,
+      "fde_m": 3.506316089906728
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 563,
+      "ade_m": 0.04269094138546999,
+      "fde_m": 0.08333037300183335
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 523,
+      "ade_m": 3.855997487982602,
+      "fde_m": 7.009887898159561
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 523,
+      "ade_m": 0.10412842574894482,
+      "fde_m": 0.2551943913321685
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 960,
+      "ade_m": 2.102823542223026,
+      "fde_m": 3.5049030352508
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 960,
+      "ade_m": 0.029791666666707534,
+      "fde_m": 0.05958333333340034
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 920,
+      "ade_m": 3.854669245052244,
+      "fde_m": 7.0075588939724005
+    },
+    {
+      "split": "validation",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 920,
+      "ade_m": 0.09007246376818547,
+      "fde_m": 0.2120289855073736
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 100,
+      "ade_m": 2.1064122393948357,
+      "fde_m": 3.5120483532873994
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 100,
+      "ade_m": 0.09533333333333922,
+      "fde_m": 0.17966666666667686
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 80,
+      "ade_m": 3.8629836296633577,
+      "fde_m": 7.021910764206043
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "off",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 80,
+      "ade_m": 0.16270833333333917,
+      "fde_m": 0.4491666666666724
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 214,
+      "ade_m": 2.1039974151297223,
+      "fde_m": 3.507240288814173
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 214,
+      "ade_m": 0.05123052959504564,
+      "fde_m": 0.09886292834895935
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 194,
+      "ade_m": 3.8570692735998184,
+      "fde_m": 7.011701701874905
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "base",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 194,
+      "ade_m": 0.11103951890039575,
+      "fde_m": 0.2804810996564516
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "stationary",
+      "windows": 480,
+      "ade_m": 2.102823542223073,
+      "fde_m": 3.5049030352508015
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 0.5,
+      "model": "constant_velocity",
+      "windows": 480,
+      "ade_m": 0.02979166666670733,
+      "fde_m": 0.05958333333340015
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "stationary",
+      "windows": 460,
+      "ade_m": 3.854669245052265,
+      "fde_m": 7.007558893972404
+    },
+    {
+      "split": "test",
+      "scenario": "oncoming_edge",
+      "mode": "vn",
+      "horizon_s": 1,
+      "model": "constant_velocity",
+      "windows": 460,
+      "ade_m": 0.09007246376818498,
+      "fde_m": 0.21202898550737298
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "scope": "Preparation and internal dry-run only; no third-party reproduction or legal release approval",
+  "selected_dataset_license": "CC-BY-4.0",
+  "rights_status": "license_selected_rights_unverified",
+  "owner_name_requested": false,
+  "recipient": null,
+  "sent": false,
+  "external_reproduction_status": "not_performed",
+  "package": {
+    "path": ".local-artifacts/review-package-selected-cc/adas-reproduction.zip",
+    "archive": "adas-reproduction.zip",
+    "archive_sha256": "7fa951b97f451edb49a504c0debb6fc98dc04d8d9c464f4c58644d70dacc31da",
+    "archive_bytes": 37307808,
+    "inventory_sha256": "79b34f8f38c6ba86d96cfb1729ddde495d27bc1cba2e167ee473e50074e3d7c7",
+    "inventory_files": 57,
+    "zip_integrity": "passed",
+    "rights_status": "license_selected_rights_unverified",
+    "sent_to": null,
+    "external_reproduction_status": "not_performed",
+    "transfer_authorized": false
+  },
+  "internal_workspace_run": {
+    "machine_status": "passed",
+    "report": ".local-artifacts/reproduction-internal/run.json"
+  },
+  "extracted_package_run": {
+    "machine_status": "passed",
+    "identity_status": "not_verified_external; human reviewer confirmation required",
+    "report": ".local-artifacts/review-unpacked-selected-cc/.local-artifacts/acceptance-run/run.json",
+    "inventory_before": {
+      "status": "passed",
+      "files": 57,
+      "sha256": "79b34f8f38c6ba86d96cfb1729ddde495d27bc1cba2e167ee473e50074e3d7c7"
+    },
+    "inventory_after": {
+      "status": "passed",
+      "files": 57,
+      "sha256": "79b34f8f38c6ba86d96cfb1729ddde495d27bc1cba2e167ee473e50074e3d7c7"
+    },
+    "steps": [
+      {
+        "name": "tests",
+        "exit_code": 0,
+        "duration_s": 1.793,
+        "log_sha256": "cd54909bbab1a8cdcc063871aaba30749cf9b1660f27512823352452e9ac2369"
+      },
+      {
+        "name": "regression",
+        "exit_code": 0,
+        "duration_s": 3.402,
+        "log_sha256": "f07eeead69ca102b2d41e4047f17dfc0a318c4a3eecf7a3b1ced088518a21add"
+      },
+      {
+        "name": "quality",
+        "exit_code": 0,
+        "duration_s": 3.58,
+        "log_sha256": "3fbd73e2992ce92fb32d308af01b342451af6a5d10685c17b81a021b92a46094"
+      },
+      {
+        "name": "trajectory",
+        "exit_code": 0,
+        "duration_s": 2.603,
+        "log_sha256": "ed9c06f769ef0dfc7fbba01d3238c321748b3cafdf67181ff2f2ed56a97458e9"
+      },
+      {
+        "name": "holdout",
+        "exit_code": 0,
+        "duration_s": 14.62,
+        "log_sha256": "8b023fdb66d43587a04ad563162a18fa5bea55a093a25e67724826596b0925ee"
+      },
+      {
+        "name": "methods",
+        "exit_code": 0,
+        "duration_s": 22.911,
+        "log_sha256": "cc6c3a6e1adced3efc12086a56e2096137181f59a22b60bfd0eb767fe468e112"
+      }
+    ],
+    "comparisons": [
+      {
+        "name": "quality",
+        "status": "matched",
+        "fields": [
+          "status",
+          "counts",
+          "integrity",
+          "distributions",
+          "measurements",
+          "groups",
+          "duplicates",
+          "coverage"
+        ],
+        "numeric_relative_tolerance": 1e-09,
+        "reference_sha256": "2194c5f84116fa6122cf5c867150de6de51c59bee718e5b2183bce63c1e7ba84",
+        "actual_sha256": "2194c5f84116fa6122cf5c867150de6de51c59bee718e5b2183bce63c1e7ba84"
+      },
+      {
+        "name": "trajectory",
+        "status": "matched",
+        "fields": [
+          "protocol",
+          "episodes",
+          "summaries",
+          "coverage",
+          "rows"
+        ],
+        "numeric_relative_tolerance": 1e-09,
+        "reference_sha256": "632acc374e1590eeaba4e61f21046090023844148b12cbf177c967ad042659e1",
+        "actual_sha256": "632acc374e1590eeaba4e61f21046090023844148b12cbf177c967ad042659e1"
+      },
+      {
+        "name": "holdout",
+        "status": "matched",
+        "fields": [
+          "seeds",
+          "options",
+          "config",
+          "rows",
+          "paired",
+          "limits"
+        ],
+        "numeric_relative_tolerance": 1e-09,
+        "reference_sha256": "f36943e8ffdfa01ba381e2f74489f41f694881430d19f434390cefdb2e97efc0",
+        "actual_sha256": "b4c838d06a393b61721dc36dcf6ecc01ba48714db20f502793c444bb88612056"
+      },
+      {
+        "name": "methods",
+        "status": "matched",
+        "fields": [
+          "protocol",
+          "config",
+          "reference_config",
+          "total_runs",
+          "paired_initial_state_checks",
+          "rows",
+          "comparisons",
+          "records",
+          "limits"
+        ],
+        "numeric_relative_tolerance": 1e-09,
+        "reference_sha256": "ce88ce18b14378da4cb0d2c51287396917c65fb26b702c5050ba5e4c5b609768",
+        "actual_sha256": "ce88ce18b14378da4cb0d2c51287396917c65fb26b702c5050ba5e4c5b609768"
+      }
+    ]
+  },
+  "next_step": "Await designated external reviewer and appropriate permission to transfer; retain actual reviewer logs and completed record before claiming independent reproduction."
+}

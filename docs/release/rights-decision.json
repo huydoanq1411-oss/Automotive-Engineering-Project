@@ -1,0 +1,25 @@
+﻿{
+    "dataset":  "vn-adas-synthetic",
+    "version":  "1.0.0",
+    "rights_status":  "license_selected_rights_unverified",
+    "owner":  null,
+    "authorized_representative":  null,
+    "coauthor_consents":  [
+
+                          ],
+    "institution_or_funder_basis":  null,
+    "source_provenance_confirmed":  false,
+    "dataset_license":  null,
+    "proposed_dataset_license":  "CC-BY-4.0",
+    "source_code_license":  null,
+    "private_review_permission":  false,
+    "public_release_authorized":  false,
+    "evidence_references":  [
+
+                            ],
+    "approved_at":  null,
+    "reason":  "CC BY 4.0 selected by user; authority to grant rights remains unverified, no recipient selected, no public release or transfer performed.",
+    "selected_dataset_license":  "CC-BY-4.0",
+    "owner_name_requested":  false,
+    "user_instruction":  "Student project; user does not request owner-name confirmation; selects CC license proposed as CC BY 4.0; no recipient selected."
+}

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <radialGradient id="bg" cx="48%" cy="42%" r="78%"><stop stop-color="#06345a"/><stop offset=".55" stop-color="#031c34"/><stop offset="1" stop-color="#06121f"/></radialGradient>
+  <linearGradient id="ttcHead"><stop stop-color="#006877"/><stop offset="1" stop-color="#083948"/></linearGradient>
+  <linearGradient id="lrHead"><stop stop-color="#5a5314"/><stop offset="1" stop-color="#33391c"/></linearGradient>
+  <linearGradient id="rfHead"><stop stop-color="#552331"/><stop offset="1" stop-color="#34212e"/></linearGradient>
+</defs>
+<style>
+  .title{font:800 48px Arial,sans-serif;fill:#f7fbff}.sub{font:400 20px Arial,sans-serif;fill:#9fc1d7}
+  .cardTitle{font:800 30px Arial,sans-serif;fill:#fff}.cardSub{font:700 15px Arial,sans-serif;fill:#c9d9e3}
+  .section{font:700 18px Arial,sans-serif;fill:#9fc1d7}.barLabel{font:700 15px Arial,sans-serif;fill:#9fc1d7}
+  .metricLabel{font:500 18px Arial,sans-serif;fill:#d6e3ec}.metricValue{font:800 20px Arial,sans-serif;fill:#fff}
+  .boxTitle{font:800 25px Arial,sans-serif;fill:#55c7ff}.boxText{font:600 20px Arial,sans-serif;fill:#eef7fb}
+  .source{font:400 17px Arial,sans-serif;fill:#a7c0d0}
+</style>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<text x="38" y="66" class="title" text-anchor="start">KẾT QUẢ VÀ SO SÁNH MÔ HÌNH ML</text>
+<text x="40" y="103" class="sub" text-anchor="start">Đánh giá trên tập test • Dataset tổng hợp từ simulator</text>
+<g>
+    <rect x="38" y="142" width="480" height="450" rx="17" fill="#0d2232" stroke="#19dfd0" stroke-opacity=".25"/>
+    <rect x="38" y="142" width="480" height="72" rx="17" fill="url(#ttcHead)"/><rect x="38" y="197" width="480" height="17" fill="url(#ttcHead)"/>
+    <text x="60" y="187" class="cardTitle" text-anchor="start">TTC</text><text x="494" y="184" class="cardSub" text-anchor="end">Tham chiếu</text>
+    <text x="62" y="249" class="section" text-anchor="start">Hiệu năng trên tập test</text>
+    <rect x="66" y="300" width="76" height="62" rx="8" fill="#08151f"/><rect x="66" y="303.3614457831325" width="76" height="58.63855421686747" rx="8" fill="#19dfd0" opacity=".78"/><text x="104" y="289" class="barLabel" text-anchor="middle">P</text>
+<rect x="178" y="300" width="76" height="62" rx="8" fill="#08151f"/><rect x="178" y="303.0060606060606" width="76" height="58.99393939393939" rx="8" fill="#19dfd0" opacity=".78"/><text x="216" y="289" class="barLabel" text-anchor="middle">R</text>
+<rect x="290" y="300" width="76" height="62" rx="8" fill="#08151f"/><rect x="290" y="303.18429003021146" width="76" height="58.81570996978852" rx="8" fill="#19dfd0" opacity=".78"/><text x="328" y="289" class="barLabel" text-anchor="middle">F1</text>
+<rect x="402" y="300" width="76" height="62" rx="8" fill="#08151f"/><rect x="402" y="305.8646459754046" width="76" height="56.13535402459541" rx="8" fill="#19dfd0" opacity=".78"/><text x="440" y="289" class="barLabel" text-anchor="middle">AP</text><text x="62" y="407" class="metricLabel" text-anchor="start">Precision</text><text x="186" y="407" class="metricValue" text-anchor="start">94.6%</text><text x="290" y="407" class="metricLabel" text-anchor="start">Phát hiện</text><text x="448" y="407" class="metricValue" text-anchor="start">98</text>
+<text x="62" y="452" class="metricLabel" text-anchor="start">Recall</text><text x="186" y="452" class="metricValue" text-anchor="start">95.2%</text><text x="290" y="452" class="metricLabel" text-anchor="start">Bỏ sót</text><text x="448" y="452" class="metricValue" text-anchor="start">1</text>
+<text x="62" y="497" class="metricLabel" text-anchor="start">F1</text><text x="186" y="497" class="metricValue" text-anchor="start">94.9%</text><text x="290" y="497" class="metricLabel" text-anchor="start">Báo nhầm</text><text x="448" y="497" class="metricValue" text-anchor="start">1/41</text>
+<text x="62" y="542" class="metricLabel" text-anchor="start">AP</text><text x="186" y="542" class="metricValue" text-anchor="start">90.5%</text><text x="290" y="542" class="metricLabel" text-anchor="start">Ngưỡng</text><text x="448" y="542" class="metricValue" text-anchor="start">0.50</text>
+  </g>
+<g>
+    <rect x="560" y="142" width="480" height="450" rx="17" fill="#0d2232" stroke="#ffd33d" stroke-opacity=".25"/>
+    <rect x="560" y="142" width="480" height="72" rx="17" fill="url(#lrHead)"/><rect x="560" y="197" width="480" height="17" fill="url(#lrHead)"/>
+    <text x="582" y="187" class="cardTitle" text-anchor="start">Logistic Regression</text><text x="1016" y="184" class="cardSub" text-anchor="end">ML tuyến tính</text>
+    <text x="584" y="249" class="section" text-anchor="start">Hiệu năng trên tập test</text>
+    <rect x="588" y="300" width="76" height="62" rx="8" fill="#08151f"/><rect x="588" y="316.9090909090909" width="76" height="45.09090909090909" rx="8" fill="#ffd33d" opacity=".78"/><text x="626" y="289" class="barLabel" text-anchor="middle">P</text>
+<rect x="700" y="300" width="76" height="62" rx="8" fill="#08151f"/><rect x="700" y="306.8888888888889" width="76" height="55.11111111111111" rx="8" fill="#ffd33d" opacity=".78"/><text x="738" y="289" class="barLabel" text-anchor="middle">R</text>
+<rect x="812" y="300" width="76" height="62" rx="8" fill="#08151f"/><rect x="812" y="312.4" width="76" height="49.6" rx="8" fill="#ffd33d" opacity=".78"/><text x="850" y="289" class="barLabel" text-anchor="middle">F1</text>
+<rect x="924" y="300" width="76" height="62" rx="8" fill="#08151f"/><rect x="924" y="310.41591108498415" width="76" height="51.58408891501587" rx="8" fill="#ffd33d" opacity=".78"/><text x="962" y="289" class="barLabel" text-anchor="middle">AP</text><text x="584" y="407" class="metricLabel" text-anchor="start">Precision</text><text x="708" y="407" class="metricValue" text-anchor="start">72.7%</text><text x="812" y="407" class="metricLabel" text-anchor="start">Phát hiện</text><text x="970" y="407" class="metricValue" text-anchor="start">94</text>
+<text x="584" y="452" class="metricLabel" text-anchor="start">Recall</text><text x="708" y="452" class="metricValue" text-anchor="start">88.9%</text><text x="812" y="452" class="metricLabel" text-anchor="start">Bỏ sót</text><text x="970" y="452" class="metricValue" text-anchor="start">5</text>
+<text x="584" y="497" class="metricLabel" text-anchor="start">F1</text><text x="708" y="497" class="metricValue" text-anchor="start">80.0%</text><text x="812" y="497" class="metricLabel" text-anchor="start">Báo nhầm</text><text x="970" y="497" class="metricValue" text-anchor="start">3/41</text>
+<text x="584" y="542" class="metricLabel" text-anchor="start">AP</text><text x="708" y="542" class="metricValue" text-anchor="start">83.2%</text><text x="812" y="542" class="metricLabel" text-anchor="start">Ngưỡng</text><text x="970" y="542" class="metricValue" text-anchor="start">0.74</text>
+  </g>
+<g>
+    <rect x="1082" y="142" width="480" height="450" rx="17" fill="#0d2232" stroke="#ff596f" stroke-opacity=".25"/>
+    <rect x="1082" y="142" width="480" height="72" rx="17" fill="url(#rfHead)"/><rect x="1082" y="197" width="480" height="17" fill="url(#rfHead)"/>
+    <text x="1104" y="187" class="cardTitle" text-anchor="start">Random Forest</text><text x="1538" y="184" class="cardSub" text-anchor="end">ML cây</text>
+    <text x="1106" y="249" class="section" text-anchor="start">Hiệu năng trên tập test</text>
+    <rect x="1110" y="300" width="76" height="62" rx="8" fill="#08151f"/><rect x="1110" y="304.1585365853658" width="76" height="57.84146341463415" rx="8" fill="#ff596f" opacity=".78"/><text x="1148" y="289" class="barLabel" text-anchor="middle">P</text>
+<rect x="1222" y="300" width="76" height="62" rx="8" fill="#08151f"/><rect x="1222" y="304.5090909090909" width="76" height="57.49090909090909" rx="8" fill="#ff596f" opacity=".78"/><text x="1260" y="289" class="barLabel" text-anchor="middle">R</text>
+<rect x="1334" y="300" width="76" height="62" rx="8" fill="#08151f"/><rect x="1334" y="304.3343465045593" width="76" height="57.66565349544073" rx="8" fill="#ff596f" opacity=".78"/><text x="1372" y="289" class="barLabel" text-anchor="middle">F1</text>
+<rect x="1446" y="300" width="76" height="62" rx="8" fill="#08151f"/><rect x="1446" y="300.90135699873264" width="76" height="61.098643001267355" rx="8" fill="#ff596f" opacity=".78"/><text x="1484" y="289" class="barLabel" text-anchor="middle">AP</text><text x="1106" y="407" class="metricLabel" text-anchor="start">Precision</text><text x="1230" y="407" class="metricValue" text-anchor="start">93.3%</text><text x="1334" y="407" class="metricLabel" text-anchor="start">Phát hiện</text><text x="1492" y="407" class="metricValue" text-anchor="start">98</text>
+<text x="1106" y="452" class="metricLabel" text-anchor="start">Recall</text><text x="1230" y="452" class="metricValue" text-anchor="start">92.7%</text><text x="1334" y="452" class="metricLabel" text-anchor="start">Bỏ sót</text><text x="1492" y="452" class="metricValue" text-anchor="start">1</text>
+<text x="1106" y="497" class="metricLabel" text-anchor="start">F1</text><text x="1230" y="497" class="metricValue" text-anchor="start">93.0%</text><text x="1334" y="497" class="metricLabel" text-anchor="start">Báo nhầm</text><text x="1492" y="497" class="metricValue" text-anchor="start">1/41</text>
+<text x="1106" y="542" class="metricLabel" text-anchor="start">AP</text><text x="1230" y="542" class="metricValue" text-anchor="start">98.5%</text><text x="1334" y="542" class="metricLabel" text-anchor="start">Ngưỡng</text><text x="1492" y="542" class="metricValue" text-anchor="start">0.58</text>
+  </g>
+<rect x="38" y="625" width="742" height="196" rx="16" fill="#07355d" opacity=".9"/>
+<text x="62" y="667" class="boxTitle" text-anchor="start">DIỄN GIẢI</text>
+<text x="62" y="708" class="boxText" text-anchor="start">Random Forest có AP cao nhất (98,5%), cho thấy khả năng</text>
+<text x="62" y="741" class="boxText" text-anchor="start">xếp hạng nguy cơ tốt. TTC có F1 cao hơn tại ngưỡng hiện tại.</text>
+<text x="62" y="774" class="boxText" text-anchor="start">Kết quả không cho thấy ML vượt trội toàn diện.</text>
+<rect x="820" y="625" width="742" height="196" rx="16" fill="#07355d" opacity=".9"/>
+<text x="844" y="667" class="boxTitle" text-anchor="start">GIỚI HẠN</text>
+<text x="844" y="708" class="boxText" text-anchor="start">Train và test cùng simulator, cùng họ kịch bản.</text>
+<text x="844" y="741" class="boxText" text-anchor="start">Cần đánh giá ngoài miền và trên dữ liệu giao thông thực.</text>
+<text x="844" y="774" class="boxText" text-anchor="start">Mô hình ML hiện chưa trực tiếp phát lệnh phanh.</text>
+<text x="40" y="866" class="source" text-anchor="start">Nguồn: Artifact của đồ án • train_model/training_report.json</text>
+</svg>

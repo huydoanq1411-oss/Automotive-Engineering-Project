@@ -1,0 +1,17 @@
+﻿{
+  "id": "matched-method-comparison-2026-10-27",
+  "seed_first": 20001,
+  "seed_last": 20200,
+  "scenarios": ["lead_brake", "cutin", "weave", "passby", "blind", "squeeze", "oncoming_edge"],
+  "methods": ["off", "base", "vn", "ttc1d_drac", "ttc2d_drac"],
+  "conditions": {
+    "nominal": {"egoKmh": 50, "reactionTime": null, "sensorDelay": 0, "sensorNoise": 0},
+    "delayed_noisy": {"egoKmh": 50, "reactionTime": null, "sensorDelay": 0.2, "sensorNoise": 0.15},
+    "speed_35": {"egoKmh": 35, "reactionTime": null, "sensorDelay": 0, "sensorNoise": 0},
+    "speed_65": {"egoKmh": 65, "reactionTime": null, "sensorDelay": 0, "sensorNoise": 0}
+  },
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 27102026,
+  "control_rule": "Same build/step/sensorObjects/physics/driver and paired initial states; fixed thresholds without test tuning; reference TTC/DRAC policies include shared BSW derived from vn to avoid disabling lane-change protection only for baselines",
+  "scope": "Author-implemented reference formulas in this simulator, not execution/reproduction of SUMO or published full ADAS systems. Local protocol written before this run; no external preregistration."
+}

@@ -1,0 +1,100 @@
+{
+  "protocol": {
+    "seeds": [
+      200,
+      500,
+      1000
+    ],
+    "replicates_per_size": 1,
+    "execution": "fresh child process per size, sequential, no concurrency",
+    "sample_every_steps": 6,
+    "timing": "generate() including JSONL/CSV/manifest writes and hashes; integrity reread timed separately",
+    "memory": "OS-reported peak RSS of worker through generation + integrity verification, MiB; excludes parent",
+    "scope": "same 7 scenario families, same modes/options; more seeds increase sample count, not scenario diversity; filesystem cache and other activity uncontrolled"
+  },
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i5-11320H @ 3.20GHz",
+    "logical_cpus": 8,
+    "system_memory_gib": 15.74490737915039
+  },
+  "runner_sha256": "ea71c048daf469c45e698eb335873aafa79e7c3bfe2ca0a1a8ff02432469b158",
+  "exporter_sha256": "5e0ca305288037fa35c21410f1c1dc426bd7d0218e7790d9b8ea24aace62d545",
+  "simulator_sha256": "197d9de1cac51a22022ddb2f60bfe482a0243eee4538fa34b964adff225dcdfd",
+  "regenerated_200_matches_v1_data": true,
+  "rows": [
+    {
+      "seeds": 200,
+      "episodes": 4200,
+      "frames": 383405,
+      "bytes": 299061759,
+      "generation_s": 8.3108853,
+      "verification_s": 0.2978092000000015,
+      "cpu_s": 7.782,
+      "peak_process_rss_mib": 164.16015625,
+      "episodes_per_s": 505.3613241419659,
+      "frames_per_s": 46132.871067297725,
+      "files": {
+        "episodes.csv": "3396798b0f97c1191471a0c02c91e2c07e39533b3322bc67eecb1876f4ed1817",
+        "trajectories.jsonl": "9e5496944a14692fdcf1e8531c44ad9b52e6170279301eaaf42446faf884b75c"
+      },
+      "manifest_sha256": "cedc94ecacdf90b22951402337a686184620393ba7d2040cfc1690d83b1fcd40",
+      "integrity": "passed",
+      "artifact_dir": ".local-artifacts/dataset-scale/seeds-200",
+      "size_vs_200": 1,
+      "time_vs_200": 1,
+      "rss_vs_200": 1
+    },
+    {
+      "seeds": 500,
+      "episodes": 10500,
+      "frames": 957738,
+      "bytes": 745652563,
+      "generation_s": 16.7079369,
+      "verification_s": 0.7103577000000004,
+      "cpu_s": 18.095,
+      "peak_process_rss_mib": 211.23046875,
+      "episodes_per_s": 628.4438385687224,
+      "frames_per_s": 57322.3376250601,
+      "files": {
+        "episodes.csv": "5e8c925044fab230a9363c7dd4eaea127cbf1ec27b4e540426e379dd63054b87",
+        "trajectories.jsonl": "c292a3d604d130e84e493ae5110a6ebf4ccfc443811bea4c87c06e01b4d5f5b2"
+      },
+      "manifest_sha256": "825d0f185ddf3deddbfdadc2c359686c776aacd4df42714ba1aa0c47e7a83542",
+      "integrity": "passed",
+      "artifact_dir": ".local-artifacts/dataset-scale/seeds-500",
+      "size_vs_200": 2.4933062839371583,
+      "time_vs_200": 2.010367884634384,
+      "rss_vs_200": 1.2867340868530637
+    },
+    {
+      "seeds": 1000,
+      "episodes": 21000,
+      "frames": 1916783,
+      "bytes": 1493601138,
+      "generation_s": 39.982863,
+      "verification_s": 1.655063000000002,
+      "cpu_s": 36.376,
+      "peak_process_rss_mib": 280.265625,
+      "episodes_per_s": 525.2250195289917,
+      "frames_per_s": 47940.11374323044,
+      "files": {
+        "episodes.csv": "61e418816074feb494b71a6097d8ec0d6db0797ab57ab62f15080289b5d68f54",
+        "trajectories.jsonl": "d377a2e7c807e9dd369d4ab60b352e8e866b915fb670d45ec78874f93c055c74"
+      },
+      "manifest_sha256": "f86db9646bf27abc78d72059a0ac64fcd977207d6b6f5e8395d59e781e0ad32e",
+      "integrity": "passed",
+      "artifact_dir": ".local-artifacts/dataset-scale/seeds-1000",
+      "size_vs_200": 4.994289951996169,
+      "time_vs_200": 4.810902997301623,
+      "rss_vs_200": 1.707269482450922
+    }
+  ],
+  "limits": [
+    "One measurement per size; no confidence interval or production capacity guarantee.",
+    "Single machine, sequential generator; no distributed scaling tested.",
+    "Complete generated datasets retained in local artifacts; original v1 unchanged."
+  ]
+}

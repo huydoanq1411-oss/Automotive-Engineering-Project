@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Xe tự lái · Giao thông Việt Nam</title><link rel="stylesheet" href="src/city/city.css"></head>
+<body>
+<header><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 29 14 3M24 29 18 3M16 9v4m0 5v4"/></svg><span>Giao thông Việt Nam<small>Phòng mô phỏng tự lái</small></span></a><nav><a href="index.html">ADAS</a><a href="city.html" aria-current="page">Thành phố</a></nav><span id="asset-status" role="status">Đang khởi tạo 3D…</span></header>
+<main>
+  <div class="title-row"><h1>Xe tự lái</h1></div>
+  <div class="layout">
+    <section class="drive" aria-label="Mô phỏng thành phố">
+      <div class="adas-hud" role="group" aria-label="Cảnh báo an toàn ADAS">
+        <div class="adas-badge" id="fcw-status" data-level="normal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.7 20h18.6L12 3Zm0 6v5m0 3v.1"/></svg><span><small>FCW</small><strong id="fcw-state">Bình thường</strong></span></div>
+        <div class="adas-badge" id="aeb-status" data-level="normal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v6m0 3v.1M4 5l3 2M20 5l-3 2"/></svg><span><small>AEB</small><strong id="aeb-state">Bình thường</strong></span></div>
+        <div class="adas-badge" id="blind-left-status" data-level="normal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6-6 6 6 6M5 12h14"/></svg><span><small>Điểm mù trái</small><strong id="blind-left-state">An toàn</strong></span></div>
+        <div class="adas-badge" id="blind-right-status" data-level="normal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 6 6-6 6M19 12H5"/></svg><span><small>Điểm mù phải</small><strong id="blind-right-state">An toàn</strong></span></div>
+        <div class="adas-badge" id="ttc-status" data-level="normal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 3h6m-3 4v6l3 2"/></svg><span><small>TTC</small><strong id="ttc-value">—</strong></span></div>
+      </div>
+      <div id="scene">
+        <div id="loading">Đang dựng thành phố từ model của bạn…</div>
+      </div>
+      <div class="drive-status">
+        <div id="alert" role="status" aria-live="polite" data-level="normal"><span id="alert-symbol">●</span><div><strong id="alert-title">Sẵn sàng khởi hành</strong><span id="alert-detail">Xe sẽ tuân thủ đèn giao thông và nhường đường tại giao cắt.</span></div></div>
+        <div class="scene-bottom"><div class="speed"><strong id="speed">0</strong><span>km/h</span></div><div><span class="muted">Trạng thái điều khiển</span><strong id="decision">Chờ lệnh khởi hành</strong></div><div class="remaining"><span class="muted">Quãng đường còn lại</span><strong id="remaining">—</strong></div><span id="clock" class="clock">00:00</span></div>
+      </div>
+      <div class="scene-toolbar">
+        <div class="camera-buttons" role="group" aria-label="Góc nhìn"><button data-view="follow" aria-pressed="true">Theo xe</button><button data-view="overview" aria-pressed="false">Toàn cảnh</button><button data-view="driver" aria-pressed="false">Sau xe</button></div>
+        <button id="scene-fullscreen" type="button">Toàn màn hình cảnh <kbd>F</kbd></button>
+      </div>
+      <div class="scene-actions" aria-label="Điều khiển hành trình"><div class="journey-actions"><button id="reset">Đặt lại</button><button id="run" class="primary">Bắt đầu hành trình</button></div><button id="emergency" type="button"><span>Dừng khẩn cấp</span><kbd>Esc</kbd></button></div>
+      <div class="drive-toolbar"><span id="acc-status" title="ACC: tự điều chỉnh tốc độ để giữ khoảng cách">ACC 25 km/h</span><label>Tốc độ mô phỏng <select id="time-scale"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</select></label><label class="sound-toggle"><input type="checkbox" id="adas-sound"> Âm cảnh báo ADAS</label></div>
+    </section>
+    <aside>
+      <section class="adas-controls" aria-labelledby="adas-title">
+        <h2 id="adas-title">Hỗ trợ lái ADAS</h2>
+        <label for="adas-mode">Chế độ ADAS</label>
+        <select id="adas-mode"><option value="off">Tắt ADAS</option><option value="base">Baseline · Ô tô trong làn</option><option value="vn" selected>Tối ưu cho xe máy luồn lách</option></select>
+        <div class="maneuver-controls" role="group" aria-label="Điều khiển chuyển động"><button data-command="auto" aria-pressed="true">Tự lái</button><button data-command="forward" aria-pressed="false">Tiến lên</button><button data-command="brake" aria-pressed="false">Đạp thắng / dừng</button><button data-command="reverse" aria-pressed="false">Lùi xe</button></div>
+        <p id="adas-mode-detail" class="muted" role="status">ACC giữ khoảng cách, FCW cảnh báo, AEB phanh và BSW kiểm tra điểm mù.</p>
+      </section>
+      <section class="map-section"><div class="section-title"><h2>Điểm đến</h2><span class="muted">Bấm một nút trên bản đồ</span></div><label class="sr-only" for="destination">Chọn khu vực đến</label><select id="destination"><option value="4">Khu trung tâm Đông Bắc</option><option value="0">Khu dân cư Tây Bắc</option><option value="14">Công viên phía Đông</option><option value="24">Khu công nghiệp Đông Nam</option><option value="3">Ga tàu điện phía Bắc</option><option value="12">Quảng trường trung tâm</option></select><svg id="minimap" viewBox="-117 -117 234 234" aria-label="Bản đồ đường và các điểm đến"></svg><div class="map-legend"><span><i class="route-key"></i>Lộ trình</span><span><i class="rail-key"></i>Đường sắt</span><span><i class="closed-key"></i>Cấm / sửa chữa</span></div><p id="route-info">Đang tính lộ trình…</p></section>
+      <section class="signal-controls"><div class="section-title"><h2>Đèn giao thông</h2><span id="phase">Tự động</span></div><div class="signal-state"><span id="ns-light" class="signal-dot"></span>Bắc–Nam <span id="ew-light" class="signal-dot"></span>Đông–Tây</div><div class="signal-buttons"><button data-signal="auto" aria-pressed="true">Tự động</button><button data-signal="all-red" aria-pressed="false">Tất cả đỏ</button><button data-signal="ns" aria-pressed="false">Bắc–Nam xanh</button><button data-signal="ew" aria-pressed="false">Đông–Tây xanh</button></div></section>
+      <section class="test-controls"><h2>Tình huống kiểm tra</h2><div class="scenario-buttons"><button data-scenario="red">Dừng đèn đỏ</button><button data-scenario="train">Tàu hỏa đi ngang</button><button data-scenario="vehicle">Xe chắn phía trước</button></div><button id="clear-obstacle">Dọn xe chắn / tiếp tục</button></section>
+      <section class="event-section" aria-labelledby="event-title"><h2 id="event-title">Nhật ký quyết định <span>Trạng thái thực trong mô phỏng</span></h2><ol id="events" aria-live="polite"><li>Chưa có sự kiện. Chọn đích đến để bắt đầu.</li></ol></section>
+      <details class="scope"><summary>Về bộ điều khiển mô phỏng</summary><p>Bộ điều khiển: tìm đường Dijkstra + dự báo khoảng cách + luật nhường đường. Dùng trạng thái mô phỏng, chưa phải mô hình AI học sâu hoặc hệ thống lái xe thật.</p><p>Xe nền hết hành trình hoặc bị kẹt lâu tìm chỗ tấp bên đường khi có khoảng trống an toàn. Xe vẫn hiển thị, không bị xóa hay dịch chuyển tức thời.</p></details>
+    </aside>
+  </div>
+</main>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js"}}</script><script type="module" src="src/city/city-bootstrap.js"></script>
+</body></html>

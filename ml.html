@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,"><title>VN-ADAS · Báo cáo ML</title>
+  <link rel="stylesheet" href="src/ml/report.css">
+  <script defer src="src/ml/report.js"></script>
+</head>
+<body>
+<aside><strong>VN-ADAS / ML</strong><p>Thực nghiệm mô phỏng</p><nav aria-label="Điều hướng"><a href="index.html">Mô phỏng ADAS</a><a href="city.html">Thành phố 3D</a><a href="compare.html">So sánh bộ điều khiển</a><a href="ml.html" aria-current="page">Báo cáo học máy</a></nav><p>Dữ liệu tổng hợp · mode off<br>Chia tập theo seed</p></aside>
+<main>
+  <header><div><h1>Dự báo va chạm</h1><p>Khả năng phát hiện va chạm trong 1 giây tiếp theo.</p></div><a href="assets/ml/report.json" download>Tải báo cáo JSON</a></header>
+  <p id="status" role="status">Đang tải kết quả huấn luyện…</p>
+  <div id="report" hidden>
+    <div class="filters"><label>Mô hình<select id="model"><option value="forest">Random Forest</option><option value="logistic">Logistic Regression</option><option value="ttc">TTC 2D · vận tốc không đổi</option></select></label><label>Tập đánh giá<select id="split"><option value="test">Test · chưa dùng huấn luyện</option><option value="validation">Validation · chọn ngưỡng</option><option value="train">Train · huấn luyện</option></select></label><label>Kịch bản<select id="scenario"><option value="all">Tất cả kịch bản</option></select></label></div>
+    <section aria-label="Chỉ số đánh giá" id="metrics" class="metrics" aria-live="polite"></section>
+    <p id="metric-note" class="note" hidden>Nhóm này không có nhãn dương. Precision/Recall/F1 được quy ước bằng 0 khi không xác định; AP không áp dụng. Xem số báo nhầm trong ma trận.</p>
+    <div class="columns"><section><h2>Đối chiếu ba phương pháp</h2><p>Cùng tập dữ liệu và kịch bản đang chọn. AP là Average Precision.</p><div class="scroll"><table><thead><tr><th>Phương pháp</th><th>Precision</th><th>Recall</th><th>F1</th><th>AP</th></tr></thead><tbody id="comparison"></tbody></table></div><h2>Precision – Recall trên test</h2><p>Đường cong toàn bộ kịch bản của mô hình đang chọn.</p><svg id="pr" viewBox="0 0 600 240" role="img" aria-label="Đường cong Precision Recall"></svg></section>
+    <section><h2>Kết quả phân loại</h2><p id="counts"></p><div class="matrix" id="matrix"></div><h2>Cảnh báo theo lượt trên test</h2><p id="events"></p><p class="note">Thời gian cảnh báo tính trong cửa sổ 1 giây trước va chạm, chỉ trung bình trên lượt phát hiện được. Báo cáo riêng số lượt bị bỏ sót. Lượt an toàn được theo dõi ở các cửa sổ đủ nhãn.</p></section></div>
+    <section><h2>Diễn biến điểm nguy cơ</h2><p>Một lượt test minh họa cho mỗi kịch bản. Nhãn 1 biểu thị va chạm trong 1 giây tiếp theo.</p><label>Lượt mô phỏng<select id="trace"></select></label><svg id="timeline" viewBox="0 0 1000 240" role="img" aria-label="Điểm nguy cơ theo thời gian"></svg><p id="trace-caption"></p></section>
+    <div class="columns"><section><h2>Đặc trưng Random Forest</h2><p>Độ quan trọng theo giảm tạp chất; không biểu thị quan hệ nhân quả.</p><div id="importance"></div></section><section><h2>Giao thức huấn luyện</h2><p id="protocol"></p><div class="scroll"><table><thead><tr><th>Tập</th><th>Lượt</th><th>Mẫu</th><th>Nhãn dương</th></tr></thead><tbody id="splits"></tbody></table></div><p class="note">Đầu vào là trạng thái thật của mô phỏng, chưa phải cảm biến thực. Chỉ dùng mode off; điểm nguy cơ chưa được hiệu chuẩn thành xác suất thực tế. Đây là đánh giá dự báo ngoại tuyến, chưa chứng minh giảm va chạm khi điều khiển xe.</p><details><summary>Huấn luyện lại và nguồn gốc</summary><p>Chạy trong thư mục dự án:</p><pre>.venv/Scripts/python.exe tools/train_collision_ml.py</pre><p>Hoặc Python đã cài requirements-ml.txt. Sau khi chạy xong, tải lại trang này.</p><pre id="provenance"></pre></details></section></div>
+  </div>
+</main></body></html>

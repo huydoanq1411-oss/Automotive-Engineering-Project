@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>So sánh ADAS — cùng kịch bản, cùng seed</title>
+<link rel="stylesheet" href="src/compare/compare.css">
+</head>
+<body>
+<main>
+  <header>
+    <a href="index.html">Mô phỏng đơn</a>
+    <h1>So sánh ADAS</h1>
+    <p>Cùng kịch bản, cùng seed. Quan sát khác biệt giữa hai bộ thông số.</p>
+  </header>
+  <div class="controls" aria-label="Điều khiển mô phỏng">
+    <label>Kịch bản
+      <select id="scenario">
+        <option value="lead_brake">Xe phía trước phanh gấp</option>
+        <option value="cutin" selected>Xe máy cắt ngang đầu xe</option>
+        <option value="weave">Xe máy luồn lách</option>
+        <option value="blind">Xe máy trong điểm mù</option>
+        <option value="squeeze">Xe máy chui khe</option>
+        <option value="oncoming_edge">Ngược chiều sát mép làn</option>
+      </select>
+    </label>
+    <label>Tốc độ phát
+      <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    </label>
+    <button id="restart" type="button">Chạy lại · seed tiếp</button>
+    <button id="pause" type="button" aria-pressed="false">Tạm dừng</button>
+    <output id="seed">Seed 1</output>
+  </div>
+  <div class="comparison">
+    <section aria-labelledby="base-title">
+      <h2 id="base-title">base <span>Giả định cho xe trong làn</span></h2>
+      <canvas id="base-canvas" width="360" height="540" aria-label="Mô phỏng chế độ base"></canvas>
+      <pre id="base-hud"></pre>
+      <p id="base-result" class="result" role="status">ĐANG CHẠY</p>
+    </section>
+    <section aria-labelledby="vn-title">
+      <h2 id="vn-title">vn <span>Dự đoán xe máy luồn lách</span></h2>
+      <canvas id="vn-canvas" width="360" height="540" aria-label="Mô phỏng chế độ vn"></canvas>
+      <pre id="vn-hud"></pre>
+      <p id="vn-result" class="result" role="status">ĐANG CHẠY</p>
+    </section>
+  </div>
+  <footer>
+    <p>AN TOÀN = không ghi nhận va chạm trong lần mô phỏng này. Khi một bên kết thúc, bên còn lại tiếp tục đến hết kịch bản.</p>
+    <p><strong>base là giả định minh họa, không phải kết quả đo trên sản phẩm của hãng xe nào.</strong></p>
+  </footer>
+</main>
+<script src="src/adas/sim.js"></script>
+<script src="src/adas/draw.js"></script>
+<script src="src/compare/compare.js"></script>
+</body>
+</html>

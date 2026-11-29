@@ -1,0 +1,524 @@
+{
+  "simulator_sha256": "197d9de1cac51a22022ddb2f60bfe482a0243eee4538fa34b964adff225dcdfd",
+  "seeds": {
+    "first": 1,
+    "last": 200
+  },
+  "options": {
+    "reactionTime": null,
+    "sensorDelay": 0,
+    "sensorNoise": 0
+  },
+  "config": {
+    "base": {
+      "useLat": false,
+      "mCar": 0.1,
+      "mMoto": 0.1,
+      "motoScale": 1,
+      "fcw": 2.4,
+      "aeb1": 1.5,
+      "aeb2": 1,
+      "confCar": 0.1,
+      "confMoto": 0.4,
+      "bswMinW": 1.2,
+      "bswPredict": 0
+    },
+    "vn": {
+      "useLat": true,
+      "mCar": 0.1,
+      "mMoto": 0.5,
+      "motoScale": 1.3,
+      "fcw": 2.4,
+      "aeb1": 1.5,
+      "aeb2": 1,
+      "confCar": 0.1,
+      "confMoto": 0.1,
+      "bswMinW": 0,
+      "bswPredict": 1
+    }
+  },
+  "variants": {
+    "off": {
+      "mode": "off",
+      "override": {}
+    },
+    "base": {
+      "mode": "base",
+      "override": {}
+    },
+    "vn": {
+      "mode": "vn",
+      "override": {}
+    },
+    "vn_without_lateral": {
+      "mode": "vn",
+      "override": {
+        "useLat": false
+      }
+    },
+    "vn_without_moto_buffer": {
+      "mode": "vn",
+      "override": {
+        "mMoto": 0.1,
+        "motoScale": 1
+      }
+    },
+    "vn_without_fast_confirmation": {
+      "mode": "vn",
+      "override": {
+        "confMoto": 0.4
+      }
+    },
+    "vn_without_moto_bsw": {
+      "mode": "vn",
+      "override": {
+        "bswMinW": 1.2,
+        "bswPredict": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "scenario": "lead_brake",
+      "variant": "off",
+      "runs": 200,
+      "collisions": 200,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "scenario": "lead_brake",
+      "variant": "base",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 2.484666666666665,
+      "aeb_mean_s": 3.0070833333333282
+    },
+    {
+      "scenario": "lead_brake",
+      "variant": "vn",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 2.484666666666665,
+      "aeb_mean_s": 3.0070833333333282
+    },
+    {
+      "scenario": "lead_brake",
+      "variant": "vn_without_lateral",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 2.484666666666665,
+      "aeb_mean_s": 3.0070833333333282
+    },
+    {
+      "scenario": "lead_brake",
+      "variant": "vn_without_moto_buffer",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 2.484666666666665,
+      "aeb_mean_s": 3.0070833333333282
+    },
+    {
+      "scenario": "lead_brake",
+      "variant": "vn_without_fast_confirmation",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 2.484666666666665,
+      "aeb_mean_s": 3.0070833333333282
+    },
+    {
+      "scenario": "lead_brake",
+      "variant": "vn_without_moto_bsw",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 2.484666666666665,
+      "aeb_mean_s": 3.0070833333333282
+    },
+    {
+      "scenario": "cutin",
+      "variant": "off",
+      "runs": 200,
+      "collisions": 200,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "scenario": "cutin",
+      "variant": "base",
+      "runs": 200,
+      "collisions": 157,
+      "collision_rate": 0.785,
+      "fcw_mean_s": 0.4022500000000001,
+      "aeb_mean_s": 0.5879999999999999
+    },
+    {
+      "scenario": "cutin",
+      "variant": "vn",
+      "runs": 200,
+      "collisions": 1,
+      "collision_rate": 0.005,
+      "fcw_mean_s": 1.5486666666666662,
+      "aeb_mean_s": 2.1814999999999944
+    },
+    {
+      "scenario": "cutin",
+      "variant": "vn_without_lateral",
+      "runs": 200,
+      "collisions": 126,
+      "collision_rate": 0.63,
+      "fcw_mean_s": 0.6273333333333341,
+      "aeb_mean_s": 0.9619999999999991
+    },
+    {
+      "scenario": "cutin",
+      "variant": "vn_without_moto_buffer",
+      "runs": 200,
+      "collisions": 2,
+      "collision_rate": 0.01,
+      "fcw_mean_s": 1.452,
+      "aeb_mean_s": 2.064999999999998
+    },
+    {
+      "scenario": "cutin",
+      "variant": "vn_without_fast_confirmation",
+      "runs": 200,
+      "collisions": 8,
+      "collision_rate": 0.04,
+      "fcw_mean_s": 1.1862500000000002,
+      "aeb_mean_s": 2.020583333333329
+    },
+    {
+      "scenario": "cutin",
+      "variant": "vn_without_moto_bsw",
+      "runs": 200,
+      "collisions": 1,
+      "collision_rate": 0.005,
+      "fcw_mean_s": 1.5486666666666662,
+      "aeb_mean_s": 2.1814999999999944
+    },
+    {
+      "scenario": "weave",
+      "variant": "off",
+      "runs": 200,
+      "collisions": 178,
+      "collision_rate": 0.89,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "scenario": "weave",
+      "variant": "base",
+      "runs": 200,
+      "collisions": 45,
+      "collision_rate": 0.225,
+      "fcw_mean_s": 1.1870833333333335,
+      "aeb_mean_s": 1.1816666666666666
+    },
+    {
+      "scenario": "weave",
+      "variant": "vn",
+      "runs": 200,
+      "collisions": 14,
+      "collision_rate": 0.07,
+      "fcw_mean_s": 1.261166666666667,
+      "aeb_mean_s": 1.4409999999999998
+    },
+    {
+      "scenario": "weave",
+      "variant": "vn_without_lateral",
+      "runs": 200,
+      "collisions": 13,
+      "collision_rate": 0.065,
+      "fcw_mean_s": 1.591666666666666,
+      "aeb_mean_s": 1.3676666666666661
+    },
+    {
+      "scenario": "weave",
+      "variant": "vn_without_moto_buffer",
+      "runs": 200,
+      "collisions": 31,
+      "collision_rate": 0.155,
+      "fcw_mean_s": 1.250083333333333,
+      "aeb_mean_s": 1.4266666666666667
+    },
+    {
+      "scenario": "weave",
+      "variant": "vn_without_fast_confirmation",
+      "runs": 200,
+      "collisions": 15,
+      "collision_rate": 0.075,
+      "fcw_mean_s": 1.0106666666666668,
+      "aeb_mean_s": 1.4596666666666656
+    },
+    {
+      "scenario": "weave",
+      "variant": "vn_without_moto_bsw",
+      "runs": 200,
+      "collisions": 14,
+      "collision_rate": 0.07,
+      "fcw_mean_s": 1.261166666666667,
+      "aeb_mean_s": 1.4409999999999998
+    },
+    {
+      "scenario": "passby",
+      "variant": "off",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "scenario": "passby",
+      "variant": "base",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "scenario": "passby",
+      "variant": "vn",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.9544166666666662,
+      "aeb_mean_s": 0.46783333333333327
+    },
+    {
+      "scenario": "passby",
+      "variant": "vn_without_lateral",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "scenario": "passby",
+      "variant": "vn_without_moto_buffer",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.23550000000000015,
+      "aeb_mean_s": 0.023166666666666655
+    },
+    {
+      "scenario": "passby",
+      "variant": "vn_without_fast_confirmation",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.8184166666666668,
+      "aeb_mean_s": 0.4519166666666667
+    },
+    {
+      "scenario": "passby",
+      "variant": "vn_without_moto_bsw",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.9544166666666662,
+      "aeb_mean_s": 0.46783333333333327
+    },
+    {
+      "scenario": "blind",
+      "variant": "off",
+      "runs": 200,
+      "collisions": 200,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "scenario": "blind",
+      "variant": "base",
+      "runs": 200,
+      "collisions": 200,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "scenario": "blind",
+      "variant": "vn",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.14300000000000002,
+      "aeb_mean_s": 0.7540000000000002
+    },
+    {
+      "scenario": "blind",
+      "variant": "vn_without_lateral",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.14300000000000002,
+      "aeb_mean_s": 0.7540000000000002
+    },
+    {
+      "scenario": "blind",
+      "variant": "vn_without_moto_buffer",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.08825000000000001,
+      "aeb_mean_s": 0.5480833333333339
+    },
+    {
+      "scenario": "blind",
+      "variant": "vn_without_fast_confirmation",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.17474999999999993,
+      "aeb_mean_s": 0.7692499999999999
+    },
+    {
+      "scenario": "blind",
+      "variant": "vn_without_moto_bsw",
+      "runs": 200,
+      "collisions": 200,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "scenario": "squeeze",
+      "variant": "off",
+      "runs": 200,
+      "collisions": 14,
+      "collision_rate": 0.07,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "scenario": "squeeze",
+      "variant": "base",
+      "runs": 200,
+      "collisions": 2,
+      "collision_rate": 0.01,
+      "fcw_mean_s": 0.08091666666666665,
+      "aeb_mean_s": 0.30708333333333343
+    },
+    {
+      "scenario": "squeeze",
+      "variant": "vn",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.7848333333333336,
+      "aeb_mean_s": 1.7809166666666667
+    },
+    {
+      "scenario": "squeeze",
+      "variant": "vn_without_lateral",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.7848333333333336,
+      "aeb_mean_s": 1.7809166666666667
+    },
+    {
+      "scenario": "squeeze",
+      "variant": "vn_without_moto_buffer",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.15650000000000008,
+      "aeb_mean_s": 0.5085833333333333
+    },
+    {
+      "scenario": "squeeze",
+      "variant": "vn_without_fast_confirmation",
+      "runs": 200,
+      "collisions": 1,
+      "collision_rate": 0.005,
+      "fcw_mean_s": 0.690833333333335,
+      "aeb_mean_s": 1.6807499999999975
+    },
+    {
+      "scenario": "squeeze",
+      "variant": "vn_without_moto_bsw",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 0.7848333333333336,
+      "aeb_mean_s": 1.7809166666666667
+    },
+    {
+      "scenario": "oncoming_edge",
+      "variant": "off",
+      "runs": 200,
+      "collisions": 200,
+      "collision_rate": 1,
+      "fcw_mean_s": 0,
+      "aeb_mean_s": 0
+    },
+    {
+      "scenario": "oncoming_edge",
+      "variant": "base",
+      "runs": 200,
+      "collisions": 103,
+      "collision_rate": 0.515,
+      "fcw_mean_s": 1.325583333333331,
+      "aeb_mean_s": 1.8105833333333337
+    },
+    {
+      "scenario": "oncoming_edge",
+      "variant": "vn",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 3.8541666666666594,
+      "aeb_mean_s": 5.770833333333318
+    },
+    {
+      "scenario": "oncoming_edge",
+      "variant": "vn_without_lateral",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 4.7968333333333195,
+      "aeb_mean_s": 5.796833333333317
+    },
+    {
+      "scenario": "oncoming_edge",
+      "variant": "vn_without_moto_buffer",
+      "runs": 200,
+      "collisions": 38,
+      "collision_rate": 0.19,
+      "fcw_mean_s": 1.4133333333333327,
+      "aeb_mean_s": 2.1790833333333315
+    },
+    {
+      "scenario": "oncoming_edge",
+      "variant": "vn_without_fast_confirmation",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 3.853999999999993,
+      "aeb_mean_s": 5.734083333333318
+    },
+    {
+      "scenario": "oncoming_edge",
+      "variant": "vn_without_moto_bsw",
+      "runs": 200,
+      "collisions": 0,
+      "collision_rate": 0,
+      "fcw_mean_s": 3.8541666666666594,
+      "aeb_mean_s": 5.770833333333318
+    }
+  ],
+  "interpretation": "Paired seeds; descriptive results only. FCW/AEB in passby are nuisance activation proxies, not event-level false-positive rates. Ablations may interact; no real-world validation."
+}

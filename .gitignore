@@ -1,0 +1,26 @@
+.python/
+.venv/
+.venv-ml/
+.venv-vision/
+*.pt
+.vision-cache/
+.uv-cache/
+__pycache__/
+.playwright-cli/
+
+.taste-skill/
+docs/img/
+cleanup-backup-*.zip
+
+backups/
+.playwright-session/
+
+.local-artifacts/
+
+# Bản bàn giao/đóng gói được tạo từ source hiện tại
+Source_Code/
+Source_Code.zip
+.upload-repo/
+
+# Dữ liệu quỹ đạo đầy đủ vượt giới hạn file GitHub; có thể tái tạo bằng tools/
+datasets/*/trajectories.jsonl

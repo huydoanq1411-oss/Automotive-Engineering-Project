@@ -1,0 +1,26 @@
+﻿{
+    "name":  "adas-vietnam-simulation",
+    "version":  "0.2.0",
+    "private":  true,
+    "scripts":  {
+                    "dev":  "node tools/dev-server.js",
+                    "ml:train": "node tools/train_ml.js",
+                    "start":  "node tools/dev-server.js",
+                    "test":  "node --test tests/*.test.js",
+                    "test:regression":  "node tools/regression_test.js",
+                    "experiment:batch":  "node tools/batch_test.js",
+                    "experiment:ablation":  "node tools/ablation.js",
+                    "experiment:holdout":  "node tools/validate_holdout.js",
+                    "dataset:export":  "node tools/export_dataset.js",
+                    "check:structure":  "node tools/check_structure.js",
+                    "benchmark:trajectory":  "node tools/benchmark_trajectory.js",
+                    "dataset:example":  "node tools/read_dataset_example.js",
+                    "dataset:quality":  "node tools/assess_dataset_quality.js",
+                    "benchmark:scale":  "node tools/benchmark_dataset_scale.js",
+                    "experiment:methods":  "node tools/compare_methods.js",
+                    "review:reproduce":  "node tools/run_reproduction.js"
+                },
+    "engines":  {
+                    "node":  "\u003e=22"
+                }
+}
