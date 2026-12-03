@@ -97,7 +97,7 @@ Việc khẳng định không trùng đồ án khóa trước vẫn cần danh s
 
 | Sản phẩm | Hiện trạng | Vị trí | Việc cần làm trước khi nộp |
 |---|---|---|---|
-| Slide thuyết trình | Nội dung 10 slide, hướng dẫn và ảnh ML đã có; chưa có tệp `.pptx`/`.pdf` xuất cuối trong dự án | `docs/bao-cao-agent/PROMPT_CANVA_THUYET_TRINH.md`, `docs/bao-cao-agent/ML_TRAIN_COMPARISON.png` | Xuất bài Canva cuối thành PDF và PPTX, mở kiểm tra từng slide rồi chép vào thư mục bàn giao |
+| Slide thuyết trình | Nội dung báo cáo và ảnh ML đã có; chưa có tệp `.pptx`/`.pdf` xuất cuối trong dự án | `docs/bao-cao-agent/NOI_DUNG_BAO_CAO.md`, `docs/bao-cao-agent/ML_TRAIN_COMPARISON.png` | Xuất bài thuyết trình cuối thành PDF và PPTX, mở kiểm tra từng slide rồi chép vào thư mục bàn giao |
 | Tiểu luận đồ án | Đã có bản Word hoàn chỉnh và bản thảo 7 chương | `docs/bao-cao-agent/Report_Final_Oto_HOAN_CHINH.docx`, `docs/BAO_CAO_7_CHUONG.md` | Điền thông tin trường, khoa, sinh viên, giảng viên; cập nhật mục lục và kiểm tra quy định định dạng |
 | Source code | Có giao diện, lõi thành phố, lõi ADAS, công cụ, ML và kiểm thử | `index.html`, `city.html`, `src/`, `tools/`, `tests/`, `train_model/` | Giữ README và lệnh chạy; không đưa cache hoặc tệp tạm vào gói nộp |
 | Data | Dataset v1, tài liệu, manifest/hash và báo cáo chất lượng đã có | `datasets/v1/`, `datasets/README.md`, `docs/reports/` | Giữ nguyên tên và hash; ghi rõ dữ liệu tổng hợp và trạng thái quyền phát hành |

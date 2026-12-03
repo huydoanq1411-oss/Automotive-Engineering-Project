@@ -22,5 +22,12 @@ Source_Code/
 Source_Code.zip
 .upload-repo/
 
+# Tài liệu điều phối và prompt nội bộ, không đưa lên GitHub
+docs/bao-cao-agent/STATUS.md
+docs/bao-cao-agent/TASK.md
+docs/bao-cao-agent/NhatKy_BaoCao.md
+docs/bao-cao-agent/PROMPT_CANVA_*.md
+docs/bao-cao-agent/HUONG_DAN_THUYET_TRINH_*
+
 # Dữ liệu quỹ đạo đầy đủ vượt giới hạn file GitHub; có thể tái tạo bằng tools/
 datasets/*/trajectories.jsonl
