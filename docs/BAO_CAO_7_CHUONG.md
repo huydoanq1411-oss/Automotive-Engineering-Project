@@ -215,7 +215,7 @@ Giải quyết lỗi chức năng và chốt bằng chứng nghiệm thu; bổ s
 | YC-09 | Có số đo scale, nêu điều kiện và tài nguyên | 5 | [dataset-scale.json](reports/dataset-scale.json), [giao thức](DATASET_QUALITY_SCALE.md) | Đã đo tới 1.000 seed; mỗi mức một lần, cùng miền kịch bản |
 | YC-10 | ML không dùng tương lai làm đầu vào, không chọn ngưỡng trên test | 6 | [trainer](../tools/train_collision_ml.py), [test ML](../tests/test_collision_ml.py) | Có triển khai/test; điểm nguy cơ chưa hiệu chuẩn |
 | YC-11 | Có baseline và metric ML rõ ràng | 6 | [report.json](../assets/ml/report.json), [giao thức ML](ML_COLLISION.md) | Có LR/RF/TTC; chưa có khoảng tin cậy theo seed |
-| YC-12 | Đặt đóng góp trong nghiên cứu liên quan | 2, 7 | [RELATED_WORK.md](RELATED_WORK.md), [roadmap](CRITERIA_ROADMAP.md) | Có đối chiếu; tính mới thuật toán/không trùng khóa trước chưa xác minh |
+| YC-12 | Đặt đóng góp trong nghiên cứu liên quan | 2, 7 | [RELATED_WORK.md](RELATED_WORK.md) | Có đối chiếu; tính mới thuật toán/không trùng khóa trước chưa xác minh |
 | YC-13 | Có khả năng tái lập bởi người khác | 5–7 | [REPRODUCIBILITY.md](REPRODUCIBILITY.md), [biên bản](release/REPRODUCTION_RECORD.md) | Có giao thức/gói chuẩn bị; chưa có lần chạy bên thứ ba |
 | YC-14 | Có giá trị lâu dài và điều kiện sử dụng rõ | 5, 7 | [rights-decision.json](release/rights-decision.json), schema/reader tại YC-06 | Đã chọn CC BY 4.0, quyền chưa xác minh; thiếu chính sách tương thích schema |
 | YC-15 | Chứng minh hữu ích cho đào tạo/kiểm thử | 1, 7 | [city.html](../city.html), [compare.html](../compare.html), [ml.html](../ml.html) | Có công cụ; chưa có số đo tác vụ/phản hồi người dùng |
