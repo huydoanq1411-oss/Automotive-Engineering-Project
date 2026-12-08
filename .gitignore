@@ -31,3 +31,16 @@ docs/bao-cao-agent/HUONG_DAN_THUYET_TRINH_*
 
 # Dữ liệu quỹ đạo đầy đủ vượt giới hạn file GitHub; có thể tái tạo bằng tools/
 datasets/*/trajectories.jsonl
+
+# Rác hệ điều hành, IDE, Python và Node
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.orig
+*.rej
+*.py[cod]
+.ipynb_checkpoints/
+node_modules/
+coverage/
