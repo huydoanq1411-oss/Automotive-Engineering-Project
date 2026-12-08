@@ -380,7 +380,7 @@ Môi trường Python/cache cục bộ được giữ nguyên và bỏ qua khi �
 
 Mô phỏng chưa bao gồm đầy đủ camera perception, động lực học lốp, độ trễ điều khiển thực, người đi bộ, thời tiết hoặc mọi hành vi giao thông. `base` là cấu hình minh họa, không phải số đo của hãng xe. Không dùng kết quả mô phỏng để kết luận xe thật an toàn.
 
-Xem thêm [hướng dẫn thành phố](docs/CITY_SIMULATOR.md), [sơ đồ](docs/diagrams.md) và [biên bản rà soát dự án](docs/PROJECT_CLEANUP.md).
+Xem thêm [hướng dẫn thành phố](docs/CITY_SIMULATOR.md), [sơ đồ](docs/diagrams.md) và .
 
 ## 13. Tổng kết tiến độ và bổ sung theo ba tiêu chí
 
@@ -394,8 +394,8 @@ Phần lịch sử dưới đây tổng hợp từ mã nguồn và tài liệu c
 | Thành phố 3D | Bản đồ 5×5 nút, Dijkstra, bám làn, chọn/đổi đích, đèn giao thông, tàu, vật cản, giao thông nền | `src/city/city-core.js`, `src/city/city-adas.js`, các module chuyển động/dựng cảnh |
 | Giao diện vận hành | Camera, bản đồ nhỏ, tạm dừng, tốc độ mô phỏng, dừng khẩn cấp và nút tạo tình huống | `city.html`, `index.html`, `compare.html` |
 | Thực nghiệm và hồi quy | Batch 200 seed, so sánh cùng seed, phản ứng tài xế, cảm biến nhiễu/trễ và kiểm thử tự động | `tools/batch_test.js`, `tools/experiments.js`, `tools/regression_test.js`, `tests/` |
-| Tối ưu tài nguyên | Sắp xếp model, loại bản trùng, danh mục SHA-256, giữ Three.js/texture cục bộ | [Rà soát model](docs/MODEL_CLEANUP.md), `assets/city-assets.json` |
-| Dọn dẹp và tài liệu | Loại bản cũ và đầu ra không dùng, lưu bản phục hồi, bổ sung kiến trúc/workflow/hướng dẫn | [Biên bản dọn dẹp](docs/PROJECT_CLEANUP.md), [Tổng quan](README.md) |
+| Tối ưu tài nguyên | Sắp xếp model, loại bản trùng, danh mục SHA-256, giữ Three.js/texture cục bộ | `assets/city-assets.json` |
+| Dọn dẹp và tài liệu | Loại bản cũ và đầu ra không dùng, lưu bản phục hồi, bổ sung kiến trúc/workflow/hướng dẫn | [Tổng quan](README.md) |
 | Nhận diện camera trước đây | Đã từng có nhánh nhận diện camera; sau đó đã gỡ giao diện/backend/trọng số | Chỉ là lịch sử; phiên bản hiện tại đọc trạng thái mô phỏng, không có camera AI |
 | Bổ sung ngày 27/10/2026 | Xuất dataset lượt/quỹ đạo, manifest/hash, chia tập theo seed, tài liệu tái sử dụng và kiểm thử dữ liệu | [Dataset](datasets/README.md), `tools/export_dataset.js`, `tests/dataset.test.js` |
 | Chứng minh đóng góp ngày 27/10/2026 | So sánh off/base/vn và bốn biến thể bỏ từng nhóm cải tiến ADAS | `tools/ablation.js`, [Kết quả ablation](docs/reports/ablation-results.json) |
@@ -418,7 +418,6 @@ Phần lịch sử dưới đây tổng hợp từ mã nguồn và tài liệu c
 | Giao thức và kiểm chứng bổ sung | [Hướng dẫn, kết quả và giới hạn](docs/INDEPENDENT_VALIDATION.md), [holdout](docs/reports/holdout-results.json), [audit](docs/reports/dataset-audit.json) |
 | Nghiên cứu liên quan | [Bảng đối chiếu và phạm vi tuyên bố tính mới](docs/RELATED_WORK.md) |
 | Hồ sơ quyền phát hành | [Nguồn gốc và phần cần xác nhận](docs/DATASET_RIGHTS.md) |
-| Kế hoạch đủ ba tiêu chí | [Các bước, trạng thái và bảng đối chiếu khóa trước](docs/CRITERIA_ROADMAP.md) |
 
 Các bước tiếp theo theo thứ tự phụ thuộc: lấy danh sách đề tài khóa trước và xác nhận chủ sở hữu; xử lý lỗi chức năng còn tồn tại; hoàn thiện minh chứng tái sử dụng và baseline liên quan; kiểm chứng trên kịch bản/dữ liệu khác; nhờ người ngoài nhóm chạy lại. Nhận diện camera, người đi bộ, thời tiết và mô hình vật lý chi tiết là hướng mở rộng, chưa phải chức năng đã hoàn thành.
 
@@ -429,7 +428,6 @@ Các bước tiếp theo theo thứ tự phụ thuộc: lấy danh sách đề t
 
 Đã cập nhật import, đường dẫn tài nguyên, công cụ và kiểm thử. Các file dữ liệu v1 và báo cáo thực nghiệm lịch sử được giữ nguyên nội dung/hash; hash runner/generator trong báo cáo cũ mô tả phiên bản trước khi đổi đường dẫn, không phải hash mã hiện tại. Lõi `src/adas/sim.js` giữ nguyên byte so với phiên bản tạo v1. Muốn đánh giá phiên bản mới, xuất báo cáo mới và lưu metadata mới.
 
-Chi tiết di chuyển và kết quả xác minh nằm trong [biên bản sắp xếp](docs/REORGANIZATION.md).
 
 Kiểm tra sau sắp xếp: 82 liên kết/import tĩnh hợp lệ; cả ba trang đạt kiểm tra trình duyệt, không có lỗi JS/HTTP; hồi quy ADAS và kiểm tra dataset đạt. Lượt chạy bộ Node tests có 81/82 đạt; test dev server thêm sau đó chạy riêng đạt 1/1. Vẫn còn lỗi thành phố đã biết `red-light`/`rail-queue`, xem biên bản. Lệnh `npm test` hiện chọn thêm test dev server ở những lần chạy tiếp theo.
 ## 16. Benchmark tái sử dụng: dự báo quỹ đạo xe máy
@@ -494,7 +492,7 @@ Người dùng đã chọn **CC BY 4.0 cho dataset**, không yêu cầu chốt t
 Đã chuẩn bị:
 
 - [Ghi nhận lựa chọn giấy phép](docs/release/DATASET_LICENSE_SELECTION.md) và [quyết định quyền](docs/release/rights-decision.json).
-- [Hướng dẫn tái lập](docs/REPRODUCIBILITY.md), [thư mời nháp](docs/release/REVIEW_REQUEST.md), [biên bản để người ngoài nhóm tự xác nhận](docs/release/REPRODUCTION_RECORD.md).
+- [Hướng dẫn tái lập](docs/REPRODUCIBILITY.md), [biên bản để người ngoài nhóm tự xác nhận](docs/release/REPRODUCTION_RECORD.md).
 - Gói cục bộ `.local-artifacts/review-package-selected-cc/adas-reproduction.zip`, kèm SHA-256, inventory từng file và biên nhận chuẩn bị. Đây là tập con ADAS/dataset, không chứa thành phố/model/cache/backup hay dữ liệu scale.
 - Runner tự ghi log/exit code, kiểm inventory trước/sau và so các trường kết quả với tham chiếu; không tự xác nhận danh tính/người ngoài nhóm.
 
@@ -502,6 +500,6 @@ Người dùng đã chọn **CC BY 4.0 cho dataset**, không yêu cầu chốt t
 npm run review:reproduce -- .local-artifacts/reproduction-new
 ```
 
-Chạy trên gói giải nén dùng `node tools/run_reproduction.js` (không cần npm install). Đã thử nội bộ trên workspace và kiểm tra lại từ bản ZIP giải nén riêng trên cùng máy; kết quả máy không thay thế biên bản của người ngoài nhóm trên máy khác. Chi tiết bằng chứng chuẩn bị ở [báo cáo](docs/reports/reproduction-preparation.json).
+Chạy trên gói giải nén dùng `node tools/run_reproduction.js` (không cần npm install). Đã thử nội bộ trên workspace và kiểm tra lại từ bản ZIP giải nén riêng trên cùng máy; kết quả máy không thay thế biên bản của người ngoài nhóm trên máy khác. Chi tiết bằng chứng chuẩn bị ở [báo cáo](docs/release/REPRODUCTION_RECORD.md).
 
 Bước còn lại: khi có người nhận và phạm vi chia sẻ được xác nhận, chuyển đúng gói/hash; người đó tự chạy và trả log/biên bản có thật. Nếu quyết định quyền thay đổi, tạo gói mới thay vì dùng bản đóng băng còn ghi chưa xác minh.

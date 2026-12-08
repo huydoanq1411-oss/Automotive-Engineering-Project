@@ -7,7 +7,6 @@ Ngày 27/10/2026. **Quyền phát hành/chuyển gói: chưa xác nhận. Ngư�
 - [Quyết định quyền dạng JSON](release/rights-decision.json): trạng thái pending, chưa có chủ sở hữu/giấy phép hoặc quyền chuyển riêng/công bố.
 - [Mẫu xác nhận của chủ sở hữu](release/OWNER_CONFIRMATION.md): xác nhận căn cứ quyền, sự đồng ý của các bên liên quan và tách quyền cho người kiểm tra nhận gói khỏi quyền phát hành công khai. CC BY 4.0 cho dataset chỉ là đề xuất; mã nguồn cần quyết định riêng.
 - [Hồ sơ nguồn gốc](DATASET_RIGHTS.md): các bằng chứng kỹ thuật đã có và nguồn quyền còn thiếu.
-- [Thư mời nháp](release/REVIEW_REQUEST.md): chưa có người nhận/kênh và chưa gửi.
 - [Biên bản ngoài nhóm](release/REPRODUCTION_RECORD.md): để người chạy thật điền, không ký thay.
 
 Chỉ cập nhật trạng thái đã chốt khi có tên/căn cứ của người có quyền, phạm vi quyết định, ngày xác nhận và bằng chứng thực tế. Không cấp phép hồi tố bằng cách sửa manifest v1 hoặc suy ra quyền từ việc người dùng có mã trên máy. Việc chuẩn bị ZIP không có nghĩa là đã được phép chuyển ZIP.
