@@ -84,19 +84,57 @@
   function agent(map,id,ids,kind='sedan') {
     const path=makePath(map,ids),p=sample(path,0);
     const size=catalog.vehicles[kind]||catalog.vehicles.sedan;
-    return {id,kind,ids,path,s:0,v:0,a:0,...p,reason:'ready',severity:'normal',arrived:false,ignoreRed:false,...size};
+    return {id,kind,ids,path,s:0,v:0,a:0,...p,reason:'ready',severity:'normal',arrived:false,ignoreRed:false,
+      adasEquipped:id==='ego',...size};
+  }
+  // Khoảng trống giao thông thuần hình học cho xe nền, không tạo trạng thái ADAS.
+  function trafficGap(e,other){
+    const points=e.path?.points,width=car=>car.width??catalog.vehicles[car.kind]?.width??1.9;
+    if(!points||points.length<2){
+      const x=other.x-e.x,z=other.z-e.z,along=x*e.dx+z*e.dz;
+      return along>0&&Math.abs(x*e.dz-z*e.dx)<(width(e)+width(other))/2+.3
+        ?along-(e.length+(other.length||4.2))/2:Infinity;
+    }
+    let gap=Infinity;
+    for(let i=1;i<points.length;i++){
+      const a=points[i-1],b=points[i];if(b.s<e.s)continue;if(a.s>e.s+40)break;
+      const span=b.s-a.s;if(span<1e-8)continue;
+      const dx=(b.x-a.x)/span,dz=(b.z-a.z)/span,along=(other.x-a.x)*dx+(other.z-a.z)*dz,at=a.s+along;
+      if(along<0||along>span||at<=e.s||at>e.s+40)continue;
+      const side=Math.abs((other.x-a.x)*dz-(other.z-a.z)*dx);
+      const parallel=(other.dx??0)*dx+(other.dz??1)*dz,lateral=-(other.dx??0)*dz+(other.dz??1)*dx;
+      const halfSide=width(e)/2+Math.abs(parallel)*width(other)/2+Math.abs(lateral)*(other.length||4.2)/2+.3;
+      if(side>=halfSide)continue;
+      gap=Math.min(gap,at-e.s-e.length/2-Math.abs(parallel)*(other.length||4.2)/2-Math.abs(lateral)*width(other)/2);
+    }
+    return gap;
   }
   function avoidTraffic(world,e) {
-    const old=e.path,end=e.s+32,origin=sample(old,e.s);
-    // Never overtake across a junction, railway or the opposing half of the road.
-    if(e.avoiding||end>=old.length||old.stops.some(m=>m.at>e.s-8&&m.at<end+8)||old.crossings.some(m=>Math.abs(m.at-e.s)<44))return false;
+    const old=e.path,origin=sample(old,e.s);
+    if(e.id==='ego'||e.avoiding||e.scripted||e.parked||world.t<(e.overtakeRetryAt||0))return false;
     const objects=[world.ego,...world.traffic,...(world.obstacle?[world.obstacle]:[])].filter(o=>o!==e&&!o.waitingSpawn);
-    for(const centre of [6-(e.width||1.9)/2-.3,(e.width||1.9)/2+.3]){
-      const shift=centre-LANE,raw=[];let safe=true;
+    const blocker=objects.map(other=>({other,gap:trafficGap(e,other)}))
+      .filter(item=>item.other!==world.obstacle&&item.gap>=0&&item.gap<22&&(item.other.v||0)<Math.max(.8,e.v+1))
+      .sort((a,b)=>a.gap-b.gap)[0];
+    if(!blocker)return false;
+    // Quãng vượt ngắn cho xe máy, dài hơn cho ô tô; luôn kết thúc trước nút giao và đường ray.
+    const motorcycle=e.kind==='motorcycle';
+    const desired=motorcycle?16:30;
+    const nextMarker=old.stops.find(m=>m.at>e.s);
+    // Có thể vượt xuyên qua giao lộ thẳng đang xanh; vẫn cấm vượt khi cua hoặc phải dừng đèn.
+    const nextStop=nextMarker&&(nextMarker.turn||nextMarker.signal&&phase(world)!==nextMarker.axis)?nextMarker.at:Infinity;
+    const nextRail=Math.min(...old.crossings.filter(m=>m.at>e.s).map(m=>m.at),Infinity);
+    const safeEnd=Math.min(e.s+desired,nextStop-(motorcycle ? .8 : 8),nextRail-14,old.length-2);
+    if(safeEnd-e.s<(motorcycle?7:16))return false;
+    const end=safeEnd;
+    const shifts=motorcycle?[-1.15,1.15,-2.35,2.35]:[6-(e.width||1.9)/2-.05-LANE,(e.width||1.9)/2+.05-LANE];
+    for(const shift of shifts){
+      const raw=[];let safe=true;
       for(let s=e.s;s<=end;s+=.5){
-        const p=sample(old,s),t=(s-e.s)/32;
+        const p=sample(old,s),t=(s-e.s)/(end-e.s);
         if(p.dx*origin.dx+p.dz*origin.dz<.999){safe=false;break;}
-        const offset=shift*Math.min(1,t*4,(1-t)*4);
+        // Chuyển ngang sớm khi xe trước đang đứng, rồi chỉ nhập làn sau khi đã vượt qua thân xe.
+        const offset=shift*Math.min(1,t*5,(1-t)*5);
         const q={...p,x:p.x-p.dz*offset,z:p.z+p.dx*offset};
         if(objects.some(o=>overlapVehicles({...e,...q,width:e.width+.5,length:e.length+1},o))||!safeRailPosition(world,q)){safe=false;break;}
         raw.push(q);
@@ -107,7 +145,7 @@
       const remap=s=>length+s-end;
       points.push(...old.points.filter(p=>p.s>end).map(p=>({...p,s:remap(p.s)})));
       e.path={points,length:remap(old.length),stops:old.stops.filter(m=>m.at>end).map(m=>({...m,at:remap(m.at),clear:remap(m.clear)})),crossings:[]};
-      e.path.crossings=findCrossings(points);e.s=0;e.avoiding=true;e.stalledTime=0;
+      e.path.crossings=findCrossings(points);e.s=0;e.avoiding=true;e.avoidEnd=length;e.overtakeCount=(e.overtakeCount||0)+1;e.stalledTime=0;
       return true;
     }
     return false;
@@ -119,7 +157,7 @@
       train:{pos:-132,speed:11,length:34,axis:'x',line:RAIL_Z},
       destination:requestedDestination,obstacle:null,adasMode:'vn',contactIds:new Set(),
       collisionSerial:0,collisionEvents:[],command:'auto',incident:null,
-      randomTraffic:{enabled:false,seed:8347,nextAt:7,serial:0,lastKind:null}};
+      randomTraffic:{enabled:false,seed:8347,nextAt:7,serial:0,lastKind:null,maxVehicles:36,cooldownIds:[]}};
     const initialRoute=route(map,requestedStart,requestedDestination);
     const start=initialRoute.length>1?requestedStart:20,destination=initialRoute.length>1?requestedDestination:4;
     world.destination=destination;
@@ -127,10 +165,11 @@
     // Spread traffic over open streets in both directions, with a clear spawn gap.
     world.traffic=[];
     const streets=map.edges.filter(edge=>edge.kind==='open').flatMap(edge=>[[edge.a,edge.b],[edge.b,edge.a]]);
-    // Hai xe máy cho mỗi ô tô để mô phỏng mật độ giao thông đô thị Việt Nam.
+    // Bốn xe máy cho mỗi ô tô để mô phỏng mật độ giao thông đô thị Việt Nam.
     const roadFleet=catalog.fleet.filter(kind=>kind!=='motorcycle');
     const kinds=roadFleet.flatMap(kind=>['motorcycle','motorcycle',kind]);
-    for(let i=0;i<streets.length&&world.traffic.length<44;i++) {
+    // Giữ tổng mật độ vừa sức bản đồ để hàng chờ không khóa chéo các giao lộ.
+    for(let i=0;i<streets.length&&world.traffic.length<16;i++) {
       const [a,b]=streets[(i*17)%streets.length],end=(b+11+i*7)%25,tail=route(map,b,end);
       if(tail.length<2||tail[1]===a)continue;
       const vehicle=agent(map,'npc'+world.traffic.length,[a,...tail],kinds[world.traffic.length%kinds.length]);
@@ -252,7 +291,12 @@
       crossings:[],length:extended.length+shift};
     e.path.crossings=findCrossings(e.path.points);e.arrived=false;
   }
-  function clearVehicleMove(world,e,next){
+  function clearanceBody(e,relaxed=false){
+    if(relaxed)return {...e};
+    const motorcycle=e.kind==='motorcycle';
+    return {...e,length:(e.length||4.2)+(motorcycle?.8:.35),width:(e.width||1.9)+(motorcycle?.5:.35)};
+  }
+  function clearVehicleMove(world,e,next,relaxed=false){
     const travel=distance(e,next),angle=Math.abs(Math.atan2(e.dx*next.dz-e.dz*next.dx,e.dx*next.dx+e.dz*next.dz));
     const steps=Math.max(1,Math.ceil(travel/.2),Math.ceil(angle/.05));
     const objects=[world.ego,...world.traffic,...(world.obstacle?[world.obstacle]:[])];
@@ -262,11 +306,11 @@
       const reach=extent+((other.length||4.2)+(other.width||1.9))/2+.6+travel;
       const separationX=e.x-other.x,separationZ=e.z-other.z;
       if(separationX*separationX+separationZ*separationZ>reach*reach)continue;
-      const padded={...other,length:(other.length||4.2)+.3,width:(other.width||1.9)+.3};
+      const padded=clearanceBody(other,relaxed);
       for(let i=1;i<=steps;i++){
         const t=i/steps,dx=e.dx+(next.dx-e.dx)*t,dz=e.dz+(next.dz-e.dz)*t,n=Math.hypot(dx,dz)||1;
         const p={...e,x:e.x+(next.x-e.x)*t,z:e.z+(next.z-e.z)*t,dx:dx/n,dz:dz/n};
-        if(!overlapVehicles({...p,length:(e.length||4.2)+.3,width:(e.width||1.9)+.3},padded))continue;
+        if(!overlapVehicles(clearanceBody(p,relaxed),padded))continue;
         // A vehicle already inside the clearance margin can move away, never through.
         if(!overlapVehicles(p,other)&&distance(p,other)>distance(e,other)+1e-6)continue;
         return false;
@@ -290,16 +334,17 @@
   function updateAgent(world,e,dt) {
     if(e.id==='ego'&&world.command==='reverse'){reverseAgent(world,e,dt);return;}
     if(e.arrived) return;
-    const assisted=other=>e.id!=='ego'||(world.adasMode!=='off'&&!(world.adasMode==='base'&&other.kind==='motorcycle'));
+    // Xe nền chỉ dùng khoảng trống hình học; ADAS chỉ được đánh giá cho xe chính.
+    const mustAvoid=other=>e.id!=='ego'||(world.adasMode!=='off'&&!(world.adasMode==='base'&&other.kind==='motorcycle'));
     let target=e.id==='ego'?world.limit:Math.min(e.parking?1.5:5.5,world.limit),reason='cruise',severity='normal',stopDistance=Infinity;
-    if(e.id==='ego'){
+    if(e.adasEquipped){
       world.adas=ADAS.evaluate(world);
       target=Math.min(target,world.adas.accTarget);
     }
     const stop=(gap,why,level='warning')=>{if(gap<stopDistance){stopDistance=gap;reason=why;severity=level;}};
-    if(e.id==='ego'&&world.adasMode!=='off'&&world.adas.ttc<1.8)stop(Math.max(0,e.v*(world.adas.ttc-.6)/2),'vehicle','danger');
-    if(e.id==='ego'&&world.emergency) stop(0,'emergency','danger');
-    if(e.id==='ego'&&world.command==='brake'){target=0;reason=e.v>.1?'braking':'stopped';severity='warning';}
+    if(e.adasEquipped&&world.adasMode!=='off'&&world.adas.ttc<1.8)stop(Math.max(0,e.v*(world.adas.ttc-.6)/2),'vehicle','danger');
+    if(e.adasEquipped&&world.emergency) stop(0,'emergency','danger');
+    if(e.adasEquipped&&world.command==='brake'){target=0;reason=e.v>.1?'braking':'stopped';severity='warning';}
     for(const crossing of e.path.crossings) {
       const gap=crossing.at-e.s-10;
       const approach=Math.max(18,e.v*e.v/(2*3)+e.v+3);
@@ -344,16 +389,18 @@
     const objects=[world.ego,...world.traffic,...(world.obstacle?[world.obstacle]:[])].filter(other=>!other.waitingSpawn);
     for(const other of objects) {
       if(other===e) continue;
-      if(!assisted(other))continue;
-      const gap=ADAS.leadGap(e,other)-(e.parking ? .4 : 2.5);
-      if(e.id==='ego'){
+      if(!mustAvoid(other))continue;
+      const rawGap=e.adasEquipped?ADAS.leadGap(e,other):trafficGap(e,other);
+      const followingGap=e.adasEquipped?2.5:(e.parking ? .4 : e.kind==='motorcycle' ? .65 : .9);
+      const gap=rawGap-followingGap;
+      if(e.adasEquipped){
         const parallel=(other.dx??0)*e.dx+(other.dz??1)*e.dz;
         const active=world.demo||world.incident;
         const suddenBrake=(other.a??0)<-3||Boolean(other.scripted&&active?.kind==='lead_brake'&&world.t-active.start>.8);
         // ACC tự điều chỉnh tốc độ khi bám xe đang chạy; chỉ lập điểm dừng khi xe trước phanh gấp hoặc đã dừng.
         if(!other.scripted&&parallel>.7&&(other.v||0)>.2&&!suddenBrake)continue;
       }
-      if(gap<35)stop(Math.max(0,gap),'vehicle',gap<12?'danger':'warning');
+      if(rawGap<(e.adasEquipped?35:22))stop(Math.max(0,gap),'vehicle',gap<6?'danger':'warning');
     }
     const remaining=e.path.length-e.s;
     if(remaining<18) stop(Math.max(0,remaining),'destination','normal');
@@ -365,19 +412,20 @@
     let movement=e.v*dt;
     if(Number.isFinite(stopDistance)) movement=Math.min(movement,Math.max(0,stopDistance));
     const next=sample(e.path,e.s+movement);
+    const collisionDemo=e.id==='ego'&&world.adasMode==='off'&&world.demo;
     // Last-resort swept safety gate: never move the ego into an occupied footprint.
-    for(const other of objects) if(other!==e&&assisted(other)&&distance(next,other)<e.radius+(other.radius||2.1)) {
+    for(const other of objects) if(!collisionDemo&&other!==e&&mustAvoid(other)&&distance(next,other)<e.radius+(other.radius||2.1)) {
       const current=distance(e,other);
       if(!overlapVehicles({...e,...next},other))continue;
       if(distance(next,other)<current) {movement=0;e.v=0;e.a=0;reason='vehicle';severity='danger';break;}
     }
     // Test the physical railway even on paths without crossing markers.
     const actualNext={...e,...sample(e.path,e.s+movement)};
-    if(movement>0&&!world.demo&&!clearVehicleMove(world,e,actualNext)){movement=0;e.v=0;e.a=0;reason='vehicle';severity='danger';}
+    if(!collisionDemo&&movement>0&&!clearVehicleMove(world,e,actualNext,e.tightClearance)){movement=0;e.v=0;e.a=0;reason='vehicle';severity='danger';}
     for(const kind of ['train'])if(railOverlap(world[kind],actualNext)){movement=0;e.v=0;e.a=0;reason=kind;severity='danger';}
     e.s=Math.min(e.path.length,e.s+movement);Object.assign(e,sample(e.path,e.s));
     e.reason=reason;e.severity=severity;
-    if(e.id==='ego'){
+    if(e.adasEquipped){
       world.adas.aeb=world.adasMode!=='off'&&severity==='danger'&&reason==='vehicle'?(e.a<-4||stopDistance<3?2:1):0;
       if(world.adas.fcw&&severity==='normal'){e.reason=world.adas.crossTraffic?'cross-traffic':'collision-risk';e.severity='warning';}
     }
@@ -386,6 +434,8 @@
   }
   function step(world,dt=1/60) {
     dt=clamp(dt,0,.05);world.t+=dt;
+    // Lưu tư thế gần nhất để có thể tách xe nền nếu hai thân xe vô tình chồng lên nhau.
+    for(const e of world.traffic)if(!e.waitingSpawn)e.previousPose={x:e.x,z:e.z,dx:e.dx,dz:e.dz,s:e.s};
     updateRandomTraffic(world);
     updateDemoTraffic(world,dt);
     for(const kind of ['train']) {
@@ -403,8 +453,15 @@
       if(e.scripted||e.parked)continue;
       continueTraffic(world,e);
       updateAgent(world,e,dt);
-      e.stalledTime=e.v<.05&&['vehicle','yield','rail-queue'].includes(e.reason)?(e.stalledTime||0)+dt:0;
-      if(e.stalledTime>3&&e.reason==='vehicle'){avoidTraffic(world,e);e.stalledTime=0;}
+      const unexplained=e.v<.08&&(e.reason==='cruise'||e.reason==='turn');
+      e.unexplainedIdle=unexplained?(e.unexplainedIdle||0)+dt:0;
+      e.tightClearance=e.unexplainedIdle>2;
+      if(e.avoiding&&e.s>(e.avoidEnd||0)+1){delete e.avoiding;delete e.avoidEnd;}
+      // Chuẩn bị vượt khi phải bò lâu phía sau xe chậm, không chờ đến lúc đứng hẳn.
+      e.stalledTime=e.v<4.5&&e.reason==='vehicle'?(e.stalledTime||0)+dt:0;
+      if(e.stalledTime>(e.kind==='motorcycle'?.4:.75)){
+        const passed=avoidTraffic(world,e);e.overtakeRetryAt=world.t+(passed?6:3);e.stalledTime=0;
+      }
     }
     if(world.ego.arrived&&world.pendingDestination!==undefined) {
       const ids=route(world.map,world.ego.ids.at(-1),world.pendingDestination);
@@ -422,6 +479,25 @@
     }
     return true;
   }
+  function separateContact(world,a,b,agents){
+    // Xe chính không bị dịch chuyển; chỉ xe giao thông nền lùi về tư thế an toàn gần nhất.
+    const candidates=[a,b].filter(e=>e.id!=='ego'&&!e.parked).sort((x,y)=>(x.v||0)-(y.v||0));
+    for(const e of candidates){
+      const others=agents.filter(other=>other!==e);
+      const clear=pose=>safeRailPosition(world,pose)&&others.every(other=>!overlapVehicles(pose,other));
+      if(e.previousPose){
+        const pose={...e,...e.previousPose};
+        if(clear(pose)){Object.assign(e,e.previousPose);e.v=Math.max(e.v||0,1.2);e.reason='cruise';return true;}
+      }
+      if(e.scripted||!e.path?.points?.length)continue;
+      for(let back=.25;back<=4;back+=.25){
+        const s=Math.max(0,e.s-back),pose={...e,...sample(e.path,s)};
+        if(!clear(pose))continue;
+        e.s=s;Object.assign(e,sample(e.path,s));e.v=Math.max(e.v||0,1.2);e.reason='cruise';return true;
+      }
+    }
+    return false;
+  }
   function detectContacts(world){
     const contacts=new Set(),cells=new Map();
     const agents=[world.ego,...world.traffic,...(world.obstacle?[world.obstacle]:[])].filter(e=>!e.waitingSpawn);
@@ -436,20 +512,38 @@
           world.collisionEvents.unshift({id:++world.collisionSerial,t:world.t,a:a.id,b:b.id,x:(a.x+b.x)/2,z:(a.z+b.z)/2});
           world.collisionEvents.length=Math.min(world.collisionEvents.length,20);log(world,'collision');
         }
+        separateContact(world,a,b,agents);
       }
       const key=`${cx},${cz}`;if(!cells.has(key))cells.set(key,[]);cells.get(key).push(a);
     }
     world.contactIds=contacts;
   }
-  const scenarioKinds=['lead_brake','cutin','weave','passby','blind','squeeze','oncoming_edge'];
+  const scenarioKinds=['lead_brake','cutin','weave','passby','blind','squeeze','oncoming_edge','overtake','left_edge','reckless'];
   function scenarioSpecs(kind){
-    return kind==='lead_brake'?[['sedan',19,0,5]]:kind==='weave'?[['motorcycle',14,-2,4],['motorcycle',23,2,4],['motorcycle',32,-1,4]]:kind==='squeeze'?[['sedan',21,-3,3],['sedan',21,3,3],['motorcycle',12,0,5]]:kind==='blind'?[['motorcycle',-3,-3,7]]:kind==='oncoming_edge'?[['motorcycle',38,2,-6]]:kind==='passby'?[['motorcycle',10,3.5,5]]:[['motorcycle',18,5,3]];
+    return kind==='lead_brake'?[['sedan',19,0,5]]
+      :kind==='weave'?[['motorcycle',14,-2,4],['motorcycle',23,2,4],['motorcycle',32,-1,4]]
+      :kind==='squeeze'?[['sedan',21,-3,3],['sedan',21,3,3],['motorcycle',12,0,5]]
+      :kind==='blind'?[['motorcycle',-3,-3,7]]
+      :kind==='oncoming_edge'?[['motorcycle',38,2,-6]]
+      :kind==='passby'?[['motorcycle',10,3.5,5]]
+      :kind==='overtake'?[['motorcycle',-12,2.1,10],['motorcycle',-24,-.8,9]]
+      :kind==='left_edge'?[['motorcycle',24,2.4,7],['motorcycle',38,2.1,8]]
+      :kind==='reckless'?[['motorcycle',18,-1.8,8],['motorcycle',31,1.8,7]]
+      :[['motorcycle',18,5,3]];
   }
   function randomValue(world){const r=world.randomTraffic;r.seed=(Math.imul(r.seed,1664525)+1013904223)>>>0;return r.seed/4294967296;}
   function enableRandom(world,enabled){world.randomTraffic.enabled=!!enabled;world.randomTraffic.nextAt=world.t+4+randomValue(world)*5;}
   function spawnIncident(world,requested,fromFar=false){
     if(requested&&!scenarioKinds.includes(requested))return false;
     if(world.demo||world.incident||world.ego.arrived||world.ego.s<1||world.command==='reverse')return false;
+    // Không bơm thêm xe vào một hàng ùn; xe tình huống cũ vẫn ở lại và chạy như xe thường.
+    if(!requested&&(world.ego.v<1||world.traffic.length>=world.randomTraffic.maxVehicles))return false;
+    if(!requested&&world.randomTraffic.cooldownIds.length){
+      const prior=world.traffic.filter(vehicle=>world.randomTraffic.cooldownIds.includes(vehicle.id));
+      const cleared=prior.every(vehicle=>vehicle.v>.5&&distance(vehicle,world.ego)>32);
+      if(!cleared)return false;
+      world.randomTraffic.cooldownIds=[];
+    }
     const e=world.ego,origin=sample(e.path,e.s);let maxLong=0;
     for(let s=e.s+2;s<Math.min(e.path.length,e.s+90);s+=2){const p=sample(e.path,s);if(p.dx*origin.dx+p.dz*origin.dz<.98)break;maxLong=s-e.s;}
     if(maxLong<24)return false;
@@ -461,16 +555,22 @@
       // Tình huống tự động sinh từ xa; tình huống kiểm tra thủ công giữ nguyên vị trí.
       const longs=baseSpecs.map(([,long])=>long),minLong=Math.min(...longs),maxBase=Math.max(...longs);
       const room=Math.max(0,maxLong-3-maxBase),target=28+randomValue(world)*8;
-      const shift=requested&&!fromFar?0:Math.max(0,Math.min(room,target-minLong));
-      if((!requested||fromFar)&&minLong+shift<24)continue;
+      const rearOvertake=kind==='overtake';
+      const shift=rearOvertake||requested&&!fromFar?0:Math.max(0,Math.min(room,target-minLong));
+      if(rearOvertake&&e.s+minLong<3)continue;
+      if(!rearOvertake&&(!requested||fromFar)&&minLong+shift<24)continue;
       const specs=baseSpecs.map(([vehicle,long,lat,v])=>[vehicle,long+shift,lat,requested&&!fromFar||kind!=='blind'?v:4]);
+      if(!requested&&world.traffic.length+specs.length>world.randomTraffic.maxVehicles)continue;
       if(specs.some(([,long])=>long>maxLong-3))continue;
       const id=world.randomTraffic.serial+1;
       const vehicles=specs.map(([vehicle,long,lat,v],i)=>{
         const car=agent(world.map,`incident-${id}-${i}`,e.ids,vehicle);
         return {...car,scripted:true,continuationPath:e.path,originS:e.s,originLong:long,originLat:lat,scriptSpeed:v,x:origin.x+origin.dx*long-origin.dz*lat,z:origin.z+origin.dz*long+origin.dx*lat,dx:origin.dx,dz:origin.dz};
       });
-      if(vehicles.some(car=>!safeRailPosition(world,car)||[e,...world.traffic].some(other=>!other.waitingSpawn&&distance(car,other)<car.radius+other.radius+1)))continue;
+      const occupied=[e,...world.traffic].filter(other=>!other.waitingSpawn);
+      const crowded=vehicles.some(car=>!safeRailPosition(world,car)||occupied.some(other=>overlapVehicles(clearanceBody(car),clearanceBody(other))))||
+        vehicles.some((car,i)=>vehicles.slice(i+1).some(other=>overlapVehicles(clearanceBody(car),clearanceBody(other))));
+      if(crowded)continue;
       world.incident={kind,start:world.t,origin,maxLong,duration:requested&&!fromFar?9:14,ids:vehicles.map(car=>car.id)};
       world.randomTraffic.serial=id;world.randomTraffic.lastKind=kind;world.traffic.push(...vehicles);
       updateDemoTraffic(world);world.adas=ADAS.evaluate(world);log(world,'random-'+kind);return true;
@@ -490,11 +590,12 @@
         e.path.crossings=findCrossings(e.path.points);e.s=0;e.arrived=false;e.waitingSpawn=false;
         delete e.scripted;delete e.continuationPath;
       }
+      world.randomTraffic.cooldownIds=[...ids];
       world.incident=null;world.laneChangeBlocked=false;
       world.randomTraffic.nextAt=world.t+6+randomValue(world)*8;
     }
     if(world.randomTraffic.enabled&&!world.incident&&!world.demo&&world.t>=world.randomTraffic.nextAt){
-      if(!spawnIncident(world))world.randomTraffic.nextAt=world.t+1;
+      if(!spawnIncident(world))world.randomTraffic.nextAt=world.t+4+randomValue(world)*4;
     }
   }
   function guidance(world){
@@ -542,6 +643,19 @@
       if(kind==='weave'){lat=2*Math.sin(t*1.3+e.originLat);vlat=2.6*Math.cos(t*1.3+e.originLat);}
       if(kind==='passby'){lat=-3.8-.45*Math.sin(t*2);vlat=-.9*Math.cos(t*2);}
       if(kind==='oncoming_edge'){lat=Math.max(.7,2-t*.3);vlat=lat>.7?-.3:0;}
+      if(kind==='overtake'){
+        // Xe máy tăng tốc từ phía sau, vượt bên trái rồi nhập lại làn.
+        const merge=clamp((t-2.8)/1.4,0,1),side=e.originLat>0?2.5:-1.2;
+        lat=side*(1-merge)+.25*merge;vlat=merge>0&&merge<1?-side/1.4:0;
+      }
+      if(kind==='left_edge'){
+        // Bám mép trái và đảo nhẹ tay lái nhưng vẫn nằm trong phần đường.
+        lat=e.originLat+.28*Math.sin(t*2.8+e.originLong);vlat=.784*Math.cos(t*2.8+e.originLong);
+      }
+      if(kind==='reckless'){
+        // Luồn lách nhanh qua hai phía để tạo nguy cơ cắt mặt xe ego.
+        lat=2.45*Math.sin(t*1.9+e.originLat);vlat=4.655*Math.cos(t*1.9+e.originLat);
+      }
       // Scripted traffic follows the road, including bends and the route end.
       // Keep the whole vehicle inside the 12-metre carriageway.
       const roadPath=e.continuationPath||path;
@@ -556,7 +670,11 @@
       const vx=road.dx*vl-road.dz*vlat,vz=road.dz*vl+road.dx*vlat,speed=Math.hypot(vx,vz);
       const next={...e,x:road.x-road.dz*lat,z:road.z+road.dx*lat,dx:speed?vx/speed:road.dx,dz:speed?vz/speed:road.dz};
       if(!safeRailPosition(world,next)){e.railDelay=(e.railDelay||0)+dt;e.v=0;continue;}
-      if(world.incident&&dt>0&&!clearVehicleMove(world,e,next)){e.railDelay=(e.railDelay||0)+dt;e.v=0;continue;}
+      // Mọi xe kịch bản đều phải qua cổng va chạm vật lý, kể cả khi chạy thủ công.
+      if(dt>0&&!clearVehicleMove(world,e,next,(e.scriptBlockedTime||0)>.6)){
+        e.scriptBlockedTime=(e.scriptBlockedTime||0)+dt;e.railDelay=(e.railDelay||0)+dt;e.v=0;continue;
+      }
+      e.scriptBlockedTime=0;
       Object.assign(e,{...next,v:speed,dx:speed?vx/speed:origin.dx,dz:speed?vz/speed:origin.dz,waitingSpawn:false});
       // Render scripted motion through the same interpolation path as ordinary traffic.
       e.path={points:[{x:e.x,z:e.z,s:0},{x:e.x+e.dx,z:e.z+e.dz,s:1}],stops:[],crossings:[],length:1};e.s=0;
@@ -587,6 +705,6 @@
     if(kind==='vehicle') {const p=sample(world.ego.path,16);world.obstacle={...p,id:'obstacle',kind:'delivery',v:0,length:4.2,radius:2.1};}
     log(world,'scenario-'+kind);
   }
-  const api={SIZE,LANE,RAIL_Z,createMap,route,makePath,sample,createWorld,step,phase,railRisk,railOverlap,safeRailPosition,setDestination,scenario,adasScenario,setADASMode,setCommand,enableRandom,spawnIncident,overlapVehicles,guidance,edgeKey};
+  const api={SIZE,LANE,RAIL_Z,createMap,route,makePath,sample,createWorld,step,phase,railRisk,railOverlap,safeRailPosition,setDestination,scenario,adasScenario,setADASMode,setCommand,enableRandom,spawnIncident,avoidTraffic,overlapVehicles,guidance,edgeKey};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CitySim=api;
 })(typeof window!=='undefined'?window:globalThis);
