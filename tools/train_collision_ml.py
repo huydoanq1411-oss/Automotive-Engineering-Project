@@ -155,7 +155,13 @@ def main():
     parser.add_argument('--dataset', type=Path, action='append', help='Có thể lặp lại để train từ nhiều Dataset')
     parser.add_argument('--report', type=Path, default=ROOT/'assets/ml/report.json')
     args = parser.parse_args()
-    directories = args.dataset or [ROOT/'datasets/v1', ROOT/'datasets/city-v5']
+    directories = args.dataset or [ROOT/'datasets/v1', ROOT/'datasets/city-v6']
+    def report_path(directory):
+        resolved = directory.resolve()
+        try:
+            return resolved.relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            return resolved.as_posix()
     loaded = [load_data(directory) for directory in directories]
     samples = [sample for group, _, _ in loaded for sample in group]
     excluded = sum(count for _, count, _ in loaded)
@@ -190,7 +196,7 @@ def main():
                   horizon_s=1, sample_interval_s=.2, mode='off', excluded_censored=excluded,
                   features=FEATURES,
                   dataset_hashes={manifest['dataset']:manifest['files'] for manifest in manifests},
-                  datasets=[dict(name=manifest['dataset'],version=manifest['version'],path=str(directory))
+                  datasets=[dict(name=manifest['dataset'],version=manifest['version'],path=report_path(directory))
                             for directory,manifest in zip(directories,manifests)],
                   source_sha256=sha(Path(__file__)), python=platform.python_version(),
                   sklearn=sklearn.__version__, models=[], splits={}, traces=[],

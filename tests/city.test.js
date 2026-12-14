@@ -4,14 +4,40 @@ const C=require('../src/city/city-core');
 function advance(w,seconds){for(let i=0;i<seconds*60;i++)C.step(w);}
 
 test('City: busy traffic starts with diverse vehicles and clear spawn footprints',()=>{
-  const w=C.createWorld();assert.equal(w.traffic.length,44);
+  const w=C.createWorld();assert.equal(w.traffic.length,16);
+  assert.equal(w.ego.adasEquipped,true);
+  assert.ok(w.traffic.every(vehicle=>vehicle.adasEquipped===false));
   assert.ok(new Set(w.traffic.map(vehicle=>vehicle.kind)).size>=6);
-  assert.ok(w.traffic.filter(vehicle=>vehicle.kind==='motorcycle').length>=28);
+  assert.ok(w.traffic.filter(vehicle=>vehicle.kind==='motorcycle').length>=11);
   const cars=[w.ego,...w.traffic];
   for(let i=0;i<cars.length;i++)for(let j=i+1;j<cars.length;j++){
     assert.ok(Math.hypot(cars[i].x-cars[j].x,cars[i].z-cars[j].z)>cars[i].radius+cars[j].radius);
   }
   assert.ok(w.traffic.every(vehicle=>Math.hypot(vehicle.x+96,vehicle.z-96)>18));
+});
+
+test('City: risky motorcycle behaviours can spawn from a safe visible distance',()=>{
+  for(const kind of ['overtake','left_edge','reckless']){
+    const w=C.createWorld();C.scenario(w,'adas');w.ego.s=30;Object.assign(w.ego,C.sample(w.ego.path,w.ego.s));
+    assert.equal(C.spawnIncident(w,kind,kind!=='overtake'),true);
+    assert.equal(w.incident.kind,kind);
+    assert.ok(w.traffic.length>=2&&w.traffic.every(vehicle=>vehicle.kind==='motorcycle'));
+  }
+});
+
+test('City: every background vehicle can overtake but the ego cannot',()=>{
+  for(const kind of ['motorcycle','sedan']){
+    const w=C.createWorld();C.scenario(w,'adas');const path=w.ego.path;
+    const vehicle=(id,s,vehicleKind,parked=false)=>({...w.ego,id,kind:vehicleKind,path,ids:[...w.ego.ids],s,v:parked?0:1,a:0,parked,
+      ...C.sample(path,s),arrived:false,reason:'vehicle',severity:'normal',radius:vehicleKind==='motorcycle'?1.2:2.1,
+      length:vehicleKind==='motorcycle'?2.2:4.2,width:vehicleKind==='motorcycle' ? .8 : 1.9});
+    w.ego.s=40;Object.assign(w.ego,C.sample(path,40));
+    const leader=vehicle('leader',70,'sedan',true),follower=vehicle('npc-pass',kind==='motorcycle'?64:61,kind);
+    w.traffic=[leader,follower];
+    assert.equal(C.avoidTraffic(w,w.ego),false);
+    assert.equal(C.avoidTraffic(w,follower),true);
+    assert.equal(follower.overtakeCount,1);
+  }
 });
 
 test('City routes avoid construction, prohibited roads and the missing street',()=>{

@@ -10,7 +10,7 @@ const trainerPath = path.join(root, 'tools/train_collision_ml.py');
 const modelPath = path.join(root, '.local-artifacts/ml/models.pkl');
 const defaultDatasetPaths = {
   'vn-adas-synthetic': path.join(root, 'datasets/v1'),
-  'vn-city-adas-synthetic': path.join(root, 'datasets/city-v5'),
+  'vn-city-adas-synthetic': path.join(root, 'datasets/city-v6'),
 };
 
 async function sha256(filePath) {

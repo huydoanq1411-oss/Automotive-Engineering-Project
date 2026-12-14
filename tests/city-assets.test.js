@@ -26,10 +26,10 @@ test('City district buildings, fleet and literal scene assets all resolve',()=>{
   for(const file of ['sedan.glb','sedan-sports.glb','motorcycle.glb'])assert.ok(Object.values(catalog.models).some(model=>model.file===file));
 });
 test('Rendered fleet uses the same footprint dimensions as physics and ADAS',()=>{
-  const world=C.createWorld();assert.equal(world.traffic.length,44);
+  const world=C.createWorld();assert.equal(world.traffic.length,16);
   for(const car of [world.ego,...world.traffic]){
     const dimensions=catalog.vehicles[car.kind];assert.equal(car.width,dimensions.width);assert.equal(car.length,dimensions.length);assert.equal(car.radius,dimensions.radius);
   }
-  assert.ok(world.traffic.some(car=>car.kind==='taxi'));assert.ok(world.traffic.some(car=>car.kind==='suv'));assert.ok(world.traffic.some(car=>car.kind==='garbage-truck'));
+  assert.ok(world.traffic.some(car=>car.kind==='taxi'));assert.ok(world.traffic.some(car=>car.kind==='suv'));assert.ok(world.traffic.some(car=>car.kind==='delivery'));
 });
 

@@ -213,6 +213,15 @@ function syncVehicle(e,dt,alpha){
 }
 const ring=new THREE.Mesh(new THREE.RingGeometry(2.7,2.95,64),new THREE.MeshBasicMaterial({color:'#86c8ad',side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;scene.add(ring);
 const dangerDisc=new THREE.Mesh(new THREE.RingGeometry(3.5,3.65,64),new THREE.MeshBasicMaterial({color:'#ed776b',side:THREE.DoubleSide}));dangerDisc.rotation.x=-Math.PI/2;scene.add(dangerDisc);
+// Sóng cảm biến chỉ đọc trạng thái ACC do lõi ADAS cung cấp.
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const proximityWaves=Array.from({length:3},(_,index)=>{
+  const wave=new THREE.Mesh(
+    new THREE.RingGeometry(3.15,3.32,64),
+    new THREE.MeshBasicMaterial({color:'#efbf69',transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false})
+  );
+  wave.rotation.x=-Math.PI/2;wave.position.y=.37;wave.visible=false;wave.userData.phase=index/3;scene.add(wave);return wave;
+});
 const sightRay=new THREE.Ray(),sightHit=new THREE.Vector3();
 function keepVehicleVisible(e){
   const obscuring=new Set();
@@ -368,14 +377,17 @@ const pad=v=>String(Math.floor(v)).padStart(2,'0');
 function updateHUD(){
   const e=world.ego,reason=stoppedByUser?'ready':e.reason,[title,detail]=reasons[reason]||reasons.ready;
   const guidance=C.guidance(world),action=world.emergency?{...guidance,title:'Dừng khẩn cấp',level:'danger'}:guidance;
-  const scenarioName=kind=>({lead_brake:'Xe phía trước phanh gấp',cutin:'Xe máy cắt ngang đầu xe',weave:'Xe máy luồn lách phía trước',blind:'Đổi làn khi xe máy ở điểm mù',squeeze:'Xe máy chui khe giữa hai ô tô',oncoming_edge:'Xe máy ngược chiều lấn mép làn'}[kind]||kind);
+  const scenarioName=kind=>({lead_brake:'Xe phía trước phanh gấp',cutin:'Xe máy cắt ngang đầu xe',weave:'Xe máy luồn lách phía trước',blind:'Đổi làn khi xe máy ở điểm mù',squeeze:'Xe máy chui khe giữa hai ô tô',oncoming_edge:'Xe máy ngược chiều lấn mép làn',overtake:'Xe máy vượt gấp từ phía sau',left_edge:'Xe máy chạy sát lề trái',reckless:'Xe máy luồn lách ẩu'}[kind]||kind);
   const text=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
   document.querySelectorAll('[data-command]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.command===world.command)));
   $('speed').textContent=Math.round(Math.abs(e.v)*3.6);$('remaining').textContent=`${Math.max(0,Math.ceil(e.path.length-e.s))} m`;
   $('clock').textContent=`${pad(world.t/60)}:${pad(world.t%60)}`;
   const assist=world.adas;
   if(assist){
-    $('acc-status').textContent=world.adasMode==='off'?'ADAS tắt':`ACC ${Math.round(assist.accTarget*3.6)} km/h`;
+    const slowing=Number.isFinite(assist.gap)&&assist.accTarget<world.limit-.15;
+    $('acc-status').textContent=world.adasMode==='off'?'ADAS tắt':slowing
+      ?`ACC giảm còn ${Math.round(assist.accTarget*3.6)} km/h · xe trước ${Math.max(0,Math.round(assist.gap))} m`
+      :`ACC ${Math.round(assist.accTarget*3.6)} km/h`;
     const disabled=world.adasMode==='off';
     const setBadge=(id,stateId,level,label)=>{
       const badge=$(id);badge.dataset.level=level;text(stateId,label);
@@ -416,8 +428,16 @@ function renderWorld(dt,alpha){
   const visible=new Set();for(const e of [world.ego,...world.traffic,...(world.obstacle?[world.obstacle]:[])]){if(e.waitingSpawn)continue;syncVehicle(e,dt,alpha);visible.add(e.id);}vehicles.forEach((group,id)=>{if(!visible.has(id))group.visible=false;});
   const e=world.ego,body=vehicles.get('ego'),heading=body.rotation.y;
   const visual={x:body.position.x,z:body.position.z,dx:Math.sin(heading),dz:Math.cos(heading)};
-  ring.position.set(visual.x,.36,visual.z);ring.material.color.set(e.severity==='danger'?'#f06d60':e.severity==='warning'?'#efbf69':'#86c8ad');
-  dangerDisc.position.set(visual.x,.36,visual.z);dangerDisc.visible=e.severity==='danger';
+  ring.position.set(visual.x,.36,visual.z);ring.visible=e.adasEquipped;ring.material.color.set(e.severity==='danger'?'#f06d60':e.severity==='warning'?'#efbf69':'#86c8ad');
+  dangerDisc.position.set(visual.x,.36,visual.z);dangerDisc.visible=e.adasEquipped&&e.severity==='danger';
+  const assist=world.adas,proximityActive=e.adasEquipped&&world.adasMode!=='off'&&assist&&Number.isFinite(assist.gap)&&assist.accTarget<world.limit-.15;
+  const waveColor=assist?.aeb>0?'#f06d60':assist?.fcw?'#ef8d69':'#efbf69';
+  for(const wave of proximityWaves){
+    wave.position.x=visual.x;wave.position.z=visual.z;wave.material.color.set(waveColor);wave.visible=proximityActive;
+    if(!proximityActive)continue;
+    const phase=reducedMotion.matches ? 0.5 : (world.t*.75+wave.userData.phase)%1;
+    const scale=1+phase*2.35;wave.scale.setScalar(scale);wave.material.opacity=reducedMotion.matches ? 0.42 : .62*(1-phase);
+  }
   trainGroup.position.set(world.train.pos,0,C.RAIL_Z);
   for(const light of lights){const phase=C.phase(world);light.lens.material.color.set(phase===light.axis?'#75e4a5':phase===`${light.axis}-yellow`?'#efbf69':'#ed6b5e');}
   for(const gate of gates){const risk=C.railRisk(world,gate);gate.arm.rotation.z=risk?0:-gate.side*Math.PI/2;gate.lamp.material.color.set(risk?'#f06b58':'#766353');}

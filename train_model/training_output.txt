@@ -1,3 +1,8 @@
+﻿> npm run ml:train
+
+> adas-vietnam-simulation@0.2.0 ml:train
+> node tools/train_ml.js
+
 Training logistic on 53377 windows...
   best grouped-CV F1=0.573; params={'logisticregression__C': 10.0}
 Training forest on 53377 windows...

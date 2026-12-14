@@ -52,7 +52,7 @@ test('Random incidents preserve the current trip and background traffic and are 
   assert.deepEqual(run(),run());
 });
 test('Automatic ADAS incidents enter the route from a visible distance',()=>{
-  const w=C.createWorld();w.traffic=[];w.ego.s=2;Object.assign(w.ego,C.sample(w.ego.path,2));
+  const w=C.createWorld();w.traffic=[];w.ego.s=2;w.ego.v=5;Object.assign(w.ego,C.sample(w.ego.path,2));
   assert.equal(C.spawnIncident(w),true);
   const origin=C.sample(w.ego.path,w.ego.s);
   const forward=w.traffic.map(e=>(e.x-origin.x)*origin.dx+(e.z-origin.z)*origin.dz);

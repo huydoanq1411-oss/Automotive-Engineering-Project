@@ -84,6 +84,20 @@ test('Background traffic always stays on its generated road path', () => {
   }
 });
 
+test('Background vehicles do not stop by themselves in the middle of a clear road',()=>{
+  const w=C.createWorld();C.enableRandom(w,true);const idle=new Map();let longest=0;
+  for(let frame=0;frame<90*60;frame++){
+    C.step(w);
+    for(const e of w.traffic){
+      const unexplained=Math.abs(e.v)<.08&&(e.reason==='cruise'||e.reason==='turn');
+      const duration=unexplained?(idle.get(e.id)||0)+1/60:0;
+      idle.set(e.id,duration);longest=Math.max(longest,duration);
+    }
+  }
+  assert.ok(longest<3,`a background vehicle stopped without a traffic reason for ${longest}s`);
+  assert.equal(w.collisionSerial,0);
+});
+
 
 test('City has one railway and no removed tram crossings',()=>{
   const w=C.createWorld();

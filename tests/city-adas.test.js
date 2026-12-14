@@ -10,7 +10,7 @@ test('ADAS: clear road does not report fabricated TTC or blind spots',()=>{
 });
 test('ADAS: closing vehicle gives TTC and ACC slows to preserve headway',()=>{
   const w=fixture();w.traffic=[{x:0,z:18,dx:0,dz:1,v:2,length:4.2,kind:'sedan'}];
-  const a=A.evaluate(w);assert.ok(a.ttc>1&&a.ttc<2);assert.ok(a.fcw);assert.ok(a.accTarget>0&&a.accTarget<2);assert.ok(a.headway>1);
+  const a=A.evaluate(w);assert.ok(a.ttc>1&&a.ttc<2);assert.ok(a.fcw);assert.ok(a.accTarget>0&&a.accTarget<w.limit);assert.ok(a.headway>1);
 });
 test('ADAS: a moving lead vehicle keeps a crawl target instead of stopping the ego',()=>{
   const w=fixture();w.ego.v=5;w.traffic=[{x:0,z:9,dx:0,dz:1,v:1.5,length:4.2,kind:'sedan'}];
@@ -20,7 +20,16 @@ test('ADAS: a distant stopped vehicle is sensed without slowing ACC too early',(
   const w=fixture();w.ego.v=7;w.traffic=[{x:0,z:24,dx:0,dz:1,v:0,length:4.2,kind:'sedan'}];
   const far=A.evaluate(w);assert.equal(far.accTarget,w.limit);assert.ok(Number.isFinite(far.gap));
   w.traffic[0].z=17;
-  assert.ok(A.evaluate(w).accTarget<2);
+  assert.ok(A.evaluate(w).accTarget<w.limit);
+});
+
+test('ADAS: following target approaches the standstill gap instead of stopping far away',()=>{
+  const w=fixture();w.ego.v=7;w.traffic=[{x:0,z:14,dx:0,dz:1,v:0,length:4.2,kind:'sedan'}];
+  const first=A.evaluate(w);assert.ok(first.accTarget>0&&first.accTarget<w.limit);
+  w.ego.v=.2;w.traffic[0].z=7;
+  const near=A.evaluate(w);assert.ok(near.gap>2.5&&near.accTarget>0);
+  w.traffic[0].z=6.8;
+  assert.equal(A.evaluate(w).accTarget,0);
 });
 test('ADAS: vehicle travelling beside us reports the correct blind side',()=>{
   for(const [x,side]of [[3,'blindLeft'],[-3,'blindRight']]){

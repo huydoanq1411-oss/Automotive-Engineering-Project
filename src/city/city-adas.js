@@ -68,13 +68,14 @@
     }
     if(Number.isFinite(result.gap)){
       result.headway=e.v>.1?result.gap/e.v:Infinity;
-      const desiredGap=3+e.v*1.4;
-      // Giữ tốc độ khi mục tiêu còn xa, chỉ điều chỉnh khi tiến gần khoảng cách bám an toàn.
-      const followTarget=Math.min(limit,result.frontSpeed+(result.gap-desiredGap)/.8);
+      const standstillGap=2.5;
+      // Khi xe trước dừng, khoảng bám giảm dần về 2,5 m; khi đang chạy vẫn giữ khoảng thời gian an toàn.
+      const desiredGap=standstillGap+Math.max(result.frontSpeed,e.v*.7);
+      const followTarget=Math.min(limit,result.frontSpeed+(result.gap-desiredGap)/1.1);
       // Xe trước vẫn chạy: giữ tốc độ bò tối thiểu thay vì dừng hẳn vì ACC.
       const crawlTarget=result.frontSpeed>.2?Math.min(result.frontSpeed,1.2):0;
       result.accTarget=Math.max(crawlTarget,Math.min(limit,followTarget));
-      if(result.frontSpeed<.2&&result.gap<4)result.accTarget=0;
+      if(result.frontSpeed<.2&&result.gap<=standstillGap+.25)result.accTarget=0;
     }
     result.fcw=result.ttc<3;
     return result;
