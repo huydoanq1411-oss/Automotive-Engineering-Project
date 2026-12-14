@@ -163,15 +163,15 @@ Huấn luyện có thể chạy bằng `npm run ml:train`; lệnh ghi đè báo 
 
 ### 6.3. Kết quả đã lưu và cách diễn giải
 
-Test ML có 4.378 cửa sổ, 495 dương; tổng ba tập loại 2.040 cửa sổ thiếu thời gian theo dõi.
+Test ML có 7.660 cửa sổ, 510 dương; tổng ba tập loại 3.750 cửa sổ thiếu thời gian theo dõi.
 
 | Phương pháp | Precision | Recall | F1 | AP |
 |---|---:|---:|---:|---:|
-| TTC 2D | 94,6% | 95,2% | 94,9% | 90,5% |
-| Logistic Regression | 72,7% | 88,9% | 80,0% | 83,2% |
-| Random Forest | 93,3% | 92,7% | 93,0% | 98,5% |
+| TTC 2D | 84,0% | 92,4% | 88,0% | 78,0% |
+| Logistic Regression | 63,1% | 81,2% | 71,0% | 71,7% |
+| Random Forest | 93,7% | 87,8% | 90,7% | 96,8% |
 
-Nguồn số liệu: [báo cáo ML JSON](../assets/ml/report.json). Random Forest có AP cao hơn nhưng F1 thấp hơn TTC tại ngưỡng chọn; chưa chứng minh ML luôn tốt hơn. AP của TTC dựa trên điểm nhị phân nên có độ phân giải khác điểm liên tục của mô hình học máy.
+Nguồn số liệu: [báo cáo ML JSON](../assets/ml/report.json). Trên tập test kết hợp ADAS v1 và City v6, Random Forest có F1 và AP cao nhất trong ba phương pháp tại ngưỡng đã chọn. Kết quả vẫn thuộc cùng miền mô phỏng; các tình huống City có ít mẫu va chạm dương nên chưa chứng minh mô hình tổng quát sang dữ liệu giao thông thật. AP của TTC dựa trên điểm nhị phân nên có độ phân giải khác điểm liên tục của mô hình học máy.
 
 Benchmark quỹ đạo trên test: vận tốc không đổi đạt ADE/FDE 0,0503/0,1075 m ở 0,5 giây và 0,1553/0,3830 m ở 1 giây. [Báo cáo quỹ đạo](reports/trajectory-benchmark.json) chứa phân nhóm và coverage. Sai số thấp trên ground truth mô phỏng không chứng minh chất lượng trên cảm biến thực.
 
