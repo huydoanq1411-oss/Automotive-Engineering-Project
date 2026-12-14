@@ -377,7 +377,7 @@ const pad=v=>String(Math.floor(v)).padStart(2,'0');
 function updateHUD(){
   const e=world.ego,reason=stoppedByUser?'ready':e.reason,[title,detail]=reasons[reason]||reasons.ready;
   const guidance=C.guidance(world),action=world.emergency?{...guidance,title:'Dừng khẩn cấp',level:'danger'}:guidance;
-  const scenarioName=kind=>({lead_brake:'Xe phía trước phanh gấp',cutin:'Xe máy cắt ngang đầu xe',weave:'Xe máy luồn lách phía trước',blind:'Đổi làn khi xe máy ở điểm mù',squeeze:'Xe máy chui khe giữa hai ô tô',oncoming_edge:'Xe máy ngược chiều lấn mép làn',overtake:'Xe máy vượt gấp từ phía sau',left_edge:'Xe máy chạy sát lề trái',reckless:'Xe máy luồn lách ẩu'}[kind]||kind);
+  const scenarioName=kind=>({lead_brake:'Xe phía trước phanh gấp',cutin:'Xe máy cắt ngang đầu xe',weave:'Xe máy luồn lách phía trước',blind:'Đổi làn khi xe máy ở điểm mù',squeeze:'Xe máy vượt khe hẹp giữa hai ô tô',oncoming_edge:'Xe máy chạy ngược chiều, lấn sang làn khác',overtake:'Xe máy vượt ô tô từ phía sau',left_edge:'Xe máy lấn làn, chạy sát lề trái',reckless:'Xe máy vượt ẩu, luồn lách nhanh',side_by_side:'Hai xe máy chạy hàng hai'}[kind]||kind);
   const text=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
   document.querySelectorAll('[data-command]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.command===world.command)));
   $('speed').textContent=Math.round(Math.abs(e.v)*3.6);$('remaining').textContent=`${Math.max(0,Math.ceil(e.path.length-e.s))} m`;

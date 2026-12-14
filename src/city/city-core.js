@@ -506,6 +506,21 @@
       for(let x=cx-1;x<=cx+1;x++)for(let z=cz-1;z<=cz+1;z++)for(const b of cells.get(`${x},${z}`)||[]){
         if(distance(a,b)>(a.length||4.2)+(b.length||4.2))continue;
         if(!overlapVehicles(a,b))continue;
+        // Xe tình huống ngẫu nhiên ưu tiên lùi về tư thế trước đó khi gặp xe nền,
+        // tránh ghi nhận va chạm do hai luồng cập nhật đi vào cùng một khoảng trống.
+        const incidentMerge=world.incident&&a.id!=='ego'&&b.id!=='ego'&&Boolean(a.scripted)!==Boolean(b.scripted);
+        if(incidentMerge&&separateContact(world,a,b,agents)&&!overlapVehicles(a,b))continue;
+        if(incidentMerge){
+          const scripted=a.scripted?a:b,sign=(scripted.scriptSpeed||0)<0?-1:1;
+          for(let back=.5;back<=12;back+=.5){
+            const pose={...scripted,x:scripted.x-scripted.dx*back,z:scripted.z-scripted.dz*back};
+            if(!safeRailPosition(world,pose)||agents.some(other=>other!==scripted&&overlapVehicles(pose,other)))continue;
+            scripted.x=pose.x;scripted.z=pose.z;scripted.originLong-=sign*back;
+            scripted.v=Math.max(1.2,Math.abs(scripted.scriptSpeed||0));
+            scripted.reason='cruise';break;
+          }
+          if(!overlapVehicles(a,b))continue;
+        }
         const key=[a.id,b.id].sort().join(':');contacts.add(key);
         if(!world.contactIds.has(key)){
           world.collisionCount++;
@@ -518,7 +533,7 @@
     }
     world.contactIds=contacts;
   }
-  const scenarioKinds=['lead_brake','cutin','weave','passby','blind','squeeze','oncoming_edge','overtake','left_edge','reckless'];
+  const scenarioKinds=['lead_brake','cutin','weave','passby','blind','squeeze','oncoming_edge','overtake','left_edge','reckless','side_by_side'];
   function scenarioSpecs(kind){
     return kind==='lead_brake'?[['sedan',19,0,5]]
       :kind==='weave'?[['motorcycle',14,-2,4],['motorcycle',23,2,4],['motorcycle',32,-1,4]]
@@ -529,6 +544,7 @@
       :kind==='overtake'?[['motorcycle',-12,2.1,10],['motorcycle',-24,-.8,9]]
       :kind==='left_edge'?[['motorcycle',24,2.4,7],['motorcycle',38,2.1,8]]
       :kind==='reckless'?[['motorcycle',18,-1.8,8],['motorcycle',31,1.8,7]]
+      :kind==='side_by_side'?[['motorcycle',24,-1.35,6],['motorcycle',24,1.35,6]]
       :[['motorcycle',18,5,3]];
   }
   function randomValue(world){const r=world.randomTraffic;r.seed=(Math.imul(r.seed,1664525)+1013904223)>>>0;return r.seed/4294967296;}
@@ -656,6 +672,11 @@
         // Luồn lách nhanh qua hai phía để tạo nguy cơ cắt mặt xe ego.
         lat=2.45*Math.sin(t*1.9+e.originLat);vlat=4.655*Math.cos(t*1.9+e.originLat);
       }
+      if(kind==='side_by_side'){
+        // Hai xe giữ đội hình hàng hai và dao động nhẹ trong phần đường.
+        lat=e.originLat+.12*Math.sin(t*1.4+(e.originLat>0?0:Math.PI));
+        vlat=.168*Math.cos(t*1.4+(e.originLat>0?0:Math.PI));
+      }
       // Scripted traffic follows the road, including bends and the route end.
       // Keep the whole vehicle inside the 12-metre carriageway.
       const roadPath=e.continuationPath||path;
@@ -671,7 +692,7 @@
       const next={...e,x:road.x-road.dz*lat,z:road.z+road.dx*lat,dx:speed?vx/speed:road.dx,dz:speed?vz/speed:road.dz};
       if(!safeRailPosition(world,next)){e.railDelay=(e.railDelay||0)+dt;e.v=0;continue;}
       // Mọi xe kịch bản đều phải qua cổng va chạm vật lý, kể cả khi chạy thủ công.
-      if(dt>0&&!clearVehicleMove(world,e,next,(e.scriptBlockedTime||0)>.6)){
+      if(dt>0&&!clearVehicleMove(world,e,next)){
         e.scriptBlockedTime=(e.scriptBlockedTime||0)+dt;e.railDelay=(e.railDelay||0)+dt;e.v=0;continue;
       }
       e.scriptBlockedTime=0;

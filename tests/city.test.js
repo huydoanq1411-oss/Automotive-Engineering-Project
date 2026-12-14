@@ -16,12 +16,22 @@ test('City: busy traffic starts with diverse vehicles and clear spawn footprints
   assert.ok(w.traffic.every(vehicle=>Math.hypot(vehicle.x+96,vehicle.z-96)>18));
 });
 
-test('City: risky motorcycle behaviours can spawn from a safe visible distance',()=>{
-  for(const kind of ['overtake','left_edge','reckless']){
+test('City: Vietnamese motorcycle behaviours can spawn from a safe visible distance',()=>{
+  for(const kind of ['left_edge','overtake','oncoming_edge','reckless','side_by_side','squeeze']){
     const w=C.createWorld();C.scenario(w,'adas');w.ego.s=30;Object.assign(w.ego,C.sample(w.ego.path,w.ego.s));
-    assert.equal(C.spawnIncident(w,kind,kind!=='overtake'),true);
+    assert.equal(C.spawnIncident(w,kind,kind!=='overtake'),true,kind);
     assert.equal(w.incident.kind,kind);
-    assert.ok(w.traffic.length>=2&&w.traffic.every(vehicle=>vehicle.kind==='motorcycle'));
+    if(kind!=='squeeze')assert.ok(w.traffic.length>=1&&w.traffic.every(vehicle=>vehicle.kind==='motorcycle'));
+  }
+});
+
+test('City: side-by-side motorcycles remain separated while moving',()=>{
+  const w=C.createWorld();C.scenario(w,'adas');w.ego.s=30;Object.assign(w.ego,C.sample(w.ego.path,w.ego.s));
+  assert.equal(C.spawnIncident(w,'side_by_side',true),true);
+  for(let i=0;i<8*60;i++){
+    C.step(w);
+    const [a,b]=w.traffic.filter(vehicle=>vehicle.kind==='motorcycle');
+    assert.ok(a&&b);assert.equal(C.overlapVehicles(a,b),false);
   }
 });
 
