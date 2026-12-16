@@ -143,14 +143,63 @@ function step(S, mode, controller = adas) {
 }
 
 // ---------- Kịch bản ----------
+// Mật độ giao thông nền: số phương tiện thêm vào quanh ego, ngoài các xe của kịch bản.
+// 'sparse' (0) giữ nguyên dataset v1; các mức cao hơn là GIẢ ĐỊNH, chưa hiệu chỉnh theo số đo thực tế.
+const DENSITY = {
+  sparse:     { level: 0, extra: 0,  motoShare: 0.8 },
+  medium:     { level: 1, extra: 4,  motoShare: 0.8 },
+  dense:      { level: 2, extra: 8,  motoShare: 0.8 },
+  very_dense: { level: 3, extra: 14, motoShare: 0.8 }
+};
+const DENSITY_NAMES = Object.keys(DENSITY);
+function resolveDensity(value) {
+  if (value === null || value === undefined) return null;          // không dùng lớp mật độ (hành vi cũ)
+  const name = typeof value === 'number' ? DENSITY_NAMES[value] : value;
+  if (!DENSITY[name]) throw new RangeError(`density phải là null hoặc một trong: ${DENSITY_NAMES.join(', ')} (hoặc 0..3)`);
+  return DENSITY[name];
+}
+
+// Thêm xe nền bằng bộ random RIÊNG (seed ^ hằng số) để không làm đổi chuỗi random của kịch bản gốc.
+// Quy tắc đặt xe: không chồng lên xe nào tại t = 0; trong làn ego chỉ đặt xe ở xa phía trước, tốc độ gần bằng ego,
+// nên xe nền không tạo xung đột bắt buộc: khác biệt giữa các mức mật độ đến từ độ "rối" (xe làn bên dập dờn,
+// vùng điểm mù, nhiều mục tiêu để lọc), không phải từ xe chậm chắn đường. Xe nền không tương tác với nhau.
+function addDensityTraffic(S, seed, d) {
+  if (!d || d.extra === 0) return;
+  const R = rng((seed ^ 0xD3A51) | 0), u = (a, b) => a + (b - a) * R();
+  const ego = S.ego;
+  let placed = 0, attempts = 0;
+  while (placed < d.extra && attempts < d.extra * 60) {
+    attempts++;
+    const moto = R() < d.motoShare;
+    const x = u(1.2, 7.0), y = u(-12, 70);
+    const inLane = Math.abs(x - ego.x) < 1.8;                          // hành lang làn của ego
+    if (inLane && y < 28) continue;                                    // không đặt xe sau/sát mũi ego trong làn
+    // Xe cùng làn chỉ ở xa phía trước và chạy gần bằng tốc độ ego (dòng xe, không tạo xung đột bắt buộc);
+    // xe làn bên có thể chậm hơn, xe phía sau chậm hơn ego nên không vượt/đâm vào ego.
+    const v = inLane ? u(13.0, 14.5) : y < 0 ? u(8, 13) : u(8, 14);
+    const o = mk(moto ? 'moto' : 'car', x, y, v);
+    if ([ego, ...S.others].some(other => overlap(o, other, 0.4) ||
+        (Math.abs(o.x - other.x) < (o.w + other.w) / 2 + 0.4 && Math.abs(o.y - other.y) < (o.l + other.l) / 2 + 2))) continue;
+    if (moto) {                                                        // xe máy dập dờn nhẹ trong làn
+      // x(t) = x0 + dir * A * sin(om * t): dao động nằm trong [x0 - A, x0 + A], không trôi khỏi vị trí đặt.
+      const A = u(0, 0.5), om = u(0.8, 1.6), dir = R() < 0.5 ? -1 : 1;
+      o.ai = (t, self) => { self.vx = dir * A * om * Math.cos(om * t); };
+    }
+    S.others.push(o);
+    placed++;
+  }
+  S.densityPlaced = placed;
+}
+
 function build(name, seed, opts = {}) {
-  const options = { egoKmh: 50, reactionTime: null, sensorDelay: 0, sensorNoise: 0, ...opts };
+  const options = { egoKmh: 50, reactionTime: null, sensorDelay: 0, sensorNoise: 0, density: null, ...opts };
   for (const key of ['egoKmh', 'sensorDelay', 'sensorNoise']) {
     if (!Number.isFinite(options[key]) || options[key] < 0) throw new RangeError(`${key} phải là số không âm`);
   }
   if (options.reactionTime !== null && (!Number.isFinite(options.reactionTime) || options.reactionTime < 0)) {
     throw new RangeError('reactionTime phải là null hoặc số không âm');
   }
+  const densityLevel = resolveDensity(options.density);
   const R = rng(seed), u = (a, b) => a + (b - a) * R();
   const context = options.demoContext ? Math.abs(seed) % 3 : 0; // 0: vắng, 1: vừa, 2: đông
   // Giữ giá trị làm tròn cũ tại mặc định để bảo toàn hồi quy.
@@ -221,6 +270,7 @@ function build(name, seed, opts = {}) {
     S.others.push(M);
     addBackgroundCars(42, 60, 5, 7, true);
   }
+  addDensityTraffic(S, seed, densityLevel);
   S.options = options;
   S.dangerSince = null;
   S.noiseRng = rng(seed ^ 0x51F15E);
@@ -238,4 +288,4 @@ function runHeadless(name, mode, seed, opts = {}, cfgOverride = {}) {
   return S;
 }
 
-if (typeof module !== 'undefined') module.exports = { build, step, runHeadless, adas, ROAD, DT, CFG, rng, overlap, predictTTC, mk, sensorObjects };
+if (typeof module !== 'undefined') module.exports = { build, step, runHeadless, adas, ROAD, DT, CFG, rng, overlap, predictTTC, mk, sensorObjects, DENSITY, DENSITY_NAMES };

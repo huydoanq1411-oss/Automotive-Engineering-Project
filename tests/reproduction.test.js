@@ -12,6 +12,7 @@ test('reproduction comparator accepts numerical tolerance, rejects shape, count 
   assert.throws(()=>compareValues(1,NaN),/Numeric/);
 });
 test('review inventory detects tampering and refuses paths outside package',async()=>{
+  fs.mkdirSync(path.resolve(__dirname,'../.local-artifacts'),{recursive:true});
   const root=fs.mkdtempSync(path.resolve(__dirname,'../.local-artifacts/inventory-test-'));
   try{
     fs.writeFileSync(path.join(root,'source.txt'),'frozen');

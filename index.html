@@ -10,12 +10,21 @@
   * { box-sizing: border-box; }
   body { min-height: 100vh; margin: 0; padding: clamp(12px, 2vh, 20px) clamp(16px, 4vw, 56px); background: radial-gradient(circle at 15% 0%, #254b4a 0, transparent 34%), linear-gradient(135deg, #10191c 0%, #172326 58%, #0f1719 100%); }
   .app { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(24px, 3vw, 48px); align-items: start; width: min(100%, 1440px); margin: 0 auto; }
-  .simulation { position: relative; width: 100%; height: min(800px, calc(100vh - 2 * clamp(16px, 3vh, 28px))); padding: 10px; border: 1px solid #466064; border-radius: 18px; background: #273236; box-shadow: 0 24px 60px rgba(0, 0, 0, .3); overflow: hidden; }
-  #three-scene { width: 100%; height: 100%; min-height: 280px; border-radius: 11px; overflow: hidden; background: #20282d; }
+  .simulation { position: relative; display: flex; flex-direction: column; gap: 8px; width: 100%; height: min(800px, calc(100vh - 2 * clamp(16px, 3vh, 28px))); padding: 10px; border: 1px solid #466064; border-radius: 18px; background: #273236; box-shadow: 0 24px 60px rgba(0, 0, 0, .3); overflow: hidden; }
+  #three-scene { width: 100%; flex: 1 1 0; min-height: 0; border-radius: 11px; overflow: hidden; background: #20282d; }
   #three-scene canvas { display: block; width: 100%; height: 100%; }
   #three-scene canvas { touch-action: none; cursor: grab; }
   #three-scene canvas:active { cursor: grabbing; }
   #three-scene canvas:focus-visible { outline: 3px solid #f5c76b; outline-offset: -4px; }
+  .adas-hud { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; flex: 0 0 auto; }
+  .adas-badge { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 9px; border: 1px solid #3f6f5e; border-radius: 7px; background: #172a26; color: #8fe3b4; }
+  .adas-badge svg { flex: 0 0 20px; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .adas-badge span { display: grid; gap: 2px; min-width: 0; }
+  .adas-badge small { color: #d3dfde; font-size: 10px; font-weight: 700; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; }
+  .adas-badge strong { font-size: 13px; line-height: 1.2; }
+  .adas-badge[data-level="warning"] { border-color: #d7a03c; background: #4a3814; color: #ffd579; }
+  .adas-badge[data-level="intervention"] { border-color: #ff8278; background: #7a2420; color: #fff; }
+  .adas-hud[data-disabled="true"] .adas-badge { border-color: #50595b; background: #20292b; color: #a9b5b6; }
   .camera-controls { margin-top: 12px; padding-top: 10px; border-top: 1px solid #385157; }
   .camera-controls h2 { margin: 0 0 8px; font-size: 15px; }
   .view-presets { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -52,6 +61,9 @@
     .app { grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: 720px; }
     .simulation { width: 100%; height: min(620px, 65vh); min-height: 320px; margin: 0 auto; }
     canvas { height: auto; }
+    .adas-hud { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .adas-badge { grid-column: span 2; }
+    .adas-badge:nth-child(n+4) { grid-column: span 3; }
     #panel { padding-top: 0; }
     select, button { min-height: 44px; }
     .touch-help { display: block; }
@@ -60,7 +72,15 @@
 </head>
 <body>
 <main class="app">
-<div class="simulation"><div id="three-scene" aria-label="Mô phỏng giao thông 3D có thể xoay góc nhìn"></div><canvas id="c" width="360" height="720"></canvas></div>
+<div class="simulation">
+<div class="adas-hud" id="adas-hud" role="group" aria-label="Cảnh báo an toàn ADAS">
+  <div class="adas-badge" data-indicator="fcw" data-level="normal" title="Cảnh báo va chạm phía trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.7 20h18.6L12 3Zm0 6v5m0 3v.1"/></svg><span><small>FCW</small><strong>—</strong></span></div>
+  <div class="adas-badge" data-indicator="aeb" data-level="normal" title="Phanh khẩn cấp tự động"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v6m0 3v.1M4 5l3-2M20 5l-3-2"/></svg><span><small>AEB</small><strong>—</strong></span></div>
+  <div class="adas-badge" data-indicator="ttc" data-level="normal" title="Thời gian dự báo đến va chạm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 3h6m-3 4v6l3 2"/></svg><span><small>TTC</small><strong>—</strong></span></div>
+  <div class="adas-badge" data-indicator="blindLeft" data-level="normal" title="Cảnh báo điểm mù bên trái"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6-6 6 6 6M5 12h14"/></svg><span><small>Điểm mù trái</small><strong>—</strong></span></div>
+  <div class="adas-badge" data-indicator="blindRight" data-level="normal" title="Cảnh báo điểm mù bên phải"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 6 6-6 6M19 12H5"/></svg><span><small>Điểm mù phải</small><strong>—</strong></span></div>
+</div>
+<div id="three-scene" aria-label="Mô phỏng giao thông 3D có thể xoay góc nhìn"></div><canvas id="c" width="360" height="720"></canvas></div>
 <div id="panel">
   <a class="top-link" href="city.html">Xe tự lái · Bản đồ và tình huống giao thông</a><br>
   <a class="top-link" href="compare.html">So sánh base và vn cùng seed</a>
@@ -110,6 +130,7 @@
 </main>
 <script src="src/adas/sim.js"></script>
 <script src="src/adas/draw.js"></script>
+<script src="src/adas/hud.js"></script>
 <script>
 const C = document.getElementById('c');
 let S, mode = 'vn', scn = 'cutin', seed = 1, keys = {};
@@ -137,6 +158,7 @@ function draw() {
   if (window.drawThreeSimulation) window.drawThreeSimulation(S);
   else drawSimulation(C, S);
   document.getElementById('hud').textContent = simulationHUD(S);
+  updateAdasHUD(document.getElementById('adas-hud'), S, mode);
 }
 
 function loop() {

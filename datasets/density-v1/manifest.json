@@ -1,0 +1,92 @@
+{
+  "dataset": "vn-adas-synthetic-density",
+  "version": "1.0.0",
+  "generated_at": "2026-12-15T03:20:22.639Z",
+  "generator_sha256": "604f14ffcd024729ebf75f84023508b176a9c764687ffa9efb751745592f2bc9",
+  "simulator_sha256": "e936af5c3e6e660492eb0b261616ded3354ee3a52f99e7aeed2f8f545f202efd",
+  "seeds": {
+    "first": 1,
+    "last": 200
+  },
+  "scenarios": [
+    "lead_brake",
+    "cutin",
+    "weave",
+    "passby",
+    "blind",
+    "squeeze",
+    "oncoming_edge"
+  ],
+  "modes": [
+    "off"
+  ],
+  "densities": {
+    "sparse": {
+      "level": 0,
+      "extra": 0,
+      "motoShare": 0.8
+    },
+    "medium": {
+      "level": 1,
+      "extra": 4,
+      "motoShare": 0.8
+    },
+    "dense": {
+      "level": 2,
+      "extra": 8,
+      "motoShare": 0.8
+    },
+    "very_dense": {
+      "level": 3,
+      "extra": 14,
+      "motoShare": 0.8
+    }
+  },
+  "options": {
+    "egoKmh": 50,
+    "reactionTime": null,
+    "sensorDelay": 0,
+    "sensorNoise": 0,
+    "demoContext": false,
+    "density": "theo cột density"
+  },
+  "config": {
+    "base": {
+      "useLat": false,
+      "mCar": 0.1,
+      "mMoto": 0.1,
+      "motoScale": 1,
+      "fcw": 2.4,
+      "aeb1": 1.5,
+      "aeb2": 1,
+      "confCar": 0.1,
+      "confMoto": 0.4,
+      "bswMinW": 1.2,
+      "bswPredict": 0
+    },
+    "vn": {
+      "useLat": true,
+      "mCar": 0.1,
+      "mMoto": 0.5,
+      "motoScale": 1.3,
+      "fcw": 2.4,
+      "aeb1": 1.5,
+      "aeb2": 1,
+      "confCar": 0.1,
+      "confMoto": 0.1,
+      "bswMinW": 0,
+      "bswPredict": 1
+    }
+  },
+  "simulation_dt_s": 0.016666666666666666,
+  "sample_every_steps": 6,
+  "split_rule": "seed % 10: 0..6 train, 7..8 validation, 9 test; mọi kịch bản/mức mật độ/mode của một seed cùng split",
+  "episodes": 5600,
+  "frames": 358191,
+  "files": {
+    "episodes.csv": "98e806d5f64c3ffb6cd3809a7f07dc01e969c3d33f658e3b137f301420ac890c",
+    "trajectories.jsonl": "0c04ae07f4a7f9c2ad720e58f4c825a953694c445a8dfef4d81043b673af9b43"
+  },
+  "rights": "Chưa xác lập giấy phép phát hành; cần chủ sở hữu xác nhận trước khi công bố.",
+  "limitations": "Synthetic ground truth; mức mật độ là giả định (số xe nền thêm vào), chưa hiệu chỉnh theo số đo thực; xe nền không tương tác với nhau; không có xe chậm chắn đường trong làn ego; không có ảnh camera; nhãn phụ thuộc bộ điều khiển mô phỏng."
+}
