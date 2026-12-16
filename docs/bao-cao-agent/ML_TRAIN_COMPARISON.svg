@@ -57,7 +57,7 @@
   </g>
 <rect x="38" y="625" width="742" height="196" rx="16" fill="#07355d" opacity=".9"/>
 <text x="62" y="667" class="boxTitle" text-anchor="start">DIỄN GIẢI</text>
-<text x="62" y="708" class="boxText" text-anchor="start">Random Forest có AP cao nhất (${pct(forest.test.ap)}), cho thấy khả năng</text>
+<text x="62" y="708" class="boxText" text-anchor="start">Random Forest có AP cao nhất (96.8%), cho thấy khả năng</text>
 <text x="62" y="741" class="boxText" text-anchor="start">xếp hạng nguy cơ tốt, và F1 cao nhất tại ngưỡng đã chọn.</text>
 <text x="62" y="774" class="boxText" text-anchor="start">TTC có Recall cao hơn: ML chưa vượt trội toàn diện.</text>
 <rect x="820" y="625" width="742" height="196" rx="16" fill="#07355d" opacity=".9"/>
