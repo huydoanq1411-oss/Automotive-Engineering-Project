@@ -21,7 +21,7 @@ Các tệp chính:
 - `test_event_performance.png`: phát hiện/bỏ sót va chạm và báo nhầm theo episode.
 - `forest_feature_importance.png`: 12 đặc trưng quan trọng nhất của Random Forest.
 - `assets/ml/report.json`: báo cáo được notebook đồng bộ tự động cho giao diện ML.
-- `../docs/bao-cao-agent/ML_TRAIN_COMPARISON.png`: ảnh kết quả dùng cho slide.
+- `../docs/bao-cao-agent/ML_TRAIN_COMPARISON.svg`: ảnh kết quả dùng cho slide.
 - `.local-artifacts/ml/models.pkl`: mô hình đã huấn luyện.
 
 Nếu controller Jupyter trong VS Code bị `DISPOSED`, chạy notebook bằng công cụ dự phòng:

@@ -25,7 +25,7 @@ uv --cache-dir .uv-cache pip install --python .venv/Scripts/python.exe -r requir
 npm run ml:train
 ```
 
-Huấn luyện mặc định ghép v1 và City v5, dùng mode `off` và chia theo seed. Trên test gộp, Random Forest đạt F1 **91,0%**, AP **97,4%**; TTC 2D đạt F1 **92,1%**. Test City chỉ có một episode va chạm và validation City không có episode va chạm, nên metric gộp không chứng minh tổng quát hóa sang City. Đây là dự báo ngoại tuyến, chưa điều khiển phanh bằng ML. Xem [giao thức và hướng dẫn ML](docs/ML_COLLISION.md).
+Huấn luyện mặc định ghép v1 và City v6, dùng mode `off` và chia theo seed. Trên test gộp, Random Forest đạt F1 **90,7%**, AP **96,8%**; TTC 2D đạt F1 **88,0%**. Test City chỉ có 3 episode va chạm và validation City có 2, nên metric gộp không chứng minh tổng quát hóa sang City. Đây là dự báo ngoại tuyến, chưa điều khiển phanh bằng ML. Xem [giao thức và hướng dẫn ML](docs/ML_COLLISION.md).
 
 ## 1. Tên đề tài, bài toán và phạm vi
 

@@ -1,6 +1,6 @@
 # Quy trình train ML theo 7 bước
 
-Ngày chạy gần nhất: 28/11/2026. Quy trình thực hiện trong `train_model/train_collision_model.ipynb`, gọi pipeline chính `tools/train_collision_ml.py`.
+Ngày chạy gần nhất: 14/12/2026. Quy trình thực hiện trong `train_model/train_collision_model.ipynb`, gọi pipeline chính `tools/train_collision_ml.py`.
 
 ## Bước 1 — Xác định bài toán
 
@@ -138,7 +138,7 @@ Artifact được lưu:
 SHA-256 model hiện tại:
 
 ```text
-5144334181868e2e5501b90983deda9c6547d87eee7fdf54260d972d5a0d8e31
+2491b4dffb753096c70e8bcd7b5d83ba2ae73f085be8a780dc9bc903561ee5d3
 ```
 
 Kiểm thử:
