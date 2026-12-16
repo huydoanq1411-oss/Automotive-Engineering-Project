@@ -61,9 +61,9 @@ ${card(560,'Logistic Regression',logistic,'#ffd33d','url(#lrHead)','ML tuyến t
 ${card(1082,'Random Forest',forest,'#ff596f','url(#rfHead)','ML cây')}
 <rect x="38" y="625" width="742" height="196" rx="16" fill="#07355d" opacity=".9"/>
 ${t(62,667,'DIỄN GIẢI','boxTitle')}
-${t(62,708,'Random Forest có AP cao nhất (98,5%), cho thấy khả năng','boxText')}
-${t(62,741,'xếp hạng nguy cơ tốt. TTC có F1 cao hơn tại ngưỡng hiện tại.','boxText')}
-${t(62,774,'Kết quả không cho thấy ML vượt trội toàn diện.','boxText')}
+${t(62,708,'Random Forest có AP cao nhất (${pct(forest.test.ap)}), cho thấy khả năng','boxText')}
+${t(62,741,'xếp hạng nguy cơ tốt, và F1 cao nhất tại ngưỡng đã chọn.','boxText')}
+${t(62,774,'TTC có Recall cao hơn: ML chưa vượt trội toàn diện.','boxText')}
 <rect x="820" y="625" width="742" height="196" rx="16" fill="#07355d" opacity=".9"/>
 ${t(844,667,'GIỚI HẠN','boxTitle')}
 ${t(844,708,'Train và test cùng simulator, cùng họ kịch bản.','boxText')}
